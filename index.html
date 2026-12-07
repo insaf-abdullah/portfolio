@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنساف عبدالله · كتابة محتوى وإدارة صفحات وخدمة عملاء</title>
+<meta name="description" content="كاتبة محتوى عربي وإنجليزي، إدارة صفحات، وخدمة عملاء. أعمال حقيقية مفتوحة للقراءة، ونماذج مكتوبة على مواصفات السوق.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#FBF9F4; --ink:#16150F; --soft:#5B564B; --line:#E0D9CA; --line2:#CFC6B2;
+  --accent:#A8462A; --sage:#41503E; --gold:#B98A34; --card:#FFFFFF;
+  --display:"Amiri",Georgia,serif; --sans:"IBM Plex Sans Arabic",sans-serif; --mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.nav .nm{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav .nm span{color:var(--soft);font-weight:400;font-size:12.5px;margin-inline-start:10px}
+.nav .lk{display:flex;gap:22px;font-size:13px;color:var(--soft)}
+.nav .lk a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.nav .lk a:hover{color:var(--ink);border-color:var(--line2)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--sage);background:#fff;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:#4E7A46;display:block}
+
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--display);font-weight:400;font-size:60px;line-height:1.26;margin:20px 0 0;letter-spacing:-.005em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:22px;font-size:16.5px;line-height:2.05;color:var(--soft);max-width:60ch}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-size:13.5px;padding:11px 20px;border-radius:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.mail{font-family:var(--mono);font-size:12px;color:var(--soft);direction:ltr}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:18px 18px 18px 0;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border:0;padding-inline-start:0}
+.facts b{display:block;font-size:26px;font-family:var(--display);font-weight:700;line-height:1.2}
+.facts span{font-size:11.5px;color:var(--soft);display:block;margin-top:2px}
+
+section{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--display);font-size:34px;font-weight:700;line-height:1.3}
+.sec-head p{font-size:13.5px;color:var(--soft);max-width:52ch;line-height:1.9}
+.sec-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);direction:ltr;display:block;margin-bottom:8px}
+
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.fields div{background:var(--paper);padding:18px 16px}
+.fields h3{font-size:13.5px;font-weight:600;margin-bottom:5px}
+.fields p{font-size:11.5px;color:var(--soft);line-height:1.75}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px 22px;position:relative;display:flex;flex-direction:column}
+.card:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--accent)}
+.card.spec:before{background:var(--gold)}
+.tagrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;border:1px solid var(--line2);padding:2px 6px;color:var(--soft);direction:ltr}
+.tag.live{border-color:#9CBF95;color:#3E6B37;background:#F1F7EF}
+.tag.spec{border-color:#E3CB97;color:#8A6516;background:#FDF7E9}
+.card h3{font-family:var(--display);font-size:23px;font-weight:700;line-height:1.35}
+.card .meta{font-size:11.5px;color:var(--soft);margin-top:3px}
+.card p{font-size:13px;line-height:1.95;color:var(--soft);margin-top:12px}
+.card .ex{margin-top:14px;border-inline-start:2px solid var(--line2);padding-inline-start:12px;font-size:13.5px;line-height:1.95;color:var(--ink)}
+.card .foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);font-size:11.5px}
+.card .foot a{text-decoration:none;color:var(--accent);font-weight:600}
+.card .foot .u{font-family:var(--mono);font-size:10px;color:var(--soft);direction:ltr}
+
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";font-family:var(--mono)}
+details[open] summary:before{content:"− "}
+.body{margin-top:14px;font-size:13px;line-height:2;color:var(--ink)}
+.body h4{font-size:13px;font-weight:600;margin:14px 0 4px;color:var(--ink)}
+.body h5{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--soft);margin:12px 0 4px;direction:ltr;text-align:right}
+.body p{margin-bottom:8px;font-size:13px;color:var(--ink)}
+.body ul{margin:6px 18px 10px;font-size:13px}
+.body li{margin-bottom:4px}
+.body .s{color:var(--soft);font-size:12px}
+.body table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.body td,.body th{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+.body th{background:#F4F0E6;font-weight:600;font-size:11.5px}
+.dn{color:#9A2C2C}.ok{color:#33652C}
+
+.cx{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.cx .panel{background:#fff;border:1px solid var(--line);padding:22px}
+.cx .panel h3{font-family:var(--display);font-size:21px;font-weight:700;margin-bottom:10px}
+.cx ul{list-style:none}
+.cx li{font-size:12.5px;line-height:1.9;color:var(--soft);padding:9px 0;border-bottom:1px solid var(--line)}
+.cx li:last-child{border:0}
+.cx li b{color:var(--ink);font-weight:600;display:block;font-size:12.5px;margin-bottom:2px}
+.cx .macro{font-size:12.5px;line-height:1.95;background:#F6F2E8;border:1px solid var(--line);padding:11px 13px;margin-top:10px;color:var(--ink)}
+.cx .macro span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--soft);margin-bottom:5px;direction:ltr;text-align:right}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.steps div{border-top:2px solid var(--ink);padding-top:12px}
+.steps span{font-family:var(--mono);font-size:10px;color:var(--accent);direction:ltr}
+.steps h3{font-size:14px;font-weight:600;margin:6px 0 5px}
+.steps p{font-size:12px;color:var(--soft);line-height:1.85}
+
+.note{border:1px solid var(--line2);background:#F6F1E4;padding:18px 20px;font-size:12.5px;line-height:1.95;color:var(--soft);margin-top:26px}
+.note b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:44px 0 60px}
+.foot2{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.foot2 h2{font-family:var(--display);font-size:44px;font-weight:700;line-height:1.25}
+.foot2 h2 em{font-style:normal;color:var(--accent)}
+.foot2 .r{text-align:left;font-size:12.5px;color:var(--soft);line-height:2.1}
+.foot2 .r b{font-family:var(--mono);font-size:12px;color:var(--ink);direction:ltr;display:block}
+.fine{margin-top:34px;font-size:11px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .nav .lk{display:none}
+  .nav .nm span{display:none}
+  .hero{padding:36px 0 30px}
+  h1{font-size:35px;line-height:1.34}
+  .lede{font-size:14.5px;line-height:1.95}
+  .facts{grid-template-columns:1fr 1fr;margin-top:30px}
+  .facts div:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .facts b{font-size:21px}
+  section{padding:36px 0}
+  .sec-head h2{font-size:25px}
+  .sec-head p{font-size:12.5px}
+  .fields{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .card h3{font-size:20px}
+  .cx{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:16px}
+  .foot2 h2{font-size:30px}
+  .foot2 .r{text-align:right}
+}
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="wrap in">
+  <div class="nm">إنساف عبدالله <span>كاتبة محتوى · إدارة صفحات · خدمة عملاء</span></div>
+  <nav class="lk">
+    <a href="#work">الأعمال</a>
+    <a href="#spec">النماذج</a>
+    <a href="#cx">خدمة العملاء</a>
+    <a href="#how">طريقة الشغل</a>
+  </nav>
+  <span class="pill"><i></i> متاحة للعمل الآن</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CONTENT · PAGES · CUSTOMER EXPERIENCE</div>
+  <h1>أكتب ما يجعل الناس<br><em>تشتري، وتثق، وترجع.</em></h1>
+  <p class="lede">كاتبة محتوى عربي وإنجليزي، أُدير صفحات، وأرد على العملاء. كتبت النصوص الكاملة لثلاثة منتجات رقمية تعمل الآن، وأدير قناة يوتيوب من البحث إلى تحليل الأرقام. الصفحة دي فيها <b>ستة أعمال حقيقية مفتوحة للقراءة</b>، و<b>سبعة نماذج</b> مكتوبة على مواصفات السوق في المجالات اللي بيتطلب فيها الشغل، وكل واحد مكتوب عليه هو شنو بالضبط.</p>
+  <div class="cta">
+    <a class="btn" href="#work">شوف الأعمال</a>
+    <a class="btn ghost" href="#contact">راسليني</a>
+    <span class="mail">insaf.abdullah.aaa@gmail.com</span>
+  </div>
+
+  <div class="facts">
+    <div><b>٣</b><span>منتجات حيّة كتبت نصوصها كاملة</span></div>
+    <div><b>٦</b><span>أعمال حقيقية معروضة هنا</span></div>
+    <div><b>٧</b><span>نماذج على مواصفات السوق</span></div>
+    <div><b>AR / EN</b><span>عربي أصلي وإنجليزي بطلاقة</span></div>
+  </div>
+</div></header>
+
+<section id="fields"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">01 / FIELDS</span><h2>المجالات اللي بكتب فيها</h2></div>
+    <p>المجالات الثمانية دي هي اللي بيتطلب فيها الشغل فعليًا في السوق، وكل واحد منها وراه نموذج تقدر تقرا منه في الصفحة.</p>
+  </div>
+  <div class="fields">
+    <div><h3>نصوص المنتجات والواجهات</h3><p>أزرار، رسائل، حالات فراغ، أسئلة شائعة، صفحة أسعار.</p></div>
+    <div><h3>مقالات SEO وأدلة شراء</h3><p>هيكل عناوين، نية بحث، ومحتوى يفيد فعلًا قبل ما يبيع.</p></div>
+    <div><h3>محتوى السوشيال وإدارة الصفحات</h3><p>تقويم نشر، كابشنز، تفاعل، وردود، وتقرير شهري.</p></div>
+    <div><h3>نصوص إعلانات مدفوعة</h3><p>هوك، جسم، دعوة، وثلاث نسخ لكل زاوية.</p></div>
+    <div><h3>تسلسلات بريد</h3><p>ترحيب، تنشيط، استرجاع سلة، وتذكير قبل الإغلاق.</p></div>
+    <div><h3>خدمة العملاء ومركز المساعدة</h3><p>مقالات مساعدة، ماكروز ردود، تصعيد، ونبرة صوت.</p></div>
+    <div><h3>سكربتات صوت وفيديو</h3><p>حلقات تعليمية، شرح، وإعلان قصير، مكتوب ليُسمع.</p></div>
+    <div><h3>ترجمة عربي ↔ إنجليزي</h3><p>ترجمة مكتوبة للمحتوى العام والإعلامي، مع ضبط المصطلح.</p></div>
+  </div>
+</div></section>
+
+<section id="work" style="background:#F7F3EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">02 / REAL WORK</span><h2>أعمال حقيقية</h2></div>
+    <p>كل اللي هنا شغل خاص بدأته وبنَيته بنفسي. ما في عميل مدفوع في القائمة، وما في رقم مخترع.</p>
+  </div>
+
+  <div class="grid2">
+
+    <article class="card">
+      <div class="tagrow"><span class="tag live">LIVE</span><span class="tag">نصوص منتج</span></div>
+      <h3>سَمَّع</h3>
+      <div class="meta">منصة شروح صوتية لطلاب الجامعات · عربي</div>
+      <p>كتبت نصوص المنتج كاملة: الواجهة، خطوات الطلب الأربعة، صفحة الأسعار، الأسئلة الشائعة، وسياسة تقييمات ترفض نشر أي رأي غير حقيقي. أصعب جزء كان الشرح الاقتصادي: العميل يدفع بعد ما يسمع العينة، فالنص لازم يبني الثقة قبل ما يطلب فلوس.</p>
+      <div class="ex">«مادتك صعبة؟ خلينا نفهمها معاك.» · «أرسل حتى ٧ سلايدات واستلم عينة شرح صوتية مجانية، مبسطة ومصممة لطريقتك في التعلم.»</div>
+      <div class="foot"><a href="https://samme3.samme3.workers.dev/" target="_blank" rel="noopener">افتح الموقع ←</a><span class="u">samme3.workers.dev</span></div>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag live">LIVE</span><span class="tag">نصوص منصة</span><span class="tag">AR / EN</span></div>
+      <h3>محمولك</h3>
+      <div class="meta">سوق لابتوبات للسودان ومصر · بنسختين لغويتين</div>
+      <p>جناح للزبون وجناح للتاجر. كتبت نصوص البحث والفلاتر، دليل الشراء، مجلة السوق، ورسائل الثقة للمتاجر الموثقة. الجزء الأصعب كان الكلام مع تاجر ما بيدفعش حاجة في البداية: النص لازم يوضحله إنه بيكسب عملاء جادين مش زوار.</p>
+      <div class="ex">«ما لاقي الجهاز اللي في بالك؟ سجّل طلبك بالمواصفات والميزانية، والمتاجر الموثقة هي اللي ح تكلمك بالعروض.»</div>
+      <div class="foot"><a href="https://insaf-abdullah.github.io/mahmoolak/" target="_blank" rel="noopener">افتح الموقع ←</a><span class="u">mahmoolak</span></div>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag live">LIVE</span><span class="tag">نصوص واجهة</span></div>
+      <h3>Archi Desk</h3>
+      <div class="meta">نظام يومي لطلاب العمارة · عربي وإنجليزي</div>
+      <p>كل نصوص الواجهة العربية: التسميات، رسائل الفراغ، حالات الحفظ، والتنبيهات. الواجهة بتشتغل أوفلاين وبتخاطب طالب عمارة في نص ليلة تسليم، فكل جملة لازم تكون قصيرة وواضحة وما تستهلكش انتباهه.</p>
+      <div class="ex">«كل حاجة بتفضل على الجهاز ده.» · «العمل بيتحفظ لوحده، ما في زرار حفظ.»</div>
+      <div class="foot"><a href="https://insaf-abdullah.github.io/archi-desk/" target="_blank" rel="noopener">افتح الموقع ←</a><span class="u">archi-desk</span></div>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag">سكربت صوتي</span><span class="tag">قيد الإنتاج</span></div>
+      <h3>أكاديمية GLD</h3>
+      <div class="meta">سلسلة حلقات تعليمية مكتوبة لتُسمَع</div>
+      <p>حلقة من ٥٠٦٣ كلمة منطوقة مقسمة ٥٨ قسمًا، وحلقة أخرى ٢٦٠٣ كلمات. كل رقم في الحلقة وراه مصدره، وكل مصطلح إنجليزي مشروح بالعربي أول مرة. الكتابة للسمع غير الكتابة للقراءة: الجملة لازم تخلص في نفس واحد.</p>
+      <div class="ex">«الحضور الفكري: كيف تكتبين عن السودان والعمارة دون ادعاء.»</div>
+      <div class="foot"><span>غير منشور · يُعرض عند الطلب</span><span class="u">course scripts</span></div>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag live">LIVE</span><span class="tag">إدارة قناة</span></div>
+      <h3>NO WAY SCIENCE</h3>
+      <div class="meta">قناة يوتيوب إنجليزية · من الصفر</div>
+      <p>اختيار النيش، البحث، السكربت، الرسم، المونتاج، النشر، ثم قراءة الأرقام واتخاذ قرار باللي بعده. فيديوهان، ٤٣ و١٤ مشاهدة، ٣ مشتركين. الأرقام صغيرة وأنا بعرضها كما هي، لأن اللي بيتعلم من الأرقام الصغيرة بيكبر، واللي بيخفيها ما بيتعلمش.</p>
+      <div class="ex">دورة كاملة: من سؤال «شنو الموضوع اللي الناس بتدور عليه» لحد قرار «نعمل الفيديو الجاي عن شنو».</div>
+      <div class="foot"><a href="https://www.youtube.com/@NOWAYSCIENCE10" target="_blank" rel="noopener">افتح القناة ←</a><span class="u">@NOWAYSCIENCE10</span></div>
+    </article>
+
+    <article class="card">
+      <div class="tagrow"><span class="tag">تحرير يومي</span><span class="tag">صوت متعدد</span></div>
+      <h3>موجز الصناعة</h3>
+      <div class="meta">نشرة يومية عربية · تحرير ومراجعة مصادر</div>
+      <p>نشرة يومية بتغطي ٢٤ ساعة: ٢٨٦٧ كلمة، ١٠٧ مداخلة، ونسخة صوتية بأصوات مختلفة. كل بند مصنّف: مؤكد من المصدر الأول، أو تقرير صحفي، أو غير مؤكد. التصنيف ده هو اللي بيفرق بين نشرة بتتبني عليها قرارات ونشرة بتتناقل كلام.</p>
+      <div class="ex">«كل بند مصنّف: مؤكد من المصدر الأول، أو تقرير صحفي، أو غير مؤكد.»</div>
+      <div class="foot"><span>نشرة داخلية · يُعرض عند الطلب</span><span class="u">daily briefing</span></div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">03 / SPEC SAMPLES</span><h2>نماذج على مواصفات السوق</h2></div>
+    <p>المجالات اللي ما عنديش فيها شغل حقيقي بعرضها كنموذج تجريبي، مكتوب على بريف واضح ومعلَّم عليه إنه نموذج. اضغط على أي واحد واقرا النص كامل.</p>
+  </div>
+
+  <div class="grid2">
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">SEO</span></div>
+      <h3>مقال دليل شراء لورشة صيانة</h3>
+      <div class="meta">بريف: ورشة صيانة لابتوبات عايزة تظهر في البحث لعبارة «صيانة لابتوب» · ٩٠٠ كلمة</div>
+      <div class="ex">«اللابتوب ما بيموتش مرة واحدة. بيموت على سبع مراحل، وكل مرحلة ليها علامة تقدر تشوفها قبل ما تدفع تمن motherboard جديد.»</div>
+      <details><summary>اقرا النموذج</summary><div class="body">
+        <h4>سبع علامات بتقولك إن اللابتوب محتاج صيانة قبل ما يبوظ</h4>
+        <p>أغلب الأعطال اللي بتوصل الورشة كان ممكن تتوقف بخطوة واحدة بسيطة قبلها بشهر. الفرق بين صيانة بـ ٢٠٠ وصيانة بـ ٢٠٠٠ مش الحظ، هو إنك عرفت تقرا العلامة بدري.</p>
+        <h4>١. المروحة بتشتغل بصوت عالي على طول</h4>
+        <p>لو المروحة بقت صوتها ثابت حتى وأنت فاتح صفحة واحدة، ده مش معناه إن الجهاز قوي، ده معناه إنه بيسخن ومش قادر يطلع الحرارة. السبب الغالب: تراب في فتحات التهوية أو معجون حراري نشف.</p>
+        <h4>٢. الجهاز بيهنج أول ما تشغّل حاجتين مع بعض</h4>
+        <p>لو فتحت عشر تابات ووقف، المشكلة غالبًا في الرام أو في القرص، مش في المعالج. الحل مش دائمًا ترقية، أحيانًا تنضيف وتغيير قرص HDD بـ SSD بيرجع الجهاز أسرع من أول يوم.</p>
+        <h4>٣. البطارية بتخلص وأنت على الشاحن</h4>
+        <p>ده أخطر علامة، لأنها بتضر الشاحن كمان. لو البطارية بتسخن أو بتخلص وهي متوصلة، افصلها وروح للورشة قبل ما الشاحن يحترق.</p>
+        <p class="s">الباقي: أربع علامات أخرى، وجدول «العلامة / السبب / التكلفة التقديرية»، ودعوة واحدة في الآخر لحجز فحص مجاني.</p>
+      </div></details>
+      <div class="foot"><span>العميل خيالي · مكتوب كنموذج</span><span class="u">seo / 900w</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">EMAIL</span></div>
+      <h3>تسلسل ترحيب من ثلاث رسائل</h3>
+      <div class="meta">بريف: منصة كورسات أونلاين، المشترك بيسجل وما بيكملش · هدف: أول درس في ٤٨ ساعة</div>
+      <div class="ex">الرسالة الأولى: «أهلًا بيك. مش ح نطلب منك حاجة تدخل البطاقة، بس عايزينك تفتح الدرس الأول قبل بكرة بالليل.»</div>
+      <details><summary>اقرا الرسائل الثلاث</summary><div class="body">
+        <h5>EMAIL 1 · فور التسجيل</h5>
+        <p><b>الموضوع:</b> أهلًا بيك، وده أول حاجة نعملها</p>
+        <p>أهلًا بيك. مش ح نطوّل عليك. الدرس الأول مدته ١١ دقيقة، وفيه حاجة واحدة بس: إزاي تعرف إن الموضوع اللي بتدرسه محتاج منك ٢٠ دقيقة في اليوم ولا ٤ ساعات. افتحه قبل بكرة بالليل، ولو ما عجبكش، اضغط إلغاء الاشتراك في آخر الإيميل وخلاص.</p>
+        <p><b>الزرار:</b> افتح الدرس الأول</p>
+        <h5>EMAIL 2 · بعد ٢٤ ساعة</h5>
+        <p><b>الموضوع:</b> الناس اللي بتكمل عندنا بتعمل الحاجة دي</p>
+        <p>أغلب اللي بيسجلوا بيفتحوا الدرس الأول ويقفلوا. اللي بيكمل بيعمل حاجة واحدة: بيحدد قبل ما يفتح، إيه الحاجة اللي عايز يفهمها في آخر الدرس. جرّبها مرة واحدة، ورد عليّا بجملة واحدة: فهمت ولا لأ؟</p>
+        <h5>EMAIL 3 · بعد ٤ أيام</h5>
+        <p><b>الموضوع:</b> آخر رسالة مننا في الموضوع ده</p>
+        <p>مش ح نفضل نبعتلك كل أسبوع وأنت مش فاتح. لو الدرس الأول فادك، فيه مسار كامل مستني. ولو لأ، قولنا شنو اللي ما ناسبك، وهنعدّل الشرح. الرد على الإيميل ده بيوصلني أنا، مش بوت.</p>
+        <p class="s">ملاحظة: كل رسالة فيها سبب واحد للفتح، ودعوة واحدة، وطريق خروج واضح. التسلسل مبني على إن أول درس مجاني بالكامل.</p>
+      </div></details>
+      <div class="foot"><span>العلامة خيالية · مكتوب كنموذج</span><span class="u">email / 3-part</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">ADS</span></div>
+      <h3>ثلاث نسخ إعلان لزاوية واحدة</h3>
+      <div class="meta">بريف: متجر ملابس أونلاين، العميل بيسيب السلة · إعلان فيسبوك وإنستجرام</div>
+      <div class="ex">«اللبسة اللي بتلبسها مرة واحدة بتكلفك أكتر من اللي بتلبسها كل أسبوع.»</div>
+      <details><summary>اقرا النسخ الثلاث</summary><div class="body">
+        <h5>VARIANT A · زاوية التكلفة</h5>
+        <p><b>الهوك:</b> اللبسة اللي بتلبسها مرة واحدة بتكلفك أكتر من اللي بتلبسها كل أسبوع.</p>
+        <p><b>الجسم:</b> حسبها كده: قطعة بـ ٦٠٠ بتلبسها مرة = ٦٠٠ للبسة. قطعة بـ ٩٠٠ بتلبسها عشر مرات = ٩٠ للبسة. إحنا مش بنبيع ملابس، إحنا بنبيع مرات لبس أكتر لنفس الجنيه.</p>
+        <p><b>الدعوة:</b> شوف القطع اللي بتتلبس أكتر من مرة</p>
+        <h5>VARIANT B · زاوية الاعتراض</h5>
+        <p><b>الهوك:</b> «أونلاين ما بيناسبني.» تمام. أول قطعة عندك قابلة للاستبدال ٣٠ يوم، وإحنا اللي بندفع الشحن.</p>
+        <p><b>الدعوة:</b> ابدأ بقطعة واحدة</p>
+        <h5>VARIANT C · زاوية الوقت</h5>
+        <p><b>الهوك:</b> ١١ دقيقة كل صباح وأنت واقف قدام الدولاب، بتقلل لو عندك ٥ قطع بتتلبس مع بعض.</p>
+        <p><b>الدعوة:</b> شوف الخمسة</p>
+        <p class="s">النسخ الثلاثة بتختبر ثلاث زوايا مختلفة، ما بتختبرش كلمات مختلفة لنفس الزاوية.</p>
+      </div></details>
+      <div class="foot"><span>العلامة خيالية · مكتوب كنموذج</span><span class="u">ads / 3 angles</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">SOCIAL</span></div>
+      <h3>تقويم نشر أسبوعي وثلاثة كابشنز</h3>
+      <div class="meta">بريف: كافيه صغير في القاهرة، ٣ بوستات في الأسبوع · الهدف: زيارات أيام الأسبوع</div>
+      <div class="ex">«السبت الصبح ما بيتصلحش بقهوة غالية، بيتصلح بقهوة تكون جاهزة قبل ما تصحى.»</div>
+      <details><summary>اقرا التقويم</summary><div class="body">
+        <table><tr><th>اليوم</th><th>النوع</th><th>الفكرة</th></tr>
+        <tr><td>السبت</td><td>بوست ثابت</td><td>صورة المنتج + جملة واحدة عن أول ساعة في اليوم</td></tr>
+        <tr><td>الاثنين</td><td>ريلز ١٥ ثانية</td><td>إيد بتعمل القهوة، بدون كلام، صوت المكان بس</td></tr>
+        <tr><td>الخميس</td><td>ستوري تفاعلي</td><td>سؤال: «قهوة ولا شاي؟» + عرض يوم الجمعة</td></tr></table>
+        <h5>CAPTION 1</h5>
+        <p>السبت الصبح ما بيتصلحش بقهوة غالية، بيتصلح بقهوة تكون جاهزة قبل ما تصحى. من ٧ لـ ١٠، القهوة الثانية على حسابنا.</p>
+        <h5>CAPTION 2</h5>
+        <p>ما في حاجة في الفيديو غير إننا بنعمل قهوتك. الصوت اللي بتسمعه هو صوت المكان الصبح.</p>
+        <h5>CAPTION 3</h5>
+        <p>قهوة ولا شاي؟ صوّت في الستوري، واللي بيكسب ح نعمله عرض بكرة.</p>
+        <p class="s">الهدف من التقويم إن كل بوست له وظيفة: واحد يبيع، واحد يبني إحساس، واحد يفتح كلام.</p>
+      </div></details>
+      <div class="foot"><span>العلامة خيالية · مكتوب كنموذج</span><span class="u">social / weekly</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">LANDING</span></div>
+      <h3>ثلاث صيغ لعنوان صفحة هبوط</h3>
+      <div class="meta">بريف: تطبيق لإدارة المصاريف الشخصية · العنوان الحالي: «إدارة أموالك بذكاء»</div>
+      <div class="ex">«تعرف فلوسك راحت فين قبل ما تسأل نفسك السؤال ده في آخر الشهر.»</div>
+      <details><summary>اقرا الصيغ الثلاث</summary><div class="body">
+        <h5>VARIANT 1 · المشكلة</h5>
+        <p>تعرف فلوسك راحت فين قبل ما تسأل نفسك السؤال ده في آخر الشهر.</p>
+        <p class="s">تحت العنوان: سجّل مصروف في ٤ ثواني، وشوف صورة الشهر كاملة في أي وقت.</p>
+        <h5>VARIANT 2 · النتيجة</h5>
+        <p>آخر الشهر تلاقي في جيبك فلوس، ومش عارف ليه.</p>
+        <p class="s">تحت العنوان: التطبيق بيسجّل بدالك من رسائل البنك، وأنت بس بتراجع.</p>
+        <h5>VARIANT 3 · الاعتراض</h5>
+        <p>مش محتاج تطبيق مصاريف، محتاج خمس دقايق مرة في الأسبوع.</p>
+        <p class="s">تحت العنوان: إحنا بنعمل الخمس دقايق دي في ٣٠ ثانية.</p>
+        <p class="s">الفرق بين الصيغ الثلاث مش في الكلمات، في اللي بتوعد بيه: مشكلة، نتيجة، أو رفض للاعتراض.</p>
+      </div></details>
+      <div class="foot"><span>المنتج خيالي · مكتوب كنموذج</span><span class="u">landing / hero</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">TOV</span></div>
+      <h3>دليل نبرة الصوت في صفحة واحدة</h3>
+      <div class="meta">بريف: علامة بتتكلم مع عملاء مصريين وسودانيين · النبرة: واضحة، دافية، بلا مبالغة</div>
+      <div class="ex">القاعدة الأولى: اكتب زي ما بتشرح لحد قدامك، مش زي ما بتكتب تقرير.</div>
+      <details><summary>اقرا الدليل</summary><div class="body">
+        <table>
+          <tr><th>القاعدة</th><th>غلط</th><th>صح</th></tr>
+          <tr><td>جملة واحدة للفكرة الواحدة</td><td class="dn">نحن نسعى جاهدين لتقديم أفضل خدمة ممكنة لعملائنا الكرام</td><td class="ok">بنرد في أقل من ساعتين، ولو اتأخرنا بنقولك ليه</td></tr>
+          <tr><td>الرقم قبل الوعد</td><td class="dn">شحن سريع جدًا</td><td class="ok">الشحن ٣ أيام للقاهرة، ٥ للمحافظات</td></tr>
+          <tr><td>ما تقولش «آسف» قبل ما تحل</td><td class="dn">نعتذر بشدة عن هذا الخطأ غير المقصود</td><td class="ok">الطلب اتأخر. بعتّ لك بديل النهاردة، والشحن علينا</td></tr>
+          <tr><td>نفس الكلمة في كل مكان</td><td class="dn">«اطلب» في الإعلان، «اشترِ» في الموقع، «احصل على» في الإيميل</td><td class="ok">«اطلب» في كل حاجة</td></tr>
+          <tr><td>ما تستخدمش كلمة ما تقولهاش في الكلام</td><td class="dn">«منظومة متكاملة»</td><td class="ok">«كل حاجة في مكان واحد»</td></tr>
+        </table>
+      </div></details>
+      <div class="foot"><span>العلامة خيالية · مكتوب كنموذج</span><span class="u">tone of voice</span></div>
+    </article>
+
+    <article class="card spec">
+      <div class="tagrow"><span class="tag spec">نموذج تجريبي</span><span class="tag">CX</span></div>
+      <h3>مقال مركز مساعدة: سياسة الاستبدال</h3>
+      <div class="meta">بريف: متجر إلكتروني، ٤٠٪ من تذاكر الدعم سؤال عن الاستبدال</div>
+      <div class="ex">«تقدر تستبدل خلال ١٤ يوم من الاستلام، إلا لو المنتج مفتوح ومستخدم، أو اشتريته في عرض نهائي ومكتوب عليه.»</div>
+      <details><summary>اقرا المقال</summary><div class="body">
+        <h4>الاستبدال في ١٤ يوم: الشروط والحالات اللي ما بتنفعش</h4>
+        <p><b>الجواب السريع:</b> تقدر تستبدل خلال ١٤ يوم من الاستلام لو المنتج بحالته الأصلية وبعلبته. ما ينفعش لو مفتوح ومستخدم، أو لو مكتوب على صفحة المنتج إنه عرض نهائي.</p>
+        <h4>إمتى تقدر تستبدل</h4>
+        <ul><li>المقاس مش مناسب.</li><li>المنتج وصل مختلف عن اللي طلبته.</li><li>المنتج فيه عيب من المصنع.</li></ul>
+        <h4>إمتى ما تقدرش</h4>
+        <ul><li>المنتج مستخدم أو مغسول.</li><li>فاتك ١٤ يوم من الاستلام.</li><li>المنتج من قسم العروض النهائية، ومكتوب عليه في صفحته.</li></ul>
+        <h4>إزاي تطلب الاستبدال</h4>
+        <p>ابعت رقم الطلب وصورة للمنتج على واتساب المتجر، وهنرد بموعد الاستلام في نفس يوم العمل. الاستبدال الأول مجاني، والتاني عليك الشحن.</p>
+        <p class="s">الغرض من المقال إنه يقلل التذاكر، مش إنه يشرح السياسة للقارئ اللي مش فاهم. عشان كده الجواب السريع في الأول.</p>
+      </div></details>
+      <div class="foot"><span>المتجر خيالي · مكتوب كنموذج</span><span class="u">help center</span></div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="cx" style="background:#F7F3EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">04 / CUSTOMER EXPERIENCE</span><h2>خدمة العملاء</h2></div>
+    <p>خدمة العملاء مش ردود مهذبة، هي أربع قرارات: إمتى ترد، إمتى تعتذر، إمتى تعوّض، وإمتى تصعّد. دي أربع ماكروز من نموذج تجريبي، ونبرة الصوت اللي بتحكمها.</p>
+  </div>
+  <div class="cx">
+    <div class="panel">
+      <h3>أربع ماكروز جاهزة</h3>
+      <div class="macro"><span>LATE DELIVERY</span>طلبك اتأخر عن الموعد بيومين، وده مش المستوى اللي بنشتغل بيه. الشحنة في مركز التوزيع وهتوصلك بكرة قبل ٦، وبعتّ لك خصم ١٠٪ على الطلب الجاي. لو ما وصلتش بكرة، رد على الرسالة دي وهنرجّعلك المبلغ كامل.</div>
+      <div class="macro"><span>REFUND REQUEST</span>استرجاع الطلب رقم ١٢٤٧ وصلنا واتوافق عليه. المبلغ بيرجع على نفس وسيلة الدفع خلال ٥ أيام عمل. لو عدّت ٧ أيام، ابعتلنا رقم العملية وهنتابعها مع البنك بنفسنا.</div>
+      <div class="macro"><span>WRONG ITEM</span>وصلتك حاجة مختلفة عن اللي طلبتها، والغلط من عندنا. البديل الصحيح هيطلع لك النهاردة، ومش محتاج ترجّع الحاجة الغلط، خليها معاك. آسفين على الإزعاج.</div>
+      <div class="macro"><span>ANGRY CUSTOMER</span>فاهم إن ده وقّعك في مشكلة، ومحق تزعل. خليني أحلها: بعتّ لك التفاصيل على الإيميل، ولو ما نفعش الحل ده، هحوّلك لمسؤول الشكاوى في نفس اليوم، ومش هتضطر تشرح المشكلة تاني.</div>
+    </div>
+    <div class="panel">
+      <h3>القواعد اللي بتحكم الرد</h3>
+      <ul>
+        <li><b>الرد الأول في ٦٠ دقيقة</b>في وقت العمل، حتى لو الرد «استلمنا وبنشتغل عليها». العميل بيسكت لما يعرف إن حد شايفه.</li>
+        <li><b>اعتذار واحد، وبعدين حل.</b>«آسف» مرة واحدة، وبعدها خطوة محددة وموعد.</li>
+        <li><b>التعويض قبل ما يُطلب</b>لو الغلط مننا. التعويض اللي بيتطلب بيكلف أكتر ومبيشتريش نفس الرضا.</li>
+        <li><b>التصعيد له سقف</b>تذكرتين على نفس المشكلة معناها إن المشكلة مش في العميل، في العملية. تتحول لفريق التشغيل.</li>
+        <li><b>ما تكتبش حاجة ما تقدرش تنفذها.</b>كل وعد في الرد له موعد وتفاصيل، وإلا بيتحوّل لشكوى تانية.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>ملاحظة أمانة:</b> الماكروز دي مكتوبة كنموذج، مش من نظام تذاكر حقيقي. أنا ما اشتغلتش في مركز دعم بعداد تذاكر، ولو حبيت أشتغل في المجال ده، ده اللي بقدمه: كتابة ردود ونبرة وقواعد، مش أرقام أداء ما عنديش دليل عليها.</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">05 / HOW I WORK</span><h2>طريقة الشغل</h2></div>
+    <p>أربع خطوات، من غير اجتماعات طويلة ولا مفاجآت في الآخر.</p>
+  </div>
+  <div class="steps">
+    <div><span>01</span><h3>بريف مكتوب</h3><p>أسأل عن الجمهور والاعتراض والعرض، وأكتب بريف في صفحة واحدة توافق عليه قبل ما أكتب حرف.</p></div>
+    <div><span>02</span><h3>مسودة أولى</h3><p>النص كامل مش فكرة، مع بديلين للعنوان وملاحظات عن قرارات الكتابة.</p></div>
+    <div><span>03</span><h3>تعديلين</h3><p>تعديلين مشتركين ضمن السعر. أي تعديل بعده بيتحسب منفصل، وده مكتوب من الأول.</p></div>
+    <div><span>04</span><h3>تسليم ومراجعة</h3><p>الملفات بترتيب، ونبرة الصوت لو المشروع محتاجها، ومراجعة بعد النشر لو كان في رابط.</p></div>
+  </div>
+  <div class="note"><b>إيه اللي ما بعملهوش:</b> ما بكتبش محتوى طبي أو قانوني من غير مراجع متخصص. وما بنشرش أرقام أو شهادات عملاء ما شفتهاش بعيني. لو مشروعك محتاج حاجة من دول، بقولك من الأول قبل ما نبدأ.</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="foot2">
+    <h2>عندك شغل<br><em>نبدأه؟</em></h2>
+    <div class="r">
+      <b>insaf.abdullah.aaa@gmail.com</b>
+      القاهرة · عن بُعد · عربي / إنجليزي<br>
+      متاحة لكامل الوقت · رد في نفس يوم العمل
+    </div>
+  </div>
+  <div class="fine">
+    <span>إنساف عبدالله · ملف أعمال ٢٠٢٦</span>
+    <span>كل نموذج في الصفحة دي مكتوب عليه: حقيقي، أو نموذج تجريبي.</span>
+  </div>
+</div></footer>
+
+</body>
+</html>
