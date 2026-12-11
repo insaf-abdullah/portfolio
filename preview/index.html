@@ -36,8 +36,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
 .card{border-bottom:1px solid #E5E5E5;padding:24px 0;display:grid;gap:8px}
-.card .tags{display:flex;gap:8px;flex-wrap:wrap}
-.card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;direction:ltr}
+.card .tags{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.card .tag{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:10.5px;line-height:1.4;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;white-space:nowrap;direction:ltr}
 .card .ct{font-size:19px;font-weight:700;color:var(--ink);line-height:1.5}
 .card .cd{font-size:15px;color:#333;line-height:1.7;margin:0}
 .card .cl{font-family:var(--mono);font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;direction:ltr;justify-self:start}
