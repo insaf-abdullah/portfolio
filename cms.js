@@ -272,8 +272,8 @@ nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
 .btn{display:inline-block;font-size:16.5px;font-weight:700;padding:12px 26px;border:2px solid var(--ink);transition:.2s;cursor:pointer;background:var(--cardbg);color:var(--ink)}
 .btn.solid{background:var(--c-green);border-color:var(--c-green);color:#fff}
 .btn.solid:hover{filter:brightness(.92)}
-.btn.onimg{background:#fff;border-color:var(--c-pink);color:var(--c-pink)}
-.btn.onimg.out{background:rgba(255,255,255,.94);border-color:var(--c-green);color:var(--c-green)}
+.btn.onimg{background:var(--c-green);border-color:var(--c-green);color:#fff}
+.btn.onimg.out{background:#fff;border-color:var(--c-pink);color:var(--c-pink)}
 .btn:hover{opacity:.88}
 section.sec{padding:clamp(44px,6vw,86px) 0}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
