@@ -183,7 +183,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .people .nm{font-family:var(--display);font-weight:700;font-size:19px}
 .people .fd{color:var(--body);font-size:13px}
 .people a{color:var(--accent);border-bottom:2px solid var(--accent);text-decoration:none}
-footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;font-size:13px;color:var(--body)}
+footer.site{border-top:2px solid var(--ink);margin-top:24px;padding:26px 0 40px;font-size:13px;color:var(--body)}
+#contact.page{padding-bottom:8px}
 @media(max-width:900px){.cname{font-size:52px}.cword{font-size:56px}.crole{font-size:18px}.shead h2{font-size:28px}.wrap{padding:0 20px}.cover{padding:34px 20px 32px}}
 `;
 
