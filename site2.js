@@ -276,7 +276,10 @@ const contactLine = c => {
 
 const oneLine = t => {
   const s = String(t || '').split(/(?<=[.؟!])\s/)[0].trim();
-  return s.length > 98 ? s.slice(0, 95).trimEnd().replace(/[،\s]+$/,'') + '…' : s;
+  if (s.length <= 98) return s;
+  const cut = s.slice(0, 95);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 40 ? cut.slice(0, sp) : cut).replace(/[،\s]+$/, '') + '…';
 };
 
 export function renderAboutPage(c) {
