@@ -191,7 +191,8 @@ footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;
 
 function linkify(t) {
   return t.replace(/([a-z0-9-]+\.(?:workers\.dev|com|net|org|io|me|co)(?:\/[^\s<]*)?)/g,
-    m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`);
+    m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`)
+    .replace(/(\+\d{9,15})/g, m => `<span class="ltr" dir="ltr">${m}</span>`);
 }
 
 function renderBody(raw, title) {
