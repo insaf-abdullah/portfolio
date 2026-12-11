@@ -344,7 +344,7 @@ nav.main a.on{color:#111;border-color:#111;font-weight:700}
 .card{transition:border-color .18s ease}
 .card:hover{border-color:var(--ink)}
 .card:hover h3{text-decoration:underline;text-underline-offset:4px}
-.icon{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:15px;margin-bottom:10px}
+.svcicon{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:15px;margin-bottom:10px}
 .pkg{transition:box-shadow .18s ease,border-color .18s ease}
 .pkg:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45);border-color:var(--ink)}
 .cert{transition:border-color .18s ease}
@@ -424,7 +424,7 @@ export function renderSite(site, lang = 'ar') {
 
 <div class="wrap"><section class="sec" id="services">
 <div class="sechead"><h2>${t((site.services || {}).title)}</h2><span class="n">02</span></div>
-<div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="icon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
+<div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="svcicon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="packages">
