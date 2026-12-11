@@ -225,7 +225,8 @@ ${studies}</div>` + foot(c);
 
 export function renderAboutPage(c) {
   const s = c.sections || {};
-  const exp = parseItems((s.experience || {}).body).filter(e => !BANNED.test((e.title||'') + ' ' + (e.desc||'')));
+  const EXPBAN = /أكاديمية|اكاديمية|GLD|يوتيوب|YouTube|قناة|NOWAYSCIENCE|سكربت صوتي|اختيار النيش|حلقة من|٥٠٦٣|٢٦٠٣/i;
+  const exp = parseItems((s.experience || {}).body).filter(e => !EXPBAN.test((e.title||'') + ' ' + (e.desc||'')));
   return head(c, 'عني · ' + c.identity.name) + top(c) + `
 <div class="wrap"><div class="pagehead"><h1>عني</h1><p>${esc(c.identity.standfirst || '')}</p></div>
 ${exp.map(e => `<div class="row"><h3>${esc(e.title)}</h3><p>${linkify(esc(e.desc))}</p></div>`).join('')}
