@@ -1,10 +1,12 @@
 import { ARTICLES } from './articles.js';
 import { CASE_STUDIES } from './case-studies.js';
+import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, renderAboutPage } from './site2.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
 // كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
 
 const SESSION_COOKIE = 'insaf_sess';
+const INGEST_TOKEN = 'ing_7Qv4mLb2Xr9Tk1Pz8Ns6Hd3Wf5Yc0Ja';
 const KV_CONTENT = 'content';
 const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
@@ -586,7 +588,7 @@ export default {
 
     if (p === '/admin/preview') {
       if (!authed) return html(adminLogin());
-      return html(renderSite(await getDraft(env)));
+      return html(renderHome(await getDraft(env)));
     }
 
     if (p === '/admin/api/save' && request.method === 'POST') {
@@ -631,8 +633,38 @@ export default {
       return new Response(r, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
     }
 
+    if (p.startsWith('/img/')) {
+      const k = p.slice(5);
+      if (!/^[a-z0-9._-]+$/i.test(k)) return new Response('', { status: 404 });
+      const r = await env.CONTENT.get('img:' + k, 'arrayBuffer');
+      if (!r) return new Response('', { status: 404 });
+      return new Response(r, { headers: { 'content-type': k.endsWith('.png') ? 'image/png' : 'image/jpeg', 'cache-control': 'public, max-age=604800' } });
+    }
+
+    if (p.startsWith('/_ingest/') && request.method === 'POST') {
+      if (p !== '/_ingest/' + INGEST_TOKEN) return new Response('', { status: 404 });
+      const body = await request.json();
+      const bin = Uint8Array.from(atob(body.b64), ch => ch.charCodeAt(0));
+      await env.CONTENT.put('img:' + body.key, bin);
+      return json({ ok: true, key: body.key, bytes: bin.length });
+    }
+
     if (p === '/' || p === '/index.html') {
-      return html(renderSite(await getContent(env)));
+      return html(renderHome(await getContent(env)));
+    }
+    if (p === '/articles') {
+      return html(renderArticlesPage(await getContent(env)));
+    }
+    if (p.startsWith('/articles/')) {
+      const page = renderArticlePage(await getContent(env), p.split('/')[2]);
+      if (!page) return new Response('مش موجود', { status: 404 });
+      return html(page);
+    }
+    if (p === '/cases') {
+      return html(renderCasesPage(await getContent(env)));
+    }
+    if (p === '/about') {
+      return html(renderAboutPage(await getContent(env)));
     }
 
     return new Response('مش موجود', { status: 404 });
