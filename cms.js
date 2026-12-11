@@ -472,7 +472,7 @@ function imageField(sec, key, label, val, path){
   row.appendChild(up); row.appendChild(f);
   w.appendChild(row); return w;
 }
-function itemsEditor(sec, field, arr){
+function itemsEditor(sec, field, arr, basePath){
   const w = el('div');
   arr.forEach((it, idx) => {
     const box = el('div','item');
@@ -485,7 +485,7 @@ function itemsEditor(sec, field, arr){
     mk('حذف', ()=>{ if(confirm('تحذف العنصر؟')){ arr.splice(idx,1); render(); dirty(); } });
     hd.appendChild(ctrls); box.appendChild(hd);
     (field.item || []).forEach(sub => {
-      const path = [sec, field.k, idx, sub.k];
+      const path = (basePath || [sec, field.k]).concat([idx, sub.k]);
       if(sub.t === 'img') box.appendChild(imageField(sec, sub.k, sub.l, it[sub.k], path));
       else if(sub.t === 'url') box.appendChild(plainField(sec, sub.k, sub.l + ' (رابط)', it[sub.k], path, 'ltr'));
       else if(sub.t === 'lines'){
@@ -534,7 +534,7 @@ function render(){
         mk('حذف',()=>{ if(confirm('تحذف المجموعة؟')){ groups.splice(gi,1); render(); dirty(); } });
         gh.appendChild(gc); gp.appendChild(gh);
         gp.appendChild(textField(cur,'title','عنوان المجموعة', g.title, false, [cur,'groups',gi,'title']));
-        gp.appendChild(itemsEditor(cur, { k:'items', l:'كارت', item: f.item }, g.items || (g.items=[])));
+        gp.appendChild(itemsEditor(cur, { k:'items', l:'كارت', item: f.item }, g.items || (g.items=[]), [cur,'groups',gi,'items']));
         panel.appendChild(gp);
       });
       const addg = el('button','add','+ إضافة مجموعة'); addg.type='button';
