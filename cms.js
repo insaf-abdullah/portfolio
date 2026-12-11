@@ -80,8 +80,9 @@ const B = (ar, en) => ({ ar, en });
 const btn = (ar, en, url) => ({ label: B(ar, en), url });
 
 export function defaultSite() {
+  const IMGS = ['/img/a1.jpg','/img/a2.jpg','/img/a3.jpg','/img/a4.jpg','/img/a5.jpg','/img/a6.jpg','/img/a7.jpg','/img/a8.jpg','/img/a9.jpg','/img/c1.jpg','/img/c2.jpg','/img/c3.jpg'];
   const clients = Array.from({ length: 12 }, (_, i) => ({
-    image: '', title: B(`اسم العميل — مثال ${i + 1}`, `Client name — sample ${i + 1}`),
+    image: IMGS[i % IMGS.length], title: B(`اسم العميل — مثال ${i + 1}`, `Client name — sample ${i + 1}`),
     subtitle: B('استراتيجية وسائل التواصل', 'Social media strategy'),
     period: B('٢٠٢٤', '2024'), href: '#', style: 'image'
   }));
@@ -113,7 +114,7 @@ export function defaultSite() {
       role: B('كاتبة محتوى — عربي وإنجليزي', 'Content writer — Arabic & English'),
       types: B('أكتب مقالات، نصوص منتجات وواجهات، إعلانات، وسكربتات صوت.', 'I write articles, product and UI copy, ads, and audio scripts.'),
       btn1: btn('تواصل على واتساب', 'WhatsApp me', 'https://wa.me/249995166885'),
-      btn2: btn('حمّل السيرة الذاتية', 'Download CV', '')
+      btn2: btn('حمّل السيرة الذاتية', 'Download CV', '/cv')
     },
     about: {
       image: '/img/ct.jpg',
@@ -188,7 +189,7 @@ export function defaultSite() {
       title: B('تواصل', 'Contact'),
       text: B('عندك مشروع؟ ابعت موجز قصير وأنا أرد عليك.', 'Have a project? Send a short brief and I will reply.'),
       waLabel: B('واتساب', 'WhatsApp'), waUrl: 'https://wa.me/249995166885',
-      cvLabel: B('حمّل السيرة الذاتية', 'Download CV'), cvUrl: '',
+      cvLabel: B('حمّل السيرة الذاتية', 'Download CV'), cvUrl: '/cv',
       linkLabel: B('لينكتيري', 'Linktree'), linkUrl: '',
       city: B('القاهرة', 'Cairo'), phone: B('+249995166885', '+249995166885'), email: B('', '')
     },
@@ -381,7 +382,7 @@ ${contact.linkUrl ? `<a class="btn" href="${esc(contact.linkUrl)}" target="_blan
 </div>
 <div class="meta"><span>${t(contact.city)}</span><span dir="ltr">${t(contact.phone)}</span>${T(contact.email, L) ? `<span dir="ltr">${t(contact.email)}</span>` : ''}</div>
 </div>
-<div class="ph"></div>
+<div class="ph"><img src="/img/a9.jpg" alt=""></div>
 </div>
 </section></div>
 
