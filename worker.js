@@ -215,7 +215,7 @@ function renderBody(raw, title) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i], nx = lines[i + 1] || '';
     if (BADGE.test(l) || CTA.test(l)) { (cur ? cur.tags : (cur = { tags: [], desc: [] }).tags).push(l); continue; }
-    const isTitle = l.length <= 62 && nx.length > 62 && !BADGE.test(nx);
+    const isTitle = l.length <= 62 && nx.length > 45 && !/[.؟!]$/.test(l) && !BADGE.test(nx);
     if (isTitle) { close(); cur = { title: l, desc: [], tags: [] }; }
     else if (l.length <= 30 && cur && cur.desc.length === 0) { cur.tags.push(l); }
     else if (cur) { cur.desc.push(l); }
