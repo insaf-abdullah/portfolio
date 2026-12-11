@@ -128,7 +128,7 @@ function foot(c) {
 </footer></div></body></html>`;
 }
 
-const BANNED = /أكاديمية|اكاديمية|قناة يوتيوب|يوتيوب|YouTube|GLD/i;
+const BANNED = /أكاديمية|اكاديمية|GLD|يوتيوب|YouTube/i;
 function parseItems(body) {
   const lines = String(body || '').split('\n').map(l => l.trim()).filter(Boolean);
   const rest = lines.slice(2);
@@ -153,7 +153,7 @@ export function renderHome(c) {
 </div>
 
 <div class="wrap"><section class="sec">
-<div class="sechead"><h2>شغلي المختار</h2><span class="n">03</span></div>
+<div class="sechead"><h2>شغلي المختار</h2><span class="n">${String(CASE_STUDIES.length).padStart(2, '0')}</span></div>
 <div class="work">${tiles}</div>
 </section></div>
 
@@ -219,7 +219,7 @@ ${x.result ? `<dt>القيمة</dt><dd>${esc(x.result)}</dd>` : ''}
 </dl>
 </section>`).join('');
   return head(c, 'دراسات الحالة · ' + c.identity.name) + top(c) + `
-<div class="wrap"><div class="pagehead"><h1>دراسات الحالة</h1><p>ثلاثة مشاريع حقيقية، كل واحد بالمشكلة والقرار والنموذج المكتوب.</p></div>
+<div class="wrap"><div class="pagehead"><h1>دراسات الحالة</h1><p>مشاريع حقيقية، كل واحد بالمشكلة والقرار والنموذج المكتوب.</p></div>
 ${studies}</div>` + foot(c);
 }
 
