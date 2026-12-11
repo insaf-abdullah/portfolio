@@ -168,6 +168,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .shead h2{font-size:44px}
 .pnum{font-family:var(--mono);font-size:12px;color:var(--accent);direction:ltr}
 .txt{font-size:15.5px;line-height:2;color:var(--body);white-space:pre-wrap;max-width:70ch}
+.hgroup{display:flex;align-items:baseline;gap:14px}
+.items{list-style:none;margin-top:6px;border-top:1px solid var(--hair)}
+.items li{display:grid;gap:3px;border-bottom:1px solid var(--hair);padding:15px 0}
+.items .it{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.5}
+.items .id{color:var(--body);font-size:14.5px;line-height:1.95}
+.items .id b{font-weight:600;color:var(--ink)}
 .people{list-style:none;border-top:2px solid var(--ink);margin-top:20px}
 .people li{display:flex;gap:18px;border-bottom:1px solid var(--hair);padding:12px 0;font-size:15px}
 .people .nm{font-family:var(--display);font-weight:700;font-size:19px}
@@ -177,6 +183,27 @@ footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;
 @media(max-width:900px){.cname{font-size:52px}.cword{font-size:56px}.crole{font-size:18px}.shead h2{font-size:28px}.wrap{padding:0 20px}.cover{padding:34px 20px 32px}}
 `;
 
+
+function renderBody(raw) {
+  const LABEL = /^\d{2}\s*\/\s*[A-Za-z &]+$/;
+  const lines = String(raw).split('\n').map(l => l.trim()).filter(Boolean).filter(l => !LABEL.test(l));
+  const out = []; let items = [];
+  const flush = () => { if (items.length) { out.push('<ul class="items">' + items.join('') + '</ul>'); items = []; } };
+  const isTitle = (l, nx) => l.length <= 62 && nx && nx.length > 62;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], nx = lines[i + 1];
+    if (isTitle(l, nx)) {
+      items.push(`<li><span class="it">${esc(l)}</span><span class="id">${esc(nx)}</span></li>`);
+      i++;
+    } else {
+      flush();
+      out.push(`<p class="txt">${esc(l)}</p>`);
+    }
+  }
+  flush();
+  return out.join('');
+}
+
 function renderSite(c) {
   const s = c.sections || {};
   const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact']
@@ -185,8 +212,8 @@ function renderSite(c) {
   const blocks = order.map(k => {
     const sec = s[k] || {};
     n++;
-    let inner = `<div class="shead"><span class="pnum">${String(n).padStart(2, '0')}</span><h2>${esc(sec.title || k)}</h2></div>`;
-    if (sec.body) inner += String(sec.body).split(/\n{2,}/).map(par => `<p class="txt">${esc(par).replace(/\n/g, '<br>')}</p>`).join('');
+    let inner = `<div class="shead"><div class="hgroup"><span class="pnum">${String(n).padStart(2, '0')}</span><h2>${esc(sec.title || k)}</h2></div></div>`;
+    if (sec.body) inner += renderBody(sec.body);
     if (k === 'learning') {
       const ppl = sec.people || [];
       if (ppl.length) {
