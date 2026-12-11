@@ -49,6 +49,15 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .tile:hover img{transform:scale(1.03)}
 .tile h3{font-family:var(--display);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.3;margin-top:12px}
 .tile p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.expgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,64px);margin-top:clamp(14px,2.4vw,28px)}
+.xcard{border-top:1px solid var(--ink);padding:clamp(16px,2vw,26px) 0 clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:6px}
+.xmeta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;direction:ltr}
+.xcat{direction:rtl;font-family:var(--sans);letter-spacing:0;font-size:11.5px;text-transform:none}
+.xcard h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,32px);line-height:1.25}
+.xrole{font-size:13.5px;color:var(--muted)}
+.xone{font-size:14.5px;line-height:1.9;color:#333;margin-top:4px}
+.xlink{align-self:flex-start;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;border-bottom:1px solid var(--ink);padding-bottom:2px;direction:ltr}
+@media(max-width:760px){.expgrid{grid-template-columns:1fr}}
 /* fields */
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,64px);margin-top:clamp(8px,1.6vw,16px)}
 .field{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--wash);padding:13px 0;font-size:15.5px}
@@ -165,7 +174,7 @@ export function renderHome(c) {
 <div class="wrap"><section class="sec" id="contact">
 <div class="sechead"><h2>تواصل</h2><span class="n">—</span></div>
 <div class="contact">
-<div><p class="big">${esc((s.contact || {}).body || '')}</p>
+<div><p class="big">${esc(contactLine(s))}</p>
 ${wa.whatsapp ? `<a class="wa" href="${esc(wa.wa_link)}"><span dir="ltr">${esc(wa.whatsapp)}</span></a>` : ''}</div>
 <div class="ph"><img src="${IMG.contact}" alt="" loading="lazy"></div>
 </div>
@@ -223,12 +232,65 @@ ${x.result ? `<dt>القيمة</dt><dd>${esc(x.result)}</dd>` : ''}
 ${studies}</div>` + foot(c);
 }
 
+function parseExp(body) {
+  const all = String(body || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const lines = all.slice(2);
+  const blocks = [];
+  let cur = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    cur.push(l);
+    const isTerm = l === 'افتح الموقع ←' || l.startsWith('افتح ') || l.includes('يُعرض عند الطلب');
+    if (isTerm) {
+      if (lines[i + 1]) { cur.push(lines[i + 1]); i++; }
+      blocks.push(cur); cur = [];
+    }
+  }
+  if (cur.length) blocks.push(cur);
+  return blocks.map(b => {
+    const L = b.slice();
+    let link = '', status = '', tag = '';
+    if (L.length >= 7) {
+      tag = L.pop();
+      const term = L.pop();
+      if (term === 'افتح الموقع ←') link = /[.]/.test(tag) ? 'https://' + tag : '';
+      else status = term;
+    }
+    const n = L.length;
+    const category = L[0] || '';
+    const name = n >= 4 ? L[n - 4] : (L[1] || '');
+    const role = n >= 3 ? L[n - 3] : '';
+    const desc = n >= 2 ? L[n - 2] : '';
+    const quote = n >= 1 ? L[n - 1] : '';
+    return { category, name, role, desc, quote, link, status, tag };
+  }).filter(x => x.name && !EXPBAN.test([x.category, x.name, x.role, x.desc, x.quote, x.status, x.tag].join(' ')));
+}
+
+const EXPBAN = /أكاديمية|اكاديمية|GLD|يوتيوب|YouTube|قناة|NOWAYSCIENCE|سكربت صوتي|اختيار النيش|حلقة من|٥٠٦٣|٢٦٠٣/i;
+
+const contactLine = c => {
+  let t = String(((c.sections || {}).contact || {}).body || '');
+  t = t.replace(/\+?\d[\d\s]{6,}/g, ' ').replace(/ابعت على واتساب/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  return t || 'عندك شغل نبدأه؟';
+};
+
+const oneLine = t => {
+  const s = String(t || '').split(/(?<=[.؟!])\s/)[0].trim();
+  return s.length > 118 ? s.slice(0, 115).trimEnd() + '…' : s;
+};
+
 export function renderAboutPage(c) {
   const s = c.sections || {};
-  const EXPBAN = /أكاديمية|اكاديمية|GLD|يوتيوب|YouTube|قناة|NOWAYSCIENCE|سكربت صوتي|اختيار النيش|حلقة من|٥٠٦٣|٢٦٠٣/i;
-  const exp = parseItems((s.experience || {}).body).filter(e => !EXPBAN.test((e.title||'') + ' ' + (e.desc||'')));
+  const exp = parseExp((s.experience || {}).body);
+  const cards = exp.map(e => `<article class="xcard">
+<div class="xmeta"><span class="xcat">${esc(e.category)}</span><span>${esc(e.link ? e.link.replace('https://', '') : (e.tag || e.status || ''))}</span></div>
+<h3>${esc(e.name)}</h3>
+<p class="xrole">${esc(e.role)}</p>
+<p class="xone">${esc(oneLine(e.desc))}</p>
+${e.link ? `<a class="xlink" href="${esc(e.link)}" target="_blank" rel="noopener">افتح الموقع ←</a>` : ''}
+</article>`).join('');
   return head(c, 'عني · ' + c.identity.name) + top(c) + `
 <div class="wrap"><div class="pagehead"><h1>عني</h1><p>${esc(c.identity.standfirst || '')}</p></div>
-${exp.map(e => `<div class="row"><h3>${esc(e.title)}</h3><p>${linkify(esc(e.desc))}</p></div>`).join('')}
+<div class="expgrid">${cards}</div>
 <div style="height:70px"></div></div>` + foot(c);
 }
