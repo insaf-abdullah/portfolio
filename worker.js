@@ -169,6 +169,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .pnum{font-family:var(--mono);font-size:12px;color:var(--accent);direction:ltr}
 .txt{font-size:15.5px;line-height:2;color:var(--body);white-space:pre-wrap;max-width:70ch}
 .hgroup{display:flex;align-items:baseline;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--body);margin:12px 0 2px}
+.txt a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
 .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;margin:14px 0 2px}
 .items{list-style:none;margin-top:6px;border-top:1px solid var(--hair)}
 .items li{display:grid;gap:3px;border-bottom:1px solid var(--hair);padding:15px 0}
@@ -184,6 +186,12 @@ footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;
 @media(max-width:900px){.cname{font-size:52px}.cword{font-size:56px}.crole{font-size:18px}.shead h2{font-size:28px}.wrap{padding:0 20px}.cover{padding:34px 20px 32px}}
 `;
 
+
+
+function linkify(t) {
+  return t.replace(/([a-z0-9-]+\.(?:workers\.dev|com|net|org|io|me|co)(?:\/[^\s<]*)?)/g,
+    m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`);
+}
 
 function renderBody(raw, title) {
   const LABEL = /^\d{2}\s*\/\s*[A-Za-z &]+$/;
@@ -203,9 +211,12 @@ function renderBody(raw, title) {
     } else if (isTitle(l, nx)) {
       items.push(`<li><span class="it">${esc(l)}</span><span class="id">${esc(nx)}</span></li>`);
       i++;
+    } else if (l.length <= 30) {
+      flush();
+      out.push(`<div class="eyebrow">${esc(l)}</div>`);
     } else {
       flush();
-      out.push(`<p class="txt">${esc(l)}</p>`);
+      out.push(`<p class="txt">${linkify(esc(l))}</p>`);
     }
   }
   flush();
