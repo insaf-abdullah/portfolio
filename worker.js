@@ -169,6 +169,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .pnum{font-family:var(--mono);font-size:12px;color:var(--accent);direction:ltr}
 .txt{font-size:15.5px;line-height:2;color:var(--body);white-space:pre-wrap;max-width:70ch}
 .hgroup{display:flex;align-items:baseline;gap:14px}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;margin:14px 0 2px}
 .items{list-style:none;margin-top:6px;border-top:1px solid var(--hair)}
 .items li{display:grid;gap:3px;border-bottom:1px solid var(--hair);padding:15px 0}
 .items .it{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.5}
@@ -184,15 +185,22 @@ footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;
 `;
 
 
-function renderBody(raw) {
+function renderBody(raw, title) {
   const LABEL = /^\d{2}\s*\/\s*[A-Za-z &]+$/;
-  const lines = String(raw).split('\n').map(l => l.trim()).filter(Boolean).filter(l => !LABEL.test(l));
+  const BADGE = /^(نموذج تجريبي|اقرا النموذج|افتح الموقع ←|Speculative Portfolio Project|INDUSTRY \d+)$/;
+  const norm = t => String(t).replace(/[\s\u200f\u200e.,،؛:!؟«»\-—–]/g, '');
+  const T = norm(title || '');
+  const lines = String(raw).split('\n').map(l => l.trim()).filter(Boolean)
+    .filter(l => !LABEL.test(l) && (!T || norm(l) !== T));
   const out = []; let items = [];
   const flush = () => { if (items.length) { out.push('<ul class="items">' + items.join('') + '</ul>'); items = []; } };
   const isTitle = (l, nx) => l.length <= 62 && nx && nx.length > 62;
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i], nx = lines[i + 1];
-    if (isTitle(l, nx)) {
+    if (BADGE.test(l)) {
+      flush();
+      out.push(`<div class="badge">${esc(l)}</div>`);
+    } else if (isTitle(l, nx)) {
       items.push(`<li><span class="it">${esc(l)}</span><span class="id">${esc(nx)}</span></li>`);
       i++;
     } else {
@@ -213,7 +221,7 @@ function renderSite(c) {
     const sec = s[k] || {};
     n++;
     let inner = `<div class="shead"><div class="hgroup"><span class="pnum">${String(n).padStart(2, '0')}</span><h2>${esc(sec.title || k)}</h2></div></div>`;
-    if (sec.body) inner += renderBody(sec.body);
+    if (sec.body) inner += renderBody(sec.body, sec.title);
     if (k === 'learning') {
       const ppl = sec.people || [];
       if (ppl.length) {
