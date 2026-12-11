@@ -459,17 +459,20 @@ function plainField(sec, key, label, val, path, dir){
   i.oninput = () => { setIn(SITE, path, i.value); dirty(); };
   w.appendChild(i); return w;
 }
+const srcOf = v => { try { return new URL(v, location.href).href; } catch { return v; } };
 function imageField(sec, key, label, val, path){
   const w = el('div'); w.appendChild(el('label', null, label));
   const row = el('div'); row.style.display='flex'; row.style.alignItems='center'; row.style.gap='8px';
-  if(val){ const im=document.createElement('img'); im.src=val; im.className='thumb'; row.appendChild(im); }
+  const ph = el('div'); ph.style.cssText='width:64px;height:44px;border:1px solid #ddd;border-radius:4px;background:#f2f0ed;display:grid;place-items:center;font-size:10px;color:#999;flex:none';
+  ph.textContent = val ? '' : 'فاضي';
+  if(val){ const im=document.createElement('img'); im.className='thumb'; im.style.margin='0'; im.src=srcOf(val); im.onerror=()=>{ im.remove(); ph.textContent='مش لاقيها'; }; row.appendChild(ph); row.appendChild(im); } else row.appendChild(ph);
   const i=document.createElement('input'); i.type='text'; i.value=val||''; i.dir='ltr'; i.placeholder='/img/...';
   i.oninput=()=>{ setIn(SITE,path,i.value); dirty(); };
   row.appendChild(i);
   const up=el('button','mini','ارفع صورة'); up.type='button';
   const f=document.createElement('input'); f.type='file'; f.accept='image/*'; f.style.display='none';
   up.onclick=()=>f.click();
-  f.onchange=async()=>{ const file=f.files[0]; if(!file) return; const buf=await file.arrayBuffer(); const b64=btoa(String.fromCharCode(...new Uint8Array(buf))); setStatus('بنرفع...'); const r=await fetch('/admin/api/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:file.name,b64})}); const j=await r.json(); if(j.url){ i.value=j.url; setIn(SITE,path,j.url); dirty(); if(j.url){const im=document.createElement('img'); im.src=j.url; im.className='thumb'; row.insertBefore(im,row.firstChild);} setStatus('اترفعت'); } else setStatus('فشل الرفع'); };
+  f.onchange=async()=>{ const file=f.files[0]; if(!file) return; const buf=await file.arrayBuffer(); const b64=btoa(String.fromCharCode(...new Uint8Array(buf))); setStatus('بنرفع...'); const r=await fetch('/admin/api/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:file.name,b64})}); const j=await r.json(); if(j.url){ i.value=j.url; setIn(SITE,path,j.url); dirty(); const old=row.querySelector('img'); if(old) old.remove(); const im=document.createElement('img'); im.className='thumb'; im.style.margin='0'; im.src=srcOf(j.url); row.insertBefore(im, ph.nextSibling); ph.textContent=''; setStatus('اترفعت الصورة ✓ — دوس حفظ ونشر'); } else setStatus('فشل الرفع: ' + (j.error||'')); };
   row.appendChild(up); row.appendChild(f);
   w.appendChild(row); return w;
 }
