@@ -225,6 +225,12 @@ h3,h4{font-family:var(--display);font-weight:700;line-height:1.3}
 .abody h4{font-size:19px;margin:26px 0 8px;color:var(--ink)}
 .abody strong{font-weight:600;color:var(--ink)}
 @media(max-width:760px){.art>summary{grid-template-columns:34px 1fr;gap:8px 12px}.art .as{grid-column:2}.abody{padding-inline-start:0}}
+.close{display:grid;gap:clamp(14px,2.4vw,26px);padding:clamp(18px,3.4vw,40px) 0 clamp(10px,2vw,20px)}
+.close .ctxt{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.9vw,40px);line-height:1.55;color:var(--ink);max-width:26ch}
+.cwanum{font-family:var(--mono);color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);font-size:1.1em;unicode-bidi:isolate;padding-bottom:2px}
+.cwa{display:inline-flex;align-items:baseline;gap:18px;font-family:var(--mono);font-size:clamp(22px,3.4vw,44px);color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:8px;justify-self:start;transition:opacity .18s ease}
+.cwa:hover{opacity:.7}
+.cwa .l{font-family:var(--sans);font-size:13px;color:var(--muted);direction:rtl}
 /* footer */
 footer.site{border-top:2px solid var(--ink);padding:clamp(24px,4vw,40px) 0;font-size:13px;color:var(--muted)}
 footer.site a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
@@ -296,7 +302,7 @@ function renderArticles() {
   const items = ARTICLES.map(a => `<details class="art" id="art-${a.n}">
 <summary><span class="ai">${esc(String(a.n).padStart(2, '0'))}</span><span class="at">${esc(a.title)}</span><span class="as">${esc(a.summary)}</span></summary>
 <div class="abody">${para(a.body)}</div></details>`).join('');
-  return `<section class="page" id="articles"><div class="wrap"><div class="shead"><h2>مقالات</h2><span class="pnum">${String(ARTICLES.length).padStart(2, '0')}</span></div><div class="arts">${items}</div></div></section>`;
+  return `<section class="page" id="articles"><div class="wrap"><div class="shead"><h2>مقالات</h2><span class="pnum">07</span></div><div class="arts">${items}</div></div></section>`;
 }
 
 function renderCaseStudies() {
@@ -319,7 +325,18 @@ function renderSite(c) {
   const blocks = order.map(k => {
     const sec = s[k] || {};
     n++;
-    let inner = `<div class="shead"><h2>${esc(sec.title || k)}</h2><span class="pnum">${String(n).padStart(2, '0')}</span></div>`;
+    const num = k === 'contact' ? n + 1 : n;
+    let inner = `<div class="shead"><h2>${esc(sec.title || k)}</h2><span class="pnum">${String(num).padStart(2, '0')}</span></div>`;
+    if (k === 'contact') {
+      const wa = c.contacts || {};
+      const bodyHtml = sec.body
+        ? esc(sec.body).replace(esc(wa.whatsapp || '\u0000'), `<a class="cwanum" href="${esc(wa.wa_link || '#')}" dir="ltr">${esc(wa.whatsapp || '')}</a>`)
+        : '';
+      inner += `<div class="close">${bodyHtml ? `<p class="ctxt">${bodyHtml}</p>` : ''}` +
+        (wa.linktree ? `<a class="cwa" href="${esc(wa.linktree)}"><span class="l">Linktree</span><span dir="ltr">${esc(wa.linktree)}</span></a>` : '') +
+        `</div>`;
+      return `<section class="page" id="${k}"><div class="wrap">${inner}</div></section>`;
+    }
     if (k === 'cases') inner += renderCaseStudies();
     if (sec.body) inner += renderBody(sec.body, sec.title);
     if (k === 'learning') {
