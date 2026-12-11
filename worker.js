@@ -1,6 +1,6 @@
 import { ARTICLES } from './articles.js';
 import { CASE_STUDIES } from './case-studies.js';
-import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, renderAboutPage } from './site2.js';
+import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, renderAboutPage, renderWorkPage, renderCvPage } from './site2.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
 // كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
@@ -665,6 +665,14 @@ export default {
     }
     if (p === '/about') {
       return html(renderAboutPage(await getContent(env)));
+    }
+    if (p.startsWith('/work/')) {
+      const page = renderWorkPage(await getContent(env), p.split('/')[2]);
+      if (!page) return new Response('مش موجود', { status: 404 });
+      return html(page);
+    }
+    if (p === '/cv') {
+      return html(renderCvPage(await getContent(env)));
     }
 
     return new Response('مش موجود', { status: 404 });
