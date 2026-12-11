@@ -179,7 +179,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .card .cd{font-size:15px;color:#333;line-height:1.7;margin:0}
 .card .cl{font-family:var(--mono);font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;direction:ltr;justify-self:start}
 .txt a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
-.cstudies{margin:10px 0 36px}
+.cstudies{margin:0 0 36px}
+.cstudies .cstudy:first-child{border-top:0;padding-top:4px}
 .cstudy{border-top:2px solid var(--ink);padding:20px 0 6px}
 .cstudy:last-child{border-bottom:2px solid var(--ink)}
 .cstop{display:flex;align-items:baseline;gap:12px}
