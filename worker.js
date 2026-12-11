@@ -1,4 +1,5 @@
 import { ARTICLES } from './articles.js';
+import { CASE_STUDIES } from './case-studies.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
 // كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
@@ -178,6 +179,17 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .card .cd{font-size:15px;color:#333;line-height:1.7;margin:0}
 .card .cl{font-family:var(--mono);font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;direction:ltr;justify-self:start}
 .txt a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
+.cstudies{margin:10px 0 36px}
+.cstudy{border-top:2px solid var(--ink);padding:20px 0 6px}
+.cstudy:last-child{border-bottom:2px solid var(--ink)}
+.cstop{display:flex;align-items:baseline;gap:12px}
+.csn{font-family:var(--mono);font-size:12px;color:var(--accent);direction:ltr}
+.cstop h3{font-family:var(--display);font-weight:700;font-size:23px}
+.csk{font-size:13px;color:var(--body);margin:4px 0 14px}
+.csrow{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:9px 0;border-top:1px solid var(--hair)}
+.cslab{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--accent);padding-top:4px}
+.csrow p{font-size:15px;line-height:1.85;color:var(--body)}
+@media(max-width:640px){.csrow{grid-template-columns:1fr;gap:2px}.cslab{padding-top:0}}
 .arts{margin-top:8px;border-top:1px solid var(--hair)}
 .art{border-bottom:1px solid var(--hair);padding:0}
 .art>summary{cursor:pointer;list-style:none;padding:18px 0;display:grid;gap:6px}
@@ -270,6 +282,17 @@ function renderArticles() {
   return `<section class="page" id="articles"><div class="wrap"><div class="shead"><h2>مقالات</h2><span class="pnum">${String(ARTICLES.length).padStart(2, '0')}</span></div><div class="arts">${items}</div></div></section>`;
 }
 
+function renderCaseStudies() {
+  if (!CASE_STUDIES || !CASE_STUDIES.length) return '';
+  const row = (lab, t) => t ? `<div class="csrow"><span class="cslab">${lab}</span><p>${linkify(esc(t))}</p></div>` : '';
+  const items = CASE_STUDIES.map(c => `<article class="cstudy">
+<div class="cstop"><span class="csn">${String(c.n).padStart(2, '0')}</span><h3>${esc(c.name)}</h3></div>
+<p class="csk">${esc(c.kicker || '')}</p>
+${row('المشكلة', c.problem)}${row('دوري', c.role)}${row('القرار', c.decision)}${row('المخرج', c.output)}${row('النتيجة', c.result)}
+</article>`).join('');
+  return `<div class="cstudies">${items}</div>`;
+}
+
 function renderSite(c) {
   const s = c.sections || {};
   const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact']
@@ -280,6 +303,7 @@ function renderSite(c) {
     const sec = s[k] || {};
     n++;
     let inner = `<div class="shead"><h2>${esc(sec.title || k)}</h2><span class="pnum">${String(n).padStart(2, '0')}</span></div>`;
+    if (k === 'cases') inner += renderCaseStudies();
     if (sec.body) inner += renderBody(sec.body, sec.title);
     if (k === 'learning') {
       const ppl = sec.people || [];
