@@ -276,7 +276,7 @@ const contactLine = c => {
 
 const oneLine = t => {
   const s = String(t || '').split(/(?<=[.؟!])\s/)[0].trim();
-  return s.length > 118 ? s.slice(0, 115).trimEnd() + '…' : s;
+  return s.length > 98 ? s.slice(0, 95).trimEnd().replace(/[،\s]+$/,'') + '…' : s;
 };
 
 export function renderAboutPage(c) {
