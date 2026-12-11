@@ -1,0 +1,420 @@
+// لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
+// المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
+// كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
+
+const SESSION_COOKIE = 'insaf_sess';
+const KV_CONTENT = 'content';
+const KV_DRAFT = 'draft';
+const KV_VER = 'versions';
+const MAX_VERSIONS = 20;
+
+const DEFAULT_CONTENT = {
+  identity: {
+    name: 'إنصاف عبدالله',
+    role: 'كاتبة محتوى عربي وإنجليزي · صفحات · مقالات · استراتيجية محتوى',
+    kicker: 'PORTFOLIO · 2026',
+    city: 'القاهرة',
+    year: '2026',
+    standfirst: 'أكتب ما يمكن إثباته: ست دراسات حالة أعملها الآن، وخمسة وأربعون نموذجًا مكتوبًا على مواصفات ثمانية صناعات.'
+  },
+  meta: { studies: 6, written_samples: 45, industry_files: 8, orgs: 6 },
+  contacts: { whatsapp: '+249995166885', wa_link: 'https://wa.me/249995166885', linktree: '' },
+  sections: {
+    about: { title: 'عني', body: '' },
+    services: { title: 'خدماتي', body: '' },
+    skills: { title: 'مهاراتي', body: '' },
+    experience: { title: 'خبرتي', body: '' },
+    cases: { title: 'دراسات الحالة', body: '' },
+    models: { title: 'نماذج أخرى', body: '' },
+    learning: { title: 'أشخاص تعلمت منهم', body: '', people: [] },
+    contact: { title: 'تواصل', body: '' }
+  }
+};
+
+/* ---------- helpers ---------- */
+const enc = new TextEncoder();
+
+async function sha256hex(str) {
+  const d = await crypto.subtle.digest('SHA-256', enc.encode(str));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function b64url(bytes) {
+  let s = btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  return s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function hmac(secret, msg) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+}
+
+function parseCookies(req) {
+  const h = req.headers.get('Cookie') || '';
+  const out = {};
+  h.split(';').forEach(p => {
+    const i = p.indexOf('=');
+    if (i > 0) out[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
+  });
+  return out;
+}
+
+async function makeSession(secret) {
+  const exp = Date.now() + 1000 * 60 * 60 * 12;
+  const payload = `admin.${exp}`;
+  const sig = await hmac(secret, payload);
+  return `${payload}.${sig}`;
+}
+
+async function checkSession(req, secret) {
+  const raw = parseCookies(req)[SESSION_COOKIE];
+  if (!raw) return false;
+  const parts = raw.split('.');
+  if (parts.length !== 3) return false;
+  const [who, exp, sig] = parts;
+  if (who !== 'admin') return false;
+  if (Number(exp) < Date.now()) return false;
+  return (await hmac(secret, `${who}.${exp}`)) === sig;
+}
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }
+  });
+}
+
+function html(body, status = 200, headers = {}) {
+  return new Response(body, {
+    status,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...headers }
+  });
+}
+
+async function getContent(env) {
+  const raw = await env.CONTENT.get(KV_CONTENT);
+  if (!raw) return DEFAULT_CONTENT;
+  try { return JSON.parse(raw); } catch { return DEFAULT_CONTENT; }
+}
+
+async function getDraft(env) {
+  const raw = await env.CONTENT.get(KV_DRAFT);
+  if (!raw) return await getContent(env);
+  try { return JSON.parse(raw); } catch { return await getContent(env); }
+}
+
+/* ---------- site render ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const CSS = `
+:root{--ink:#111;--body:#3a3a3a;--accent:#0B5A38;--hair:#d8d4cc;--paper:#fff;--warm:#f6f1e7;
+--display:"Noto Naskh Arabic",serif;--sans:"IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"Space Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.mast{border-bottom:2px solid var(--ink);padding:18px 0}
+.mast .in{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mast .who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px}
+.mast nav{display:flex;gap:18px;font-size:12.5px;color:var(--body)}
+.cover{padding:64px 56px 56px;border:2px solid var(--ink);margin:34px 0 0}
+.ctop{display:flex;align-items:center;gap:14px}
+.crule{height:6px;background:var(--accent);width:64px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
+.cname{font-size:104px;margin-top:14px}
+.crole{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.6;margin-top:12px}
+.cstand{font-size:15px;line-height:1.95;color:var(--body);max-width:52ch;margin-top:16px}
+.cmeta{display:flex;margin-top:34px;border-top:2px solid var(--ink)}
+.cmeta span{display:flex;flex-direction:column;padding:14px 28px 0;border-inline-start:1px solid var(--hair);font-size:11px;color:var(--body)}
+.cmeta span:first-child{border:0;padding-inline-start:0}
+.cmeta b{font-family:var(--mono);font-size:26px;direction:ltr}
+.cword{font-family:var(--display);font-size:126px;font-weight:700;letter-spacing:.06em;direction:ltr;text-align:left;margin-top:38px;border-top:2px solid var(--ink);padding-top:10px}
+.page{border-top:2px solid var(--ink);padding:56px 0 64px}
+.shead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.shead h2{font-size:44px}
+.pnum{font-family:var(--mono);font-size:12px;color:var(--accent);direction:ltr}
+.txt{font-size:15.5px;line-height:2;color:var(--body);white-space:pre-wrap;max-width:70ch}
+.people{list-style:none;border-top:2px solid var(--ink);margin-top:20px}
+.people li{display:flex;gap:18px;border-bottom:1px solid var(--hair);padding:12px 0;font-size:15px}
+.people .nm{font-family:var(--display);font-weight:700;font-size:19px}
+.people .fd{color:var(--body);font-size:13px}
+.people a{color:var(--accent);border-bottom:2px solid var(--accent);text-decoration:none}
+footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;font-size:13px;color:var(--body)}
+@media(max-width:900px){.cname{font-size:52px}.cword{font-size:56px}.crole{font-size:18px}.shead h2{font-size:28px}.wrap{padding:0 20px}.cover{padding:34px 20px 32px}}
+`;
+
+function renderSite(c) {
+  const s = c.sections || {};
+  const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact'];
+  let n = 2;
+  const blocks = order.map(k => {
+    const sec = s[k] || {};
+    n++;
+    let inner = `<div class="shead"><span class="pnum">${String(n).padStart(2, '0')}</span><h2>${esc(sec.title || k)}</h2></div>`;
+    if (sec.body) inner += `<p class="txt">${esc(sec.body)}</p>`;
+    if (k === 'learning') {
+      const ppl = sec.people || [];
+      if (ppl.length) {
+        inner += '<ul class="people">' + ppl.map(p =>
+          `<li><span class="nm">${esc(p.name || '')}</span><span class="fd">${esc(p.field || '')}</span>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">الرابط</a>` : ''}</li>`
+        ).join('') + '</ul>';
+      } else {
+        inner += '<p class="txt">بيتعبّى من الداشبورد.</p>';
+      }
+    }
+    return `<section class="page" id="${k}"><div class="wrap">${inner}</div></section>`;
+  }).join('');
+
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(c.identity.name)} · ${esc(c.identity.role)}</title>
+<meta name="description" content="${esc(c.identity.role)}">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>${CSS}</style></head><body>
+<header class="mast"><div class="wrap in">
+<div class="who">${esc(c.identity.name)}</div>
+<nav><span>${esc(c.identity.city)} · ${esc(c.identity.year)}</span></nav>
+</div></header>
+<section class="page" id="cover"><div class="wrap"><div class="cover">
+<div class="ctop"><div class="crule"></div><p class="kicker">${esc(c.identity.kicker)}</p></div>
+<h1 class="cname">${esc(c.identity.name)}</h1>
+<p class="crole">${esc(c.identity.role)}</p>
+${c.identity.standfirst ? `<p class="cstand">${esc(c.identity.standfirst)}</p>` : ''}
+<div class="cmeta">
+<span><b>${String(c.meta.studies).padStart(2, '0')}</b>دراسات حالة</span>
+<span><b>${String(c.meta.written_samples).padStart(2, '0')}</b>نموذج مكتوب</span>
+<span><b>${String(c.meta.industry_files).padStart(2, '0')}</b>ملفات صناعات</span>
+<span><b>${String(c.meta.orgs).padStart(2, '0')}</b>أعمال جهة</span>
+</div>
+<div class="cword">PORTFOLIO</div>
+</div></div></section>
+${blocks}
+<footer class="site"><div class="wrap">
+${esc(c.identity.name)} · ملف أعمال ${esc(c.identity.year)} — ${esc(c.identity.city)}
+${c.contacts.whatsapp ? ` · <a href="${esc(c.contacts.wa_link)}" style="color:#0B5A38">واتساب ${esc(c.contacts.whatsapp)}</a>` : ''}
+${c.contacts.linktree ? ` · <a href="${esc(c.contacts.linktree)}" style="color:#0B5A38">Linktree</a>` : ''}
+</div></footer>
+</body></html>`;
+}
+
+/* ---------- admin UI ---------- */
+const ADMIN_CSS = `
+:root{--ink:#111;--body:#3a3a3a;--accent:#0B5A38;--hair:#dcd8d0;--bg:#fff;--warm:#f6f1e7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--warm);color:var(--ink)}
+header{background:#fff;border-bottom:2px solid var(--ink);padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+header b{font-family:"Noto Naskh Arabic",serif;font-size:20px}
+.grid{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:calc(100vh - 58px)}
+aside{background:#fff;border-inline-start:2px solid var(--ink);padding:16px 0}
+aside a{display:block;padding:10px 20px;color:var(--ink);text-decoration:none;font-size:14px;border-bottom:1px solid var(--hair)}
+aside a:hover{background:var(--warm)}
+main{padding:22px 26px}
+h2{font-family:"Noto Naskh Arabic",serif;font-size:26px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--body);margin:14px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border:2px solid var(--ink);background:#fff;font-family:inherit;font-size:14px}
+textarea{min-height:110px;line-height:1.8}
+button{padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+button.green{background:var(--accent);border-color:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.note{font-size:12px;color:var(--body);margin-top:10px}
+.list{list-style:none;margin-top:10px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.login{max-width:380px;margin:80px auto;background:#fff;border:2px solid var(--ink);padding:28px}
+`;
+
+function adminLogin(msg = '') {
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دخول اللوحة</title><style>${ADMIN_CSS}</style></head><body>
+<form class="login" method="POST" action="/admin/login">
+<h2>لوحة محتوى الموقع</h2>
+<label>كلمة المرور</label>
+<input type="password" name="password" autocomplete="current-password" required>
+<div class="row"><button class="green" type="submit">دخول</button></div>
+${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
+</form></body></html>`;
+}
+
+function adminApp(c, msg = '') {
+  const s = c.sections || {};
+  const secList = Object.keys(s).map(k => `<a href="#${k}">${esc(s[k].title || k)}</a>`).join('');
+  const fields = [];
+  fields.push(`<h2>الغلاف</h2>`);
+  fields.push(field('identity.name', 'الاسم', c.identity.name));
+  fields.push(field('identity.role', 'سطر التخصص', c.identity.role));
+  fields.push(field('identity.kicker', 'الكيكر', c.identity.kicker));
+  fields.push(field('identity.standfirst', 'السطر التعريفي', c.identity.standfirst, 'textarea'));
+  fields.push(field('identity.city', 'المدينة', c.identity.city));
+  fields.push(field('identity.year', 'السنة', c.identity.year));
+  fields.push(`<h2 style="margin-top:26px">الأرقام</h2>`);
+  fields.push(field('meta.studies', 'دراسات الحالة', c.meta.studies));
+  fields.push(field('meta.written_samples', 'نماذج مكتوبة', c.meta.written_samples));
+  fields.push(field('meta.industry_files', 'ملفات صناعات', c.meta.industry_files));
+  fields.push(field('meta.orgs', 'أعمال جهة', c.meta.orgs));
+  fields.push(`<h2 style="margin-top:26px">التواصل</h2>`);
+  fields.push(field('contacts.whatsapp', 'رقم واتساب', c.contacts.whatsapp));
+  fields.push(field('contacts.wa_link', 'رابط واتساب', c.contacts.wa_link));
+  fields.push(field('contacts.linktree', 'Linktree (سيبه فاضي لحد ما ييجي)', c.contacts.linktree));
+  for (const k of Object.keys(s)) {
+    fields.push(`<h2 id="${k}" style="margin-top:30px">${esc(s[k].title || k)}</h2>`);
+    fields.push(field(`sections.${k}.title`, 'العنوان', s[k].title || ''));
+    fields.push(field(`sections.${k}.body`, 'النص', s[k].body || '', 'textarea'));
+    if (k === 'learning') {
+      const ppl = s[k].people || [];
+      fields.push(`<label>الأشخاص (اسم | مجال | رابط) — كل واحد في سطر</label>
+<textarea name="sections.learning.people" data-people="1">${esc(ppl.map(p => [p.name || '', p.field || '', p.url || ''].join(' | ')).join('\n'))}</textarea>`);
+    }
+  }
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة المحتوى</title><style>${ADMIN_CSS}</style></head><body>
+<header><b>لوحة محتوى ${esc(c.identity.name)}</b>
+<div class="row" style="margin:0">
+<a href="/" target="_blank"><button class="ghost" type="button">فتح الموقع</button></a>
+<a href="/admin/preview" target="_blank"><button class="ghost" type="button">معاينة</button></a>
+<button class="ghost" type="button" onclick="save()">حفظ مسودة</button>
+<button class="green" type="button" onclick="publish()">نشر</button>
+</div></header>
+<div class="grid">
+<aside>${secList}<a href="#versions" onclick="loadVersions()">النسخ السابقة</a></aside>
+<main>
+<form id="f" onsubmit="return false">${fields.join('')}</form>
+<div class="row"><button class="ghost" type="button" onclick="save()">حفظ مسودة</button><button class="green" type="button" onclick="publish()">نشر</button></div>
+<div id="msg" class="note">${esc(msg)}</div>
+<div id="versions"></div>
+</main></div>
+<script>
+function collect(){
+  const out = {identity:{},meta:{},contacts:{},sections:{}};
+  document.querySelectorAll('#f input,#f textarea').forEach(el=>{
+    const p = el.name.split('.');
+    let v = el.value;
+    if (el.dataset.people) {
+      v = v.split('\\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [name,field,url]=l.split('|').map(x=>(x||'').trim());return {name,field,url};});
+      out.sections[p[1]][p[2]] = v; return;
+    }
+    if (p.length===2) out[p[0]][p[1]] = v;
+    else if (p.length===3) { out[p[0]][p[1]] = out[p[0]][p[1]]||{}; out[p[0]][p[1]][p[2]] = v; }
+  });
+  ['studies','written_samples','industry_files','orgs'].forEach(k=>{ out.meta[k]=Number(out.meta[k]||0); });
+  return out;
+}
+async function save(){
+  const r = await fetch('/admin/api/save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(collect())});
+  const j = await r.json(); document.getElementById('msg').textContent = j.ok ? 'اتحفظت مسودة. اضغط معاينة تشوفها.' : ('مشكلة: '+(j.error||''));
+}
+async function publish(){
+  await save();
+  const r = await fetch('/admin/api/publish',{method:'POST'});
+  const j = await r.json(); document.getElementById('msg').textContent = j.ok ? 'اتنشر. الموقع بقى بيعرض النسخة الجديدة.' : ('مشكلة: '+(j.error||''));
+}
+async function loadVersions(){
+  const r = await fetch('/admin/api/versions'); const j = await r.json();
+  const box = document.getElementById('versions');
+  if (!j.versions || !j.versions.length) { box.innerHTML = '<p class="note">مفيش نسخ محفوظة بعد.</p>'; return; }
+  box.innerHTML = '<h2 style="margin-top:26px">النسخ السابقة</h2><ul class="list">' + j.versions.map(v=>
+    '<li><span>'+v.at+'</span><button class="ghost" type="button" onclick="rollback(\\''+v.id+'\\')">رجوع للنسخة دي</button></li>').join('') + '</ul>';
+}
+async function rollback(id){
+  const r = await fetch('/admin/api/rollback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});
+  const j = await r.json(); document.getElementById('msg').textContent = j.ok ? 'رجعت النسخة القديمة واتنشرت.' : ('مشكلة: '+(j.error||''));
+  if (j.ok) setTimeout(()=>location.reload(),600);
+}
+</script></body></html>`;
+}
+
+function field(name, label, value, kind = 'input') {
+  const v = esc(value == null ? '' : value);
+  return kind === 'textarea'
+    ? `<label>${esc(label)}</label><textarea name="${name}">${v}</textarea>`
+    : `<label>${esc(label)}</label><input name="${name}" value="${v}">`;
+}
+
+/* ---------- router ---------- */
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const p = url.pathname;
+    const secret = env.SESSION_SECRET || 'dev-secret-change-me';
+    const authed = await checkSession(request, secret);
+
+    if (p === '/admin/login' && request.method === 'POST') {
+      const ip = request.headers.get('CF-Connecting-IP') || 'x';
+      const key = `rl:${ip}`;
+      const tries = Number(await env.CONTENT.get(key) || 0);
+      if (tries >= 8) return html(adminLogin('محاولات كتير. استنى شوية وجرب تاني.'), 429);
+      const form = await request.formData();
+      const pass = String(form.get('password') || '');
+      const hash = await sha256hex(pass);
+      const okHash = env.ADMIN_PASSWORD_HASH && hash === String(env.ADMIN_PASSWORD_HASH).toLowerCase();
+      const okPlain = env.ADMIN_PASSWORD && pass && pass === String(env.ADMIN_PASSWORD);
+      const ok = Boolean(okHash || okPlain);
+      if (!ok) {
+        await env.CONTENT.put(key, String(tries + 1), { expirationTtl: 900 });
+        return html(adminLogin('كلمة المرور غلط.'), 401);
+      }
+      await env.CONTENT.delete(key);
+      const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
+      return new Response(null, { status: 302, headers: { Location: '/admin', 'Set-Cookie': cookie } });
+    }
+
+    if (p === '/admin' || p === '/admin/') {
+      if (!authed) return html(adminLogin());
+      return html(adminApp(await getDraft(env)));
+    }
+
+    if (p === '/admin/preview') {
+      if (!authed) return html(adminLogin());
+      return html(renderSite(await getDraft(env)));
+    }
+
+    if (p === '/admin/api/save' && request.method === 'POST') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      const body = await request.json();
+      await env.CONTENT.put(KV_DRAFT, JSON.stringify(body));
+      return json({ ok: true });
+    }
+
+    if (p === '/admin/api/publish' && request.method === 'POST') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      const draft = await getDraft(env);
+      const current = await getContent(env);
+      const versions = JSON.parse(await env.CONTENT.get(KV_VER) || '[]');
+      versions.unshift({ id: String(Date.now()), at: new Date().toISOString().slice(0, 16).replace('T', ' '), data: current });
+      while (versions.length > MAX_VERSIONS) versions.pop();
+      await env.CONTENT.put(KV_VER, JSON.stringify(versions));
+      await env.CONTENT.put(KV_CONTENT, JSON.stringify(draft));
+      return json({ ok: true });
+    }
+
+    if (p === '/admin/api/versions') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      const versions = JSON.parse(await env.CONTENT.get(KV_VER) || '[]');
+      return json({ versions: versions.map(v => ({ id: v.id, at: v.at })) });
+    }
+
+    if (p === '/admin/api/rollback' && request.method === 'POST') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      const { id } = await request.json();
+      const versions = JSON.parse(await env.CONTENT.get(KV_VER) || '[]');
+      const v = versions.find(x => x.id === id);
+      if (!v) return json({ error: 'not found' }, 404);
+      await env.CONTENT.put(KV_CONTENT, JSON.stringify(v.data));
+      await env.CONTENT.put(KV_DRAFT, JSON.stringify(v.data));
+      return json({ ok: true });
+    }
+
+    if (p === '/favicon.png') {
+      const r = await env.CONTENT.get('favicon', 'arrayBuffer');
+      if (!r) return new Response('', { status: 404 });
+      return new Response(r, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' } });
+    }
+
+    if (p === '/' || p === '/index.html') {
+      return html(renderSite(await getContent(env)));
+    }
+
+    return new Response('مش موجود', { status: 404 });
+  }
+};
