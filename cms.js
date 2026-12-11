@@ -220,6 +220,8 @@ const PAT = {
 
 
 export const THEMES = {
+  sky: { label: { ar: 'أزرق فاتح — الافتراضي', en: 'Light blue — default' }, note: { ar: 'خلفية أزرق فاتح، عناوين أسود وأخضر ووردي، وأزرار بألوان صافية', en: 'Light blue background, black/green/pink headings, saturated buttons' }, icon: '◍',
+    vars: { '--ink': '#0D1218', '--paper': '#DDEFFC', '--muted': '#3F5566', '--wash': '#C6E1F5', '--line': '#0D1218', '--cardbg': '#FFFFFF', '--shadow': '0 10px 26px -20px rgba(13,18,24,.45)', '--heroov': 'linear-gradient(180deg,rgba(8,20,32,.34),rgba(8,18,28,.60))', '--pattern': 'none', '--psize': 'auto', '--c-green': '#0E9F45', '--c-pink': '#E02E6E', '--c-sky': '#1E9BE0', '--c-yellow': '#E9A800' } },
   zaha: { label: { ar: 'زها حديد — بارامتري', en: 'Zaha Hadid — parametric' }, note: { ar: 'منحنيات سايلة وخطوط كنتور وتدرّج ناعم يعطي إحساس مجسّم', en: 'Flowing curves, contour lines, soft modelling gradient' }, icon: '◠',
     vars: { '--ink': '#171512', '--paper': '#FFFDFA', '--muted': '#8A8580', '--wash': '#EFEAE1', '--line': '#171512', '--cardbg': '#FFFFFF', '--shadow': '0 24px 48px -36px rgba(23,21,18,.6)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.56))', '--pattern': PAT.zaha, '--psize': '320px 320px' } },
   big: { label: { ar: 'بياركه / BIG — جرافيك جسور', en: 'Bjarke / BIG — bold graphic' }, note: { ar: 'كتل متراكبة ومسطّحات diagrammatic بتباين عالي وظل حاد', en: 'Overlapping blocks, diagrammatic planes, high contrast, hard shadows' }, icon: '▛',
@@ -246,8 +248,10 @@ function themeCSS() {
 const CSS = `
 :root{--ink:#111;--muted:#8A8580;--wash:#EDEAE4;--paper:#fff;--gut:clamp(18px,4.4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);background-image:var(--pattern);background-size:var(--psize);color:var(--ink);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.8}
-h1,h2,h3{font-family:"Noto Naskh Arabic","Cairo",serif;font-weight:700;line-height:1.25}
+body{background:var(--paper);background-image:var(--pattern);background-size:var(--psize);color:var(--ink);font-family:"Noto Naskh Arabic","Cairo",serif;font-size:19px;line-height:1.95}
+h1,h2,h3,h4{font-family:"Noto Naskh Arabic","Cairo",serif}
+h1,h2,h3{font-weight:700;line-height:1.3}
+.h-a{color:var(--c-green)} .h-b{color:var(--c-pink)} .h-c{color:var(--ink)}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .wrap{max-width:1140px;margin:0 auto;padding:0 var(--gut)}
@@ -256,51 +260,51 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);bac
 .brand{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:19px}
 nav.main{display:flex;gap:18px;font-size:13px;flex-wrap:wrap}
 nav.main a{color:#333;border-bottom:1px solid transparent;padding-bottom:2px}
-nav.main a:hover{border-color:var(--ink)}
+nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
 .lang{font-family:"Space Mono",monospace;font-size:11px;border:1px solid var(--ink);padding:4px 9px;letter-spacing:.08em}
 .hero{position:relative;height:min(72vh,640px);background:var(--wash);overflow:hidden}
 .hero .ov{position:absolute;inset:0;background:var(--heroov)}
 .hero .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px}
-.hero h1{font-size:clamp(38px,5.6vw,74px);letter-spacing:-.01em}
-.hero .role{font-size:clamp(16px,2vw,26px);margin-top:6px;font-weight:600}
-.hero .types{font-size:clamp(13px,1.5vw,18px);margin-top:12px;max-width:60ch;opacity:.92}
+.hero h1{font-size:clamp(42px,6vw,80px);letter-spacing:-.01em;color:#fff}
+.hero .role{font-size:clamp(18px,2.3vw,30px);margin-top:6px;font-weight:700;color:#fff}
+.hero .types{font-size:clamp(16px,1.9vw,24px);margin-top:12px;max-width:60ch;opacity:.96;color:#fff}
 .hero .btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;font-size:14px;padding:11px 24px;border:1px solid var(--ink);transition:.2s;cursor:pointer;background:#fff;color:var(--ink)}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.solid:hover{background:#000}
-.btn.onimg{background:rgba(255,255,255,.96);border-color:transparent;color:#111}
-.btn.onimg.out{background:transparent;border-color:#fff;color:#fff}
+.btn{display:inline-block;font-size:16.5px;font-weight:700;padding:12px 26px;border:2px solid var(--ink);transition:.2s;cursor:pointer;background:var(--cardbg);color:var(--ink)}
+.btn.solid{background:var(--c-green);border-color:var(--c-green);color:#fff}
+.btn.solid:hover{filter:brightness(.92)}
+.btn.onimg{background:#fff;border-color:var(--c-pink);color:var(--c-pink)}
+.btn.onimg.out{background:rgba(255,255,255,.94);border-color:var(--c-green);color:var(--c-green)}
 .btn:hover{opacity:.88}
 section.sec{padding:clamp(44px,6vw,86px) 0}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
-.sechead h2{font-size:clamp(24px,3vw,38px)}
+.sechead h2{font-size:clamp(28px,3.6vw,46px)}
 .sechead .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,56px)}
 .about .ph{aspect-ratio:4/5;background:var(--wash);overflow:hidden}
-.about p.bio{font-size:15.5px;line-height:1.95;color:#222}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:20px;font-size:14px}
+p.bio{font-size:17px;line-height:2;color:#22303B}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:20px;font-size:17px}
 .dl dt{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);padding-top:4px}
 .offer{margin-top:clamp(24px,3vw,36px)}
 .offer h3{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:8px}
 .offer ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,3vw,34px)}
-.offer li{border-bottom:1px solid var(--wash);padding:11px 0;font-size:14.5px}
-.offer li span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.offer li{border-bottom:1px solid var(--wash);padding:12px 0;font-size:17px}
+.offer li span{display:block;font-size:15px;color:#33475A;margin-top:3px;line-height:1.8}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
 .card{border-top:2px solid var(--ink);padding-top:14px}
 .card h3{font-size:clamp(19px,2vw,25px)}
-.card p{font-size:14px;line-height:1.9;color:#333;margin-top:8px}
+.card p{font-size:16.5px;line-height:1.95;color:#22303B;margin-top:8px}
 .pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,20px)}
 .pkg{border:1px solid var(--wash);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;background:var(--cardbg)}
 .pkg h3{font-size:clamp(17px,1.7vw,21px)}
 .pkg ul{list-style:none;margin:12px 0 18px;flex:1}
-.pkg li{font-size:13.5px;color:#333;padding:6px 0;border-bottom:1px solid var(--wash);display:flex;gap:8px}
+.pkg li{font-size:15.5px;color:#22303B;padding:6px 0;border-bottom:1px solid var(--wash);display:flex;gap:8px}
 .pkg li:before{content:"—";color:var(--muted)}
-.pkg .btn{width:100%;text-align:center;font-size:13px;padding:10px 0}
+.pkg .btn{width:100%;text-align:center;font-size:15px;padding:11px 0;background:var(--c-pink);border-color:var(--c-pink);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,18px)}
 .step{border-top:1px solid var(--wash);padding-top:12px}
 .step .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .step h3{font-size:clamp(15px,1.5vw,19px);margin-top:4px}
-.step p{font-size:12.5px;color:#333;margin-top:6px}
+.step p{font-size:15px;color:#22303B;margin-top:6px}
 .counters{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px) 0}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
@@ -312,7 +316,7 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .wcard:hover{border-color:var(--ink)}
 .wcard .ph{aspect-ratio:3/2;background:var(--wash);overflow:hidden}
 .wcard .bd{padding:14px}
-.wcard h4{font-family:"Noto Naskh Arabic",serif;font-size:17px;line-height:1.4}
+.wcard h4{font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:1.45}
 .wcard .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .wcard .per{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);direction:ltr;margin-top:6px}
 .wcard.icon .ph{display:none}
@@ -321,8 +325,8 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,20px)}
 .cert{border:1px solid var(--wash);padding:18px;background:var(--cardbg);display:flex;flex-direction:column;gap:6px}
 .cert .badge{width:26px;height:26px;border:1px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--muted)}
-.cert h4{font-family:"Noto Naskh Arabic",serif;font-size:16px;line-height:1.4}
-.cert .iss{font-size:12.5px;color:#444}
+.cert h4{font-family:"Noto Naskh Arabic",serif;font-size:18px;line-height:1.45}
+.cert .iss{font-size:14.5px;color:#22303B}
 .cert .dt{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);direction:ltr}
 .cert a{margin-top:auto;font-size:12px;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}
 .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,52px);align-items:center}
@@ -334,13 +338,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 30px;font-size:12.5px;col
 footer .fwa{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--ink)}
 .footgap{height:clamp(20px,3vw,44px)}
 .subbtns{display:flex;gap:18px;align-items:baseline;margin:-10px 0 18px;font-size:12.5px}
-.subbtns a{border-bottom:1px solid var(--line);padding-bottom:2px;color:var(--ink)}
+.subbtns a{border-bottom:2px solid var(--c-sky);padding-bottom:2px;color:var(--c-sky);font-weight:700}
 .subbtns .off{color:var(--muted);border-bottom:1px dashed var(--muted);padding-bottom:2px}
 p.bio{font-size:15px;line-height:2;color:#333;margin-top:clamp(18px,2.4vw,28px);max-width:78ch}
 
 html{scroll-behavior:smooth}
 section.sec{scroll-margin-top:82px}
-nav.main a.on{color:#111;border-color:#111;font-weight:700}
+nav.main a.on{color:var(--c-green);border-color:var(--c-green);font-weight:700}
 .hero .typed{display:inline-block;border-bottom:2px solid rgba(255,255,255,.65);padding-bottom:2px;min-height:1.35em}
 .caret{display:inline-block;width:2px;height:.95em;background:#fff;margin-inline-start:3px;vertical-align:-1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -355,7 +359,7 @@ nav.main a.on{color:#111;border-color:#111;font-weight:700}
 .pkg:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45);border-color:var(--ink)}
 .cert{transition:border-color .18s ease}
 .cert:hover{border-color:var(--ink)}
-.cert a.verify{border:1px solid var(--ink);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px}
+.cert a.verify{border:2px solid var(--c-sky);color:var(--c-sky);font-weight:700;padding:6px 12px;font-size:13px;align-self:flex-start;margin-top:8px}
 .contact .btn{min-width:150px;text-align:center}
 .contact .btn.off{opacity:.45;cursor:not-allowed}
 .counters .cv{font-variant-numeric:tabular-nums}
@@ -365,7 +369,7 @@ nav.main a.on{color:#111;border-color:#111;font-weight:700}
 .wdetail .hero-ph{aspect-ratio:16/9;background:var(--wash);overflow:hidden;margin:clamp(16px,2.4vw,28px) 0}
 .wdetail p{font-size:16.5px;line-height:2;margin-bottom:16px;color:#1c1c1c}
 .wdetail .back{display:inline-block;margin-top:26px;font-family:"Space Mono",monospace;font-size:11px;border-bottom:1px solid var(--ink);padding-bottom:2px}
-html[data-theme]{--line:#111;--cardbg:#fff;--shadow:none;--heroov:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.52));--pattern:none;--psize:auto}
+html[data-theme]{--line:#111;--cardbg:#fff;--shadow:none;--heroov:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.52));--pattern:none;--psize:auto;--c-green:#16A34A;--c-pink:#E23E7A;--c-sky:#2EA8E6;--c-yellow:#F2B705}
 ${themeCSS()}
 .themebar{position:fixed;bottom:16px;inset-inline-start:16px;z-index:40;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid var(--wash);border-radius:999px;padding:6px 10px;box-shadow:0 8px 24px -18px rgba(0,0,0,.5)}
 .themebar button{width:24px;height:24px;border-radius:50%;border:1px solid var(--wash);background:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -401,7 +405,7 @@ export function renderSite(site, lang = 'ar') {
     ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
     : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div></div>`).join('');
 
-  const defTheme = THEMES[site.theme] ? site.theme : 'zaha';
+  const defTheme = THEMES[site.theme] ? site.theme : 'sky';
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(h.name)}</title>
@@ -419,7 +423,7 @@ export function renderSite(site, lang = 'ar') {
 <div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>
 
 <div class="wrap"><section class="sec" id="about">
-<div class="sechead"><h2>${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
+<div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
 <div class="about">
 <div class="ph">${about.image ? `<img src="${esc(about.image)}" alt="">` : ''}</div>
 <div><dl class="dl" style="margin-top:0">${(about.data || []).map(d => `<dt>${t(d.label)}</dt><dd>${t(d.value)}</dd>`).join('')}</dl></div>
@@ -429,18 +433,18 @@ export function renderSite(site, lang = 'ar') {
 </section></div>
 
 <div class="wrap"><section class="sec" id="services">
-<div class="sechead"><h2>${t((site.services || {}).title)}</h2><span class="n">02</span></div>
+<div class="sechead"><h2 class="h-b">${t((site.services || {}).title)}</h2><span class="n">02</span></div>
 <div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="svcicon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="packages">
-<div class="sechead"><h2>${t((site.packages || {}).title)}</h2><span class="n">03</span></div>
+<div class="sechead"><h2 class="h-c">${t((site.packages || {}).title)}</h2><span class="n">03</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.packages || {}).note)}</p>
 <div class="pkgs">${((site.packages || {}).items || []).map(p => `<div class="pkg"><h3>${t(p.title)}</h3><ul>${(p.points || []).map(pt => `<li>${t(pt)}</li>`).join('')}</ul><a class="btn" href="${esc(p.btnUrl || '#')}" target="_blank" rel="noopener">${t(p.btnLabel)}</a></div>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="process">
-<div class="sechead"><h2>${t((site.process || {}).title)}</h2><span class="n">04</span></div>
+<div class="sechead"><h2 class="h-a">${t((site.process || {}).title)}</h2><span class="n">04</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.process || {}).subtitle)}</p>
 <div class="steps">${((site.process || {}).items || []).map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t(st.title)}</h3><p>${t(st.desc)}</p></div>`).join('')}</div>
 </section></div>
@@ -448,18 +452,18 @@ export function renderSite(site, lang = 'ar') {
 ${counters.visible ? `<div class="counters"><div class="wrap"><div class="row">${(counters.items || []).map(c => `<div><div class="v cv" data-to="${esc(String(T(c.value, 'en') || T(c.value, 'ar')).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))}">${t(c.value)}</div><div class="l">${t(c.label)}</div></div>`).join('')}</div></div></div>` : ''}
 
 <div class="wrap"><section class="sec" id="work">
-<div class="sechead"><h2>${t(work.title)}</h2><span class="n">${String(((work.groups || [])[0] || {}).items ? (work.groups || []).reduce((a, g) => a + (g.items || []).length, 0) : 0).padStart(2, '0')}</span></div>
+<div class="sechead"><h2 class="h-b">${t(work.title)}</h2><span class="n">${String(((work.groups || [])[0] || {}).items ? (work.groups || []).reduce((a, g) => a + (g.items || []).length, 0) : 0).padStart(2, '0')}</span></div>
 ${groups}
 </section></div>
 
 <div class="wrap"><section class="sec" id="certs">
-<div class="sechead"><h2>${t(certs.title)}</h2><span class="n">${String((certs.items || []).length).padStart(2, '0')}</span></div>
+<div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">${String((certs.items || []).length).padStart(2, '0')}</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
 <div class="certs">${(certs.items || []).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="contact">
-<div class="sechead"><h2>${t(contact.title)}</h2><span class="n">—</span></div>
+<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">—</span></div>
 <div class="subbtns">
 ${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
 ${contact.linkUrl ? `<a href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="off">${t(contact.linkLabel)}</span>`}
@@ -481,7 +485,7 @@ ${pageScripts(site, L)}
 }
 
 function themeBar(site, L) {
-  const cur = site.theme || 'zaha';
+  const cur = site.theme || 'sky';
   return `<div class="themebar" title="${L === 'en' ? 'Theme' : 'الثيم'}">
 <span class="lbl">${L === 'en' ? 'THEME' : 'ثيم'}</span>` +
   Object.keys(THEMES).map(k => { const k2 = THEMES[k].label; return `<button data-t="${k}" class="${k === cur ? 'on' : ''}" title="${esc(T(k2, L))}">${THEMES[k].icon}</button>`; }).join('') +
@@ -519,7 +523,7 @@ function pageScripts(site, L) {
     }, { threshold: 0.4 });
     cs.forEach(function(c){ io.observe(c); });
   }
-  var THEME_DEF = ${JSON.stringify(site.theme || 'zaha')};
+  var THEME_DEF = ${JSON.stringify(site.theme || 'sky')};
   var params = new URLSearchParams(location.search);
   var saved = params.get('theme') || localStorage.getItem('theme') || THEME_DEF;
   document.documentElement.setAttribute('data-theme', saved);
@@ -746,7 +750,7 @@ function render(){
     else if(f.t === 'theme'){
       const w = el('div'); w.appendChild(el('label', null, f.l));
       const sel = document.createElement('select');
-      Object.keys(THEMES).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent = T(THEMES[k].label) + ' — ' + T(THEMES[k].note); o.selected = (SITE.theme||'zaha')===k; sel.appendChild(o); });
+      Object.keys(THEMES).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent = T(THEMES[k].label) + ' — ' + T(THEMES[k].note); o.selected = (SITE.theme||'sky')===k; sel.appendChild(o); });
       sel.onchange = () => { SITE.theme = sel.value; dirty(); };
       w.appendChild(sel);
       w.appendChild(el('div','hint','الزائر يقدر يغيّر الثيم من الزر الصغير أسفل الصفحة، واختياره بيتحفظ في متصفحه.'));
