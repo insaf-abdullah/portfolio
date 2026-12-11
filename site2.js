@@ -8,7 +8,7 @@ const IMG = {
   hero: '/img/hero2.jpg',
   contact: '/img/ct.jpg',
   article: n => `/img/a${n}.jpg`,
-  study: n => `/img/c${n}.jpg`
+  study: n => (Number(n) === 1 ? '/img/c2.jpg' : '/img/c1.jpg')
 };
 
 const CSS = `
@@ -99,6 +99,64 @@ footer{border-top:1px solid var(--wash);padding:22px 0;font-size:12px;color:var(
 .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(14px,2.6vw,40px);border-bottom:1px solid var(--wash);padding:18px 0}
 .row h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,24px)}
 .row p{font-size:14.5px;line-height:1.85;color:#333}
+
+/* cover */
+.hrole{font-size:clamp(15px,1.5vw,19px);color:var(--muted);margin-top:8px}
+.htypes{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;font-size:14px;padding:11px 22px;border:1px solid var(--ink);transition:background .2s,color .2s;cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#000;color:#fff}
+.btn.out:hover{background:var(--ink);color:#fff}
+/* about */
+.aboutgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,64px);padding-top:clamp(16px,2.4vw,28px)}
+.bio .lead{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,30px);line-height:1.5}
+.bio p{font-size:15px;line-height:1.95;color:#333;margin-top:12px;max-width:58ch}
+.data{display:grid;grid-template-columns:86px 1fr;gap:8px 16px;margin-top:22px;font-size:14px}
+.data dt{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:3px}
+.data dd{color:#1c1c1c}
+.offer h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:8px}
+.offer ul{list-style:none;margin-top:4px}
+.offer li{border-bottom:1px solid var(--wash);padding:10px 0;font-size:14.5px}
+.offer li span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.7}
+/* service cards */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px);margin-top:clamp(18px,2.4vw,28px)}
+.svc article{border-top:2px solid var(--ink);padding-top:14px}
+.svc h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.1vw,27px)}
+.svc p{font-size:14.5px;line-height:1.9;color:#333;margin-top:8px}
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,22px);margin-top:clamp(18px,2.4vw,28px)}
+.pkg{border:1px solid var(--wash);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;background:#fff}
+.pkg h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.8vw,23px);line-height:1.3}
+.pkg ul{list-style:none;margin:12px 0 18px;flex:1}
+.pkg li{font-size:13.5px;line-height:1.7;color:#333;padding:6px 0;border-bottom:1px solid var(--wash);display:flex;gap:8px}
+.pkg li:before{content:"—";color:var(--muted);flex:none}
+.pkg .btn{width:100%;text-align:center;font-size:13px;padding:10px 0}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,20px);margin-top:clamp(18px,2.4vw,28px)}
+.step{border-top:1px solid var(--wash);padding-top:12px}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--muted);direction:ltr}
+.step h3{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.6vw,20px);margin-top:4px}
+.step p{font-size:13px;line-height:1.75;color:#333;margin-top:6px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px) clamp(14px,2vw,26px);margin-top:clamp(18px,2.4vw,28px);padding-bottom:clamp(20px,3vw,40px)}
+.gcard{display:block}
+.gcard .ph{aspect-ratio:4/3;overflow:hidden;background:var(--wash)}
+.gcard img{transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.gcard:hover img{transform:scale(1.03)}
+.gmeta{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:10px}
+.gcard h3{font-family:var(--display);font-weight:700;font-size:clamp(16px,1.6vw,20px);line-height:1.45;margin-top:4px}
+.gcard:hover h3{text-decoration:underline;text-underline-offset:4px}
+.clinks{display:flex;gap:18px;align-items:baseline;margin-top:16px;font-size:13.5px;flex-wrap:wrap}
+.clinks a{border-bottom:1px solid var(--ink);padding-bottom:2px}
+.clinks .soon{color:var(--muted)}
+/* work page + cv */
+.wp{max-width:72ch;padding:clamp(20px,3vw,40px) 0 clamp(40px,6vw,80px)}
+.wp .kick{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.wp h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.4vw,58px);line-height:1.2;margin-top:8px}
+.wp p{font-size:16.5px;line-height:2;margin-top:16px;color:#1c1c1c}
+.wp blockquote{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.2vw,26px);line-height:1.7;margin-top:24px;padding-right:18px;border-right:3px solid var(--ink)}
+.wp .st{display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--muted);padding:3px 8px;margin-top:22px}
 @media(max-width:900px){
  .work{grid-template-columns:1fr}
  .tile,.tile:nth-child(1),.tile:nth-child(2),.tile:nth-child(3){grid-column:1/-1}
@@ -107,8 +165,13 @@ footer{border-top:1px solid var(--wash);padding:22px 0;font-size:12px;color:var(
  .grid9{grid-template-columns:repeat(2,1fr)}
  .study dl{grid-template-columns:1fr}
  .row{grid-template-columns:1fr;gap:4px}
+ .aboutgrid{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}
+ .pkgs{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .gal{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:600px){.grid9{grid-template-columns:1fr}.top nav{gap:14px;font-size:11px}}
+@media(max-width:600px){.grid9{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.pkgs{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top nav{gap:14px;font-size:11px}}
 `;
 
 function head(c, title) {
@@ -125,7 +188,7 @@ function head(c, title) {
 function top(c) {
   return `<div class="wrap"><div class="top">
 <span class="nm">${esc(c.identity.name)} · ${esc(c.identity.city)}</span>
-<nav><a href="/cases">شغلي</a><a href="/articles">المقالات</a><a href="/about">عني</a><a href="/#contact">تواصل</a></nav>
+<nav><a href="/#about">عني</a><a href="/#services">الخدمات</a><a href="/#packages">الباقات</a><a href="/#process">طريقة عملي</a><a href="/#work">معرض الأعمال</a><a href="/#contact">تواصل</a></nav>
 </div></div>`;
 }
 
@@ -146,40 +209,139 @@ function parseItems(body) {
   return items.filter(it => !BANNED.test(it.title) && !BANNED.test(it.desc));
 }
 
+const dateOf = a => { const parts = String(a.issue || '').split('·'); return (parts[1] || '').trim(); };
+
+function workItems() {
+  const items = [];
+  CASE_STUDIES.forEach(x => items.push({ href: `/cases#study-${x.n}`, img: IMG.study(x.n), cat: 'دراسة حالة', date: x.kicker || '', title: x.name }));
+  ARTICLES.forEach(a => items.push({ href: `/articles/${a.n}`, img: `/img/a${a.n}.jpg`, cat: 'مقال', date: dateOf(a), title: a.title }));
+  items.push({ href: '/work/archi-desk', img: '/img/ct.jpg', cat: 'نصوص واجهة', date: 'قيد الإنتاج', title: 'Archi Desk' });
+  items.push({ href: '/work/daily-briefing', img: '/img/c3.jpg', cat: 'تحرير يومي', date: 'نشرة داخلية', title: 'موجز الصناعة' });
+  return items;
+}
+
+const SERVICES3 = [
+  { t: 'نصوص إعلانية', d: 'هوك، جسم، ودعوة. النص بيتكتب عشان يتحرك منه القارئ، مش عشان يعجبني.' },
+  { t: 'كتابة محتوى', d: 'مقالات وأدلة شراء: هيكل عناوين، نية بحث، ومحتوى يفيد فعلًا قبل ما يبيع.' },
+  { t: 'استراتيجية محتوى', d: 'قرار مكتوب قبل أول جملة: مين بيقرأ، بيدور على إيه، وإيه اللي بيتقال في كل صفحة.' }
+];
+
+const PACKAGES = [
+  { t: 'نصوص منتج وواجهة', items: ['الواجهة والأزرار والرسائل', 'حالات الفراغ والأخطاء', 'صفحة الأسعار والأسئلة الشائعة', 'سياسة تقييمات واضحة'] },
+  { t: 'مقال أو دليل', items: ['هيكل عناوين ونية بحث', 'مصدر لكل معلومة', 'مسودة وتعديل', 'تسليم Word أو Google Doc'] },
+  { t: 'حزمة سوشيال شهرية', items: ['تقويم نشر', 'كابشنز', 'نصوص داخل التصميمات', 'تقرير شهري'] },
+  { t: 'إعلان أو سكربت صوت', items: ['هوك في أول ثانية', 'بنية مشهد بمشهد', 'نسخ بديلة لكل زاوية', 'نص مكتوب ليُسمع'] }
+];
+
+const STEPS = [
+  { t: 'الطلب', d: 'الهدف، الجمهور، النبرة، والموعد النهائي.' },
+  { t: 'البحث', d: 'أقرأ في مجالك وفي اللي بيكتبه منافسوك، وأجمع المصادر.' },
+  { t: 'الهيكل', d: 'تشوف الهيكل أو الخطة قبل ما أكتب النص الكامل.' },
+  { t: 'الكتابة والتدقيق', d: 'أكتب بالعربي أو الإنجليزي، وأتحقق من كل معلومة مع مصدرها.' },
+  { t: 'التحرير والتسليم', d: 'أطبّق ملاحظاتك وأسلّم الملفات النهائية.' }
+];
+
 export function renderHome(c) {
   const s = c.sections || {};
-  const fields = parseItems((s.services || {}).body).slice(0, 8);
   const wa = c.contacts || {};
-  const tiles = CASE_STUDIES.slice(0, 3).map(x => `<a class="tile" href="/cases#study-${x.n}">
-<div class="ph"><img src="${IMG.study(x.n)}" alt="${esc(x.name)}" loading="lazy"></div>
-<h3>${esc(x.name)}</h3><p>${esc(x.kicker || '')}</p></a>`).join('');
+  const offer = parseItems((s.services || {}).body).slice(0, 6);
+  const waLink = wa.wa_link || 'https://wa.me/249995166885';
+  const gallery = workItems().map(it => `<a class="gcard" href="${esc(it.href)}">
+<div class="ph"><img src="${esc(it.img)}" alt="${esc(it.title)}" loading="lazy"></div>
+<div class="gmeta"><span>${esc(it.cat)}</span><span>${esc(it.date)}</span></div>
+<h3>${esc(it.title)}</h3></a>`).join('');
 
   return head(c) + top(c) + `
-<figure class="heroimg"><img src="${IMG.hero}" alt="" fetchpriority="high"></figure>
-<div class="wrap">
+<div class="wrap"><figure class="heroimg"><img src="${IMG.hero}" alt="" fetchpriority="high"></figure>
 <h1 class="hname">${esc(c.identity.name)}</h1>
-<div class="hline"><span class="role">${esc(c.identity.role)}</span><a class="go" href="/cases">شغلي ←</a></div>
+<p class="hrole">كاتبة محتوى — عربي وإنجليزي</p>
+<p class="htypes">مقالات · نصوص منتجات وواجهات · إعلانات · سوشيال · سكربتات صوت · ترجمة</p>
+<div class="hbtns"><a class="btn solid" href="${esc(waLink)}" target="_blank" rel="noopener">واتساب</a><a class="btn out" href="/cv">السيرة الذاتية</a></div>
 </div>
 
-<div class="wrap"><section class="sec">
-<div class="sechead"><h2>شغلي المختار</h2><span class="n">${String(CASE_STUDIES.length).padStart(2, '0')}</span></div>
-<div class="work">${tiles}</div>
+<div class="wrap"><section class="sec" id="about">
+<div class="sechead"><h2>عني</h2><span class="n">01</span></div>
+<div class="aboutgrid">
+<div class="bio">
+<p class="lead">${esc(c.identity.standfirst || '')}</p>
+<p>كل اللي هنا شغل خاص بدأته وبنَيته بنفسي. ما في عميل مدفوع في القائمة، وما في رقم مخترع.</p>
+<dl class="data">
+<dt>الاسم</dt><dd>${esc(c.identity.name)}</dd>
+<dt>التخصص</dt><dd>كاتبة محتوى عربي وإنجليزي</dd>
+<dt>المدينة</dt><dd>${esc(c.identity.city || 'القاهرة')}</dd>
+<dt>واتساب</dt><dd><a href="${esc(waLink)}" target="_blank" rel="noopener"><span dir="ltr">${esc(wa.whatsapp || '+249995166885')}</span></a></dd>
+</dl>
+</div>
+<div class="offer"><h3>ما أقدمه</h3><ul>
+${offer.map(f => `<li>${esc(f.title)}<span>${esc(f.desc)}</span></li>`).join('')}
+</ul></div>
+</div>
 </section></div>
 
-<div class="wrap"><section class="sec">
-<div class="sechead"><h2>المجالات</h2><span class="n">08</span></div>
-<div class="fields">${fields.map((f, i) => `<div class="field"><span>${esc(f.title)}</span><span class="i">${String(i + 1).padStart(2, '0')}</span></div>`).join('')}</div>
+<div class="wrap"><section class="sec" id="services">
+<div class="sechead"><h2>الخدمات</h2><span class="n">02</span></div>
+<div class="svc">${SERVICES3.map(x => `<article><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('')}</div>
+</section></div>
+
+<div class="wrap"><section class="sec" id="packages">
+<div class="sechead"><h2>الباقات</h2><span class="n">03</span></div>
+<p class="htypes" style="margin-top:12px">نطاق واضح قبل ما نبدأ. السعر بيتحدد على الطول والموضوع — اطلب عرض سعر.</p>
+<div class="pkgs">${PACKAGES.map(pk => `<div class="pkg"><h3>${esc(pk.t)}</h3>
+<ul>${pk.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+<a class="btn out" href="${esc(waLink)}" target="_blank" rel="noopener">اطلب عرض سعر</a></div>`).join('')}</div>
+</section></div>
+
+<div class="wrap"><section class="sec" id="process">
+<div class="sechead"><h2>طريقة عملي</h2><span class="n">04</span></div>
+<div class="steps">${STEPS.map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div>`).join('')}</div>
+</section></div>
+
+<div class="wrap"><section class="sec" id="work">
+<div class="sechead"><h2>معرض الأعمال</h2><span class="n">${String(workItems().length).padStart(2, '0')}</span></div>
+<div class="gal">${gallery}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="contact">
 <div class="sechead"><h2>تواصل</h2><span class="n">—</span></div>
 <div class="contact">
-<div><p class="big">${esc(contactLine(s))}</p>
-${wa.whatsapp ? `<a class="wa" href="${esc(wa.wa_link)}"><span dir="ltr">${esc(wa.whatsapp)}</span></a>` : ''}</div>
-<div class="ph"><img src="${IMG.contact}" alt="" loading="lazy"></div>
+<div><p class="big">عندك شغل نبدأه؟</p>
+<a class="wa" href="${esc(waLink)}" target="_blank" rel="noopener"><span dir="ltr">${esc(wa.whatsapp || '+249995166885')}</span></a>
+<div class="clinks"><a href="/cv">السيرة الذاتية</a><span class="soon">لينكتيري — قريب</span></div></div>
+<div class="ph"><img src="/img/a9.jpg" alt="" loading="lazy"></div>
 </div>
-</section></div>
-` + foot(c);
+</section></div>` + foot(c);
+}
+
+export function renderWorkPage(c, slug) {
+  const s = c.sections || {};
+  const exp = parseExp((s.experience || {}).body);
+  const e = exp.find(x => {
+    const tag = String(x.tag || '').trim().toLowerCase();
+    if (slug === 'archi-desk') return tag === 'archi-desk' || String(x.name).toLowerCase().includes('archi');
+    if (slug === 'daily-briefing') return tag === 'daily briefing' || String(x.name).includes('موجز');
+    return false;
+  });
+  if (!e) return null;
+  return head(c, e.name + ' · ' + c.identity.name) + top(c) + `
+<div class="wrap"><div class="wp">
+<span class="kick">${esc(e.category)} · ${esc(e.role)}</span>
+<h1>${esc(e.name)}</h1>
+<p>${esc(e.desc)}</p>
+${e.quote ? `<blockquote>${esc(e.quote)}</blockquote>` : ''}
+<span class="st">${esc(e.status || 'قيد الإنتاج')}</span>
+</div></div>` + foot(c);
+}
+
+export function renderCvPage(c) {
+  const wa = c.contacts || {};
+  const waLink = wa.wa_link || 'https://wa.me/249995166885';
+  return head(c, 'السيرة الذاتية · ' + c.identity.name) + top(c) + `
+<div class="wrap"><div class="wp">
+<span class="kick">السيرة الذاتية</span>
+<h1>${esc(c.identity.name)}</h1>
+<p>السيرة الذاتية بصيغة PDF، فيها الخبرة والتعليم والمهارات. اطلبها على واتساب ويوصلك الملف على طول.</p>
+<div class="hbtns" style="margin-top:24px"><a class="btn solid" href="${esc(waLink)}" target="_blank" rel="noopener">اطلبها على واتساب</a><a class="btn out" href="/">رجوع للرئيسية</a></div>
+</div></div>` + foot(c);
 }
 
 export function renderArticlesPage(c) {
