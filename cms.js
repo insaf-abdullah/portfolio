@@ -330,7 +330,13 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .contact .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .contact .meta{font-size:13px;color:var(--muted);margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
 .contact .ph{aspect-ratio:3/2;background:var(--wash);overflow:hidden}
-footer{border-top:1px solid var(--wash);padding:20px 0;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0 30px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer .fwa{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--ink)}
+.footgap{height:clamp(20px,3vw,44px)}
+.subbtns{display:flex;gap:18px;align-items:baseline;margin:-10px 0 18px;font-size:12.5px}
+.subbtns a{border-bottom:1px solid var(--line);padding-bottom:2px;color:var(--ink)}
+.subbtns .off{color:var(--muted);border-bottom:1px dashed var(--muted);padding-bottom:2px}
+p.bio{font-size:15px;line-height:2;color:#333;margin-top:clamp(18px,2.4vw,28px);max-width:78ch}
 
 html{scroll-behavior:smooth}
 section.sec{scroll-margin-top:82px}
@@ -416,10 +422,10 @@ export function renderSite(site, lang = 'ar') {
 <div class="sechead"><h2>${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
 <div class="about">
 <div class="ph">${about.image ? `<img src="${esc(about.image)}" alt="">` : ''}</div>
-<div><p class="bio">${t(about.bio)}</p>
-<dl class="dl">${(about.data || []).map(d => `<dt>${t(d.label)}</dt><dd>${t(d.value)}</dd>`).join('')}</dl></div>
+<div><dl class="dl" style="margin-top:0">${(about.data || []).map(d => `<dt>${t(d.label)}</dt><dd>${t(d.value)}</dd>`).join('')}</dl></div>
 </div>
 <div class="offer"><h3>${t(about.offerTitle)}</h3><ul>${(about.offer || []).map(o => `<li>${t(o.title)}<span>${t(o.desc)}</span></li>`).join('')}</ul></div>
+<p class="bio">${t(about.bio)}</p>
 </section></div>
 
 <div class="wrap"><section class="sec" id="services">
@@ -454,20 +460,21 @@ ${groups}
 
 <div class="wrap"><section class="sec" id="contact">
 <div class="sechead"><h2>${t(contact.title)}</h2><span class="n">—</span></div>
+<div class="subbtns">
+${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
+${contact.linkUrl ? `<a href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="off">${t(contact.linkLabel)}</span>`}
+</div>
 <div class="contact">
 <div><p class="big">${t(contact.text)}</p>
-<div class="btns">
-${contact.waUrl ? `<a class="btn solid" href="${esc(contact.waUrl)}" target="_blank" rel="noopener">${t(contact.waLabel)}</a>` : ''}
-${contact.cvUrl ? `<a class="btn" href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="btn off" title="${L === 'en' ? 'No file yet' : 'لسه مفيش ملف'}">${t(contact.cvLabel)}</span>`}
-${contact.linkUrl ? `<a class="btn" href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="btn off" title="${L === 'en' ? 'No link yet' : 'لسه مفيش لينك'}">${t(contact.linkLabel)}</span>`}
-</div>
+${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.waUrl)}" target="_blank" rel="noopener">${t(contact.waLabel)}</a></div>` : ''}
 <div class="meta"><span>${t(contact.city)}</span><span dir="ltr">${t(contact.phone)}</span>${T(contact.email, L) ? `<span dir="ltr">${t(contact.email)}</span>` : ''}</div>
 </div>
 <div class="ph"><img src="/img/a9.jpg" alt=""></div>
 </div>
 </section></div>
 
-<div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><a href="/admin">${L === 'en' ? 'Dashboard' : 'الداشبورد'}</a></footer></div>
+<div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><span class="fwa" dir="ltr">${esc((site.contact || {}).phone ? T((site.contact || {}).phone, 'en') : '')}</span></footer></div>
+<div class="footgap"></div>
 ${themeBar(site, L)}
 ${pageScripts(site, L)}
 </body></html>`;
@@ -575,7 +582,8 @@ ${paras}
 ${it.moreUrl ? `<a class="btn solid" href="${esc(it.moreUrl)}" target="_blank" rel="noopener">${L === 'en' ? 'See more' : 'شوف المزيد'}</a>` : ''}
 <a class="back" href="${L === 'en' ? '/en' : '/'}#work">${L === 'en' ? '← Back to portfolio' : '← رجوع لمعرض الأعمال'}</a>
 </div></div>
-<div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><a href="/admin">${L === 'en' ? 'Dashboard' : 'الداشبورد'}</a></footer></div>
+<div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><span class="fwa" dir="ltr">${esc((site.contact || {}).phone ? T((site.contact || {}).phone, 'en') : '')}</span></footer></div>
+<div class="footgap"></div>
 </body></html>`;
 }
 
