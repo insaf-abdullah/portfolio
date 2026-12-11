@@ -1,6 +1,6 @@
 import { ARTICLES } from './articles.js';
 import { CASE_STUDIES } from './case-studies.js';
-import { renderSite as renderCmsSite, adminEditor, defaultSite } from './cms.js';
+import { renderSite as renderCmsSite, adminEditor, defaultSite, renderWorkItem } from './cms.js';
 import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, renderAboutPage, renderWorkPage, renderCvPage } from './site2.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
@@ -702,6 +702,14 @@ export default {
     }
     if (p.startsWith('/work/')) {
       const page = renderWorkPage(await getContent(env), p.split('/')[2]);
+      if (!page) return new Response('مش موجود', { status: 404 });
+      return html(page);
+    }
+    if (p.startsWith('/w/') || p.startsWith('/en/w/')) {
+      const isEn = p.startsWith('/en/');
+      const m = /^(\d+)-(\d+)$/.exec(p.split('/').pop() || '');
+      if (!m) return new Response('مش موجود', { status: 404 });
+      const page = renderWorkItem(await getSite(env), isEn ? 'en' : 'ar', Number(m[1]), Number(m[2]));
       if (!page) return new Response('مش موجود', { status: 404 });
       return html(page);
     }
