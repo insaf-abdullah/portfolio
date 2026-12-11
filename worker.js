@@ -1,3 +1,4 @@
+import { ARTICLES } from './articles.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
 // كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
@@ -177,6 +178,19 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .card .cd{font-size:15px;color:#333;line-height:1.7;margin:0}
 .card .cl{font-family:var(--mono);font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;direction:ltr;justify-self:start}
 .txt a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
+.arts{margin-top:8px;border-top:1px solid var(--hair)}
+.art{border-bottom:1px solid var(--hair);padding:0}
+.art>summary{cursor:pointer;list-style:none;padding:18px 0;display:grid;gap:6px}
+.art>summary::-webkit-details-marker{display:none}
+.art .ai{font-family:var(--mono);font-size:11px;color:var(--accent);direction:ltr;order:-1}
+.art .at{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.5;color:var(--ink)}
+.art .as{font-size:14.5px;line-height:1.8;color:var(--body)}
+.art[open]>summary{border-bottom:1px solid var(--hair)}
+.abody{padding:20px 0 8px;max-width:74ch}
+.abody p{font-size:15px;line-height:2;color:#333;margin:0 0 16px}
+.abody h4{font-family:var(--display);font-size:17px;font-weight:700;margin:24px 0 10px}
+.abody strong{font-weight:700;color:var(--ink)}
+
 @media(max-width:900px){.cards{grid-template-columns:1fr;gap:0}}
 .people{list-style:none;border-top:2px solid var(--ink);margin-top:20px}
 .people li{display:flex;gap:18px;border-bottom:1px solid var(--hair);padding:12px 0;font-size:15px}
@@ -239,11 +253,29 @@ function renderBody(raw, title) {
   return head + `<div class="cards">${cards}</div>`;
 }
 
+
+function renderArticles() {
+  if (!ARTICLES || !ARTICLES.length) return '';
+  const esc2 = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const para = t => t.split(/\n{2,}/).map(block => {
+    const b = block.trim(); if (!b) return '';
+    if (b.startsWith('### ')) return `<h4>${esc(b.slice(4))}</h4>`;
+    if (b.startsWith('## ')) return `<h4>${esc(b.slice(3))}</h4>`;
+    if (b.startsWith('# ')) return `<h4>${esc(b.slice(2))}</h4>`;
+    return `<p>${esc2(b.replace(/\n/g, ' '))}</p>`;
+  }).join('');
+  const items = ARTICLES.map(a => `<details class="art" id="art-${a.n}">
+<summary><span class="ai">${esc(String(a.n).padStart(2, '0'))}</span><span class="at">${esc(a.title)}</span><span class="as">${esc(a.summary)}</span></summary>
+<div class="abody">${para(a.body)}</div></details>`).join('');
+  return `<section class="page" id="articles"><div class="wrap"><div class="shead"><h2>مقالات</h2><span class="pnum">${String(ARTICLES.length).padStart(2, '0')}</span></div><div class="arts">${items}</div></div></section>`;
+}
+
 function renderSite(c) {
   const s = c.sections || {};
   const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact']
     .filter(k => s[k] && (s[k].title || s[k].body));
   let n = 2;
+  const artHtml = renderArticles();
   const blocks = order.map(k => {
     const sec = s[k] || {};
     n++;
@@ -261,6 +293,11 @@ function renderSite(c) {
     }
     return `<section class="page" id="${k}"><div class="wrap">${inner}</div></section>`;
   }).join('');
+
+  const parts = blocks.split('<section class="page" id="contact">');
+  const bodyHtml = parts.length > 1
+    ? parts[0] + artHtml + '<section class="page" id="contact">' + parts[1]
+    : blocks + artHtml;
 
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -287,7 +324,7 @@ ${c.identity.standfirst ? `<p class="cstand">${esc(c.identity.standfirst)}</p>` 
 </div>
 <div class="cword">PORTFOLIO</div>
 </div></div></section>
-${blocks}
+${bodyHtml}
 <footer class="site"><div class="wrap">
 ${esc(c.identity.name)} · ملف أعمال ${esc(c.identity.year)} — ${esc(c.identity.city)}
 ${c.contacts.whatsapp ? ` · <a href="${esc(c.contacts.wa_link)}" style="color:#0B5A38">واتساب <span class="ltr" dir="ltr">${esc(c.contacts.whatsapp)}</span></a>` : ''}
