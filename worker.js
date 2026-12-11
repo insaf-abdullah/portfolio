@@ -6,6 +6,8 @@ const SESSION_COOKIE = 'insaf_sess';
 const KV_CONTENT = 'content';
 const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
+const KV_AUTH = 'auth';
+const PBKDF2_ITER = 150000;
 const MAX_VERSIONS = 20;
 
 const DEFAULT_CONTENT = {
@@ -91,6 +93,36 @@ function html(body, status = 200, headers = {}) {
   });
 }
 
+
+function randB64(n) {
+  const b = crypto.getRandomValues(new Uint8Array(n));
+  return btoa(String.fromCharCode(...b));
+}
+
+async function pbkdf2B64(password, saltB64, iterations) {
+  const salt = Uint8Array.from(atob(saltB64), c => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+
+async function makeAuth(password) {
+  const salt = randB64(16);
+  const hash = await pbkdf2B64(password, salt, PBKDF2_ITER);
+  return { salt, hash, iter: PBKDF2_ITER, at: new Date().toISOString() };
+}
+
+async function getAuth(env) {
+  const raw = await env.CONTENT.get(KV_AUTH);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+async function verifyAuth(password, auth) {
+  const h = await pbkdf2B64(password, auth.salt, auth.iter || PBKDF2_ITER);
+  return h === auth.hash;
+}
+
 async function getContent(env) {
   const raw = await env.CONTENT.get(KV_CONTENT);
   if (!raw) return DEFAULT_CONTENT;
@@ -147,13 +179,14 @@ footer.site{border-top:2px solid var(--ink);margin-top:60px;padding:26px 0 40px;
 
 function renderSite(c) {
   const s = c.sections || {};
-  const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact'];
+  const order = ['about', 'services', 'skills', 'experience', 'cases', 'models', 'learning', 'contact']
+    .filter(k => s[k] && (s[k].title || s[k].body));
   let n = 2;
   const blocks = order.map(k => {
     const sec = s[k] || {};
     n++;
     let inner = `<div class="shead"><span class="pnum">${String(n).padStart(2, '0')}</span><h2>${esc(sec.title || k)}</h2></div>`;
-    if (sec.body) inner += `<p class="txt">${esc(sec.body)}</p>`;
+    if (sec.body) inner += String(sec.body).split(/\n{2,}/).map(par => `<p class="txt">${esc(par).replace(/\n/g, '<br>')}</p>`).join('');
     if (k === 'learning') {
       const ppl = sec.people || [];
       if (ppl.length) {
@@ -234,6 +267,21 @@ function adminLogin(msg = '') {
 <label>كلمة المرور</label>
 <input type="password" name="password" autocomplete="current-password" required>
 <div class="row"><button class="green" type="submit">دخول</button></div>
+${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
+</form></body></html>`;
+}
+
+
+function adminSetup(msg = '') {
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إنشاء كلمة المرور</title><style>${ADMIN_CSS}</style></head><body>
+<form class="login" method="POST" action="/admin/setup">
+<h2>أنشئي كلمة المرور</h2>
+<p class="note" style="margin-bottom:8px">أول مرة بس. بعد الحفظ المسار ده بيتقفل نهائيًا.</p>
+<label>كلمة المرور (٨ حروف على الأقل)</label>
+<input type="password" name="password" autocomplete="new-password" required minlength="8">
+<label>تأكيد كلمة المرور</label>
+<input type="password" name="confirm" autocomplete="new-password" required minlength="8">
+<div class="row"><button class="green" type="submit">حفظ وفتح اللوحة</button></div>
 ${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
 </form></body></html>`;
 }
@@ -339,17 +387,29 @@ export default {
     const secret = env.SESSION_SECRET || 'dev-secret-change-me';
     const authed = await checkSession(request, secret);
 
+    if (p === '/admin/setup' && request.method === 'POST') {
+      if (await getAuth(env)) return html(adminLogin('كلمة المرور متظبطة بالفعل. الإنشاء مقفول.'), 403);
+      const form = await request.formData();
+      const pass = String(form.get('password') || '');
+      const confirm = String(form.get('confirm') || '');
+      if (pass.length < 8) return html(adminSetup('كلمة المرور لازم ٨ حروف على الأقل.'), 400);
+      if (pass !== confirm) return html(adminSetup('الكلمتين مش متطابقتين.'), 400);
+      const auth = await makeAuth(pass);
+      await env.CONTENT.put(KV_AUTH, JSON.stringify(auth));
+      const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
+      return new Response(null, { status: 302, headers: { Location: '/admin', 'Set-Cookie': cookie } });
+    }
+
     if (p === '/admin/login' && request.method === 'POST') {
+      const auth = await getAuth(env);
+      if (!auth) return new Response(null, { status: 302, headers: { Location: '/admin' } });
       const ip = request.headers.get('CF-Connecting-IP') || 'x';
       const key = `rl:${ip}`;
       const tries = Number(await env.CONTENT.get(key) || 0);
       if (tries >= 8) return html(adminLogin('محاولات كتير. استنى شوية وجرب تاني.'), 429);
       const form = await request.formData();
       const pass = String(form.get('password') || '');
-      const hash = await sha256hex(pass);
-      const okHash = env.ADMIN_PASSWORD_HASH && hash === String(env.ADMIN_PASSWORD_HASH).toLowerCase();
-      const okPlain = env.ADMIN_PASSWORD && pass && pass === String(env.ADMIN_PASSWORD);
-      const ok = Boolean(okHash || okPlain);
+      const ok = await verifyAuth(pass, auth);
       if (!ok) {
         await env.CONTENT.put(key, String(tries + 1), { expirationTtl: 900 });
         return html(adminLogin('كلمة المرور غلط.'), 401);
@@ -360,6 +420,7 @@ export default {
     }
 
     if (p === '/admin' || p === '/admin/') {
+      if (!(await getAuth(env))) return html(adminSetup());
       if (!authed) return html(adminLogin());
       return html(adminApp(await getDraft(env)));
     }
