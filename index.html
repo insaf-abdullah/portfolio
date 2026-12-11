@@ -115,6 +115,37 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
 .foot2 .r b{font-family:var(--mono);font-size:12px;color:var(--ink);direction:ltr;display:block}
 .fine{margin-top:34px;font-size:11px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 
+
+.ind{border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.ind>summary{display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;list-style:none}
+.ind>summary::-webkit-details-marker{display:none}
+.ind>summary .no{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--accent);direction:ltr;min-width:78px}
+.ind>summary h3{font-family:var(--display);font-size:21px;font-weight:700;flex:1;line-height:1.35;color:var(--ink)}
+.ind>summary:before,.ind[open]>summary:before{content:none}
+.ind>summary .ct{font-size:11px;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ind>summary:after{content:"+";font-family:var(--mono);font-size:15px;color:var(--accent);line-height:1}
+.ind[open]>summary:after{content:"\2212"}
+.ind[open]>summary{border-bottom:1px solid var(--line)}
+.ind .in{padding:0 18px 16px}
+.ind .lead{font-size:12.5px;color:var(--soft);line-height:1.95;padding:13px 0 12px;border-bottom:1px dashed var(--line2)}
+.ind ol{list-style:none;margin:0}
+.ind li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ind li:last-child{border:0;padding-bottom:2px}
+.ind li .n{font-family:var(--mono);font-size:9.5px;color:#B3A78D;padding-top:4px;min-width:18px;direction:ltr}
+.ind li div{flex:1}
+.ind li b{font-weight:600;font-size:13.5px;display:block;line-height:1.7}
+.ind li .d{display:block;font-size:12px;color:var(--soft);line-height:1.85;margin-top:2px}
+.svc{margin-top:34px;border-top:1px solid var(--line2);padding-top:26px}
+.svc h3{font-family:var(--display);font-size:26px;font-weight:700;margin-bottom:6px}
+.svc .sub{font-size:12.5px;color:var(--soft);margin-bottom:16px;line-height:1.9}
+.svc table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.svc th,.svc td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top;line-height:1.85}
+.svc th{background:#F4F0E6;font-weight:600;font-size:12px}
+.svc td:first-child{font-weight:600;white-space:nowrap}
+.svc td:last-child{color:var(--soft);white-space:nowrap}
+.svc .no{font-size:12.5px;line-height:1.95;color:var(--soft);margin-top:14px;border:1px solid var(--line2);background:#F6F1E4;padding:14px 16px}
+.svc .no b{color:var(--ink)}
+
 @media (max-width:900px){
   .wrap{padding:0 18px}
   .nav .lk{display:none}
@@ -137,6 +168,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
   .steps{grid-template-columns:1fr 1fr;gap:16px}
   .foot2 h2{font-size:30px}
   .foot2 .r{text-align:right}
+  .ind>summary{gap:10px;padding:13px 14px}
+  .ind>summary h3{font-size:17px}
+  .ind>summary .no{display:none}
+  .ind .in{padding:0 14px 14px}
+  .svc table{font-size:11px}
+  .svc th,.svc td{padding:7px 8px}
+  .svc td:first-child,.svc td:last-child{white-space:normal}
 }
 </style>
 </head>
@@ -147,6 +185,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
   <nav class="lk">
     <a href="#work">الأعمال</a>
     <a href="#spec">النماذج</a>
+    <a href="#projects">المشاريع</a>
     <a href="#cx">خدمة العملاء</a>
     <a href="#how">طريقة الشغل</a>
   </nav>
@@ -156,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
 <header class="hero"><div class="wrap">
   <div class="eyebrow">CONTENT · PAGES · CUSTOMER EXPERIENCE</div>
   <h1>أكتب ما يجعل الناس<br><em>تشتري، وتثق، وترجع.</em></h1>
-  <p class="lede">كاتبة محتوى عربي وإنجليزي، أُدير صفحات، وأرد على العملاء. كتبت النصوص الكاملة لثلاثة منتجات رقمية تعمل الآن، وأدير قناة يوتيوب من البحث إلى تحليل الأرقام. الصفحة دي فيها <b>ستة أعمال حقيقية مفتوحة للقراءة</b>، و<b>سبعة نماذج</b> مكتوبة على مواصفات السوق في المجالات اللي بيتطلب فيها الشغل، وكل واحد مكتوب عليه هو شنو بالضبط.</p>
+  <p class="lede">كاتبة محتوى عربي وإنجليزي، أُدير صفحات، وأرد على العملاء. كتبت النصوص الكاملة لثلاثة منتجات رقمية تعمل الآن، وأدير قناة يوتيوب من البحث إلى تحليل الأرقام. الصفحة دي فيها <b>ستة أعمال حقيقية مفتوحة للقراءة</b>، و<b>٥٢ نموذج ومشروع</b> مكتوبين على مواصفات السوق في ٨ صناعات، وكل واحد مكتوب عليه هو شنو بالضبط.</p>
   <div class="cta">
     <a class="btn" href="#work">شوف الأعمال</a>
     <a class="btn ghost" href="#contact">راسليني</a>
@@ -166,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
   <div class="facts">
     <div><b>٣</b><span>منتجات حيّة كتبت نصوصها كاملة</span></div>
     <div><b>٦</b><span>أعمال حقيقية معروضة هنا</span></div>
-    <div><b>٧</b><span>نماذج على مواصفات السوق</span></div>
+    <div><b>٥٢</b><span>نموذج ومشروع على مواصفات السوق</span></div>
     <div><b>AR / EN</b><span>عربي أصلي وإنجليزي بطلاقة</span></div>
   </div>
 </div></header>
@@ -403,9 +442,156 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
   </div>
 </div></section>
 
+<section id="projects" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">04 / INDUSTRY PROJECTS</span><h2>٤٥ مخرج على مواصفات ٨ صناعات</h2></div>
+    <p>مشروع مستقل، مش شغل لعميل: علامة افتراضية وسوق حقيقي، ولكل مشروع موضع سوقي مختلف. كله مكتوب بالكامل، وبلا أرقام أداء ولا شهادات.</p>
+  </div>
+
+  <div class="note" style="margin:0 0 20px"><b>القاعدة اللي بيمشي عليها الملف:</b> كل مشروع موسوم <span style="font-family:var(--mono);font-size:10.5px;direction:ltr;display:inline-block;color:var(--sage)">Speculative Portfolio Project</span> — علامة افتراضية، سياق سوق حقيقي، وأرقام أداء غير مُدّعاة. الهدف إظهار طريقة التفكير والكتابة، لا الإيحاء بعمل سابق مع عميل.</div>
+
+  <details class="ind" open>
+    <summary><span class="no">INDUSTRY 01</span><h3>التقنية والتعليم والمعمار</h3><span class="ct">١١ نوع مخرج · ١٥ قسم</span></summary>
+    <div class="in">
+      <p class="lead">أصعب صناعة وأكثرها ربحًا في الوقت نفسه: جمهور يقرأ بعناية ويكشف المبالغة في سطر واحد. القاعدة اللي بُني عليها الجزء: كل ادعاء إما قابل للتحقق، أو مكتوب كرأي صريح.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>مقال SEO — منصة SaaS للمحاسبة</b><span class="d">إنجليزي · السوق الأوروبي · نية بحث: مقارنة قبل الشراء · هدف: طلب عرض تجريبي من صفحة المقارنة</span></div></li>
+        <li><span class="n">02</span><div><b>مقال SEO — الأمن السيبراني للأسرة</b><span class="d">عربي · مصر والخليج · نية بحث عاجلة · «كيف تحمي حساب طفلك في ١٠ دقائق: الخطوات الخمس بالترتيب»</span></div></li>
+        <li><span class="n">03</span><div><b>مقال SEO — الذكاء الاصطناعي في العمل</b><span class="d">إنجليزي · شركة استشارات عمليات · «Before You Buy an AI Tool: A 6-Question Risk Checklist»</span></div></li>
+        <li><span class="n">04</span><div><b>مقال تعليمي طويل — منصة تعلّم أونلاين</b><span class="d">«كيف تعرف أن كورسًا أونلاين يستحق وقتك قبل أن تدفع؟» — أربعة أسئلة تُحمل إلى أي منصة</span></div></li>
+        <li><span class="n">05</span><div><b>مقال تعليمي طويل — دليل دراسة للطالب</b><span class="d">ترتيب المذاكرة بحسب الأثر، والاختبار الذاتي هو ما يكشف الفجوة</span></div></li>
+        <li><span class="n">06</span><div><b>بحث معماري — العمارة النوبية</b><span class="d">خمسة قرارات لا خمسة أشكال: القسم، المناخ، المادة، اللون، والتوسّع التدريجي</span></div></li>
+        <li><span class="n">07</span><div><b>بحث معماري — الاستدامة في المشاريع الصغيرة</b><span class="d">«الاستدامة اللي عميلك يقدر يدفعها»: أربعة قرارات تعطي أكبر أثر بأقل تكلفة</span></div></li>
+        <li><span class="n">08</span><div><b>أربعة كاروسيلات كاملة</b><span class="d">«نسختك الاحتياطية بلا قيمة» · «Excel أم نظام محاسبة؟» · «بيت نوبي في خمسة قرارات» · «أربع خرافات عن التعلّم أونلاين» — كل واحد بشرائحه وكلماته</span></div></li>
+        <li><span class="n">09</span><div><b>ثلاثة منشورات تقنية</b><span class="d">منشور رأي على لينكدإن، منشور تعليمي قصير، ومنشور إطلاق محدود</span></div></li>
+        <li><span class="n">10</span><div><b>حملتان معماريّتان — استوديو «مدى»</b><span class="d">«قبل أن نبني، نسأل» و«خمسة قرارات»: الفكرة الإبداعية، المنشورات، ولماذا تعمل</span></div></li>
+        <li><span class="n">11</span><div><b>سكربتا فيديو</b><span class="d">«ما هو الـAPI؟ في ٤٥ ثانية» (شورتس) · «كيف تُقرأ خريطة معمارية؟» (٣ دقائق)</span></div></li>
+        <li><span class="n">12</span><div><b>صفحة هبوط SaaS — Ledgerline</b><span class="d">إنجليزي · فوق الطية وأربعة أقسام وCTA نهائي · الوعد: إقفال الحسابات في يومين لا أسبوعين</span></div></li>
+        <li><span class="n">13</span><div><b>صفحة بيع كورس — «الكتابة التي تبيع»</b><span class="d">الوعد: في ٦ أسابيع تكتب صفحة منتج كاملة بمنهجية تقدر تكررها لعميل تاني</span></div></li>
+        <li><span class="n">14</span><div><b>نشرة تقنية — عدد نموذجي</b><span class="d">«الأدوات التي لا تحتاج اجتماعًا»: افتتاحية، خبران، وتمرين أسبوعي</span></div></li>
+        <li><span class="n">15</span><div><b>استراتيجية محتوى استوديو معماري — ١٢ شهرًا</b><span class="d">أربع ركائز، إيقاع نشر، مقياس لكل ركيزة، ومراجعة ربع سنوية · الهدف: مضاعفة الاستفسارات المؤهلة</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 02</span><h3>القهوة والكافيهات</h3><span class="ct">٨ مشاريع</span></summary>
+    <div class="in">
+      <p class="lead">ثمانية مشاريع، ثمانية مواضع سوقية: سبيشيالتي، فخامة، مينيمال، كافيه حي، محمصة جملة، تيك أواي، حلويات، ومساحة عمل.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>سبيشيالتي — «تحميص الثلاثاء» (الرياض)</b><span class="d">القهوة كمنتج طازج له تاريخ، لا كتجربة مكان</span></div></li>
+        <li><span class="n">02</span><div><b>قهوة فاخرة — «هدية تُشرب» (دبي)</b><span class="d">القهوة كهدية مناسبة، لا كمشروب يومي</span></div></li>
+        <li><span class="n">03</span><div><b>كافيه مينيمال — «قائمة قصيرة» (القاهرة الجديدة)</b><span class="d">الاختصار خدمة، لا نقص</span></div></li>
+        <li><span class="n">04</span><div><b>كافيه الحي — «البيت التاني» (أم درمان)</b><span class="d">المكان اللي يعرف اسمك، في سوق يعتمد على الثقة</span></div></li>
+        <li><span class="n">05</span><div><b>محمصة — «من المزرعة إلى الكيس» (تصدير وجملة)</b><span class="d">B2B: يبيع الشفافية والاتساق، لا الرومانسية</span></div></li>
+        <li><span class="n">06</span><div><b>قهوة تيك أواي — «٩٠ ثانية» (شارع مزدحم)</b><span class="d">السرعة هي المنتج</span></div></li>
+        <li><span class="n">07</span><div><b>كافيه وحلويات — «قهوة تصحّح الحلو» (جدة)</b><span class="d">القهوة تُباع كتوازن مع الحلوى، لا كمنتج منفصل</span></div></li>
+        <li><span class="n">08</span><div><b>كافيه العاملين عن بُعد — «مكتب بلا اجتماعات» (دبي)</b><span class="d">مساحة عمل تُكتب مزاياها كأرقام، لا كأجواء</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 03</span><h3>المخبوزات</h3><span class="ct">١٠ مشاريع</span></summary>
+    <div class="in">
+      <p class="lead">عشرة مشاريع، عشرة مواضع سوقية: حرفي، فرنسي، عربي تقليدي، حي فاخر، صحي، متخصص معجنات، منزلي، فاخر، عائلي، وجمهور شاب.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>خبز عجين مخمّر حرفي — «١٨ ساعة» (عمّان)</b><span class="d">الوقت كمكوّن يمكن تذوّقه</span></div></li>
+        <li><span class="n">02</span><div><b>مخبز فرنسي — «بيت التقنية» (القاهرة)</b><span class="d">الحرفة الفرنسية كمعيار، بلا ادعاء باريسي</span></div></li>
+        <li><span class="n">03</span><div><b>مخبز عربي تقليدي — «فرن الحارة» (الرياض)</b><span class="d">الكرم كمنتج، والفرن كمركز حي</span></div></li>
+        <li><span class="n">04</span><div><b>مخبز حي فاخر — «الرغيف الصغير» (دبي)</b><span class="d">فخامة بلا ضجيج، وقرب بلا ابتذال</span></div></li>
+        <li><span class="n">05</span><div><b>مخبز صحي — «حبة كاملة» (القاهرة)</b><span class="d">صحة بلا وعظ، ولا ادعاء طبي</span></div></li>
+        <li><span class="n">06</span><div><b>متخصص كرواسان ومعجنات — «٢٧» (الكويت)</b><span class="d">هوس واحد، بلا تشكيلة</span></div></li>
+        <li><span class="n">07</span><div><b>مخبز منزلي — «مطبخ مريم» (الخرطوم)</b><span class="d">الثقة الشخصية كبديل عن المتجر</span></div></li>
+        <li><span class="n">08</span><div><b>مخبز فاخر — «الميزان» (دبي)</b><span class="d">فخامة تُقاس بالتحفّظ لا بالذهب</span></div></li>
+        <li><span class="n">09</span><div><b>مخبز عائلي — «الطاولة» (الرياض)</b><span class="d">المخبز جزء من طقس البيت، لا وجهة منفصلة</span></div></li>
+        <li><span class="n">10</span><div><b>مخبز حديث لجمهور شاب — «نيو» (القاهرة)</b><span class="d">خبز كمنتج ثقافي، لا كتقليد أوروبي</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 04</span><h3>الحلويات والباتيسري</h3><span class="ct">مشروعان</span></summary>
+    <div class="in">
+      <p class="lead">مشروعان متعاكسان: باتيسري فرنسي فاخر بالتحفّظ، وعلامة حلويات معاصرة تقلّل السكر وتعلن فشلها.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>باتيسري فرنسي فاخر — «لافين» (الرياض)</b><span class="d">الفخامة بالتحفّظ: وصف دقيق، بلا كلمة «فاخر» · التموضع: «أربع قطع فقط في العلبة، كل واحدة تحتاج يومين»</span></div></li>
+        <li><span class="n">02</span><div><b>علامة حلويات معاصرة — «سُكّر ناقص» (جدة)</b><span class="d">مرح بلا طفولة، وتجريب بلا عشوائية</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 05</span><h3>الزهور</h3><span class="ct">٤ مشاريع</span></summary>
+    <div class="in">
+      <p class="lead">أربعة مشاريع: استوديو ساق واحدة، مصمم أعراس، توصيل يومي بسعر واضح، وعلامة زهور فنية.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>استوديو زهور فاخر — «ساق» (دبي)</b><span class="d">الزهرة الواحدة كقطعة تصميم، لا كباقة</span></div></li>
+        <li><span class="n">02</span><div><b>مصمم أعراس ومناسبات — «ليلة» (الرياض)</b><span class="d">بيع الحدث كاملًا، لا الباقة</span></div></li>
+        <li><span class="n">03</span><div><b>توصيل زهور يومي — «صباح» (القاهرة)</b><span class="d">الزهرة اليومية بسعر واضح، بلا مناسبة</span></div></li>
+        <li><span class="n">04</span><div><b>علامة زهور فنية معاصرة — «مادة» (الكويت)</b><span class="d">الزهرة كمادة بصرية، لا كرمز رومانسي</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 06</span><h3>العناية بالبشرة والجمال</h3><span class="ct">مشروعان</span></summary>
+    <div class="in">
+      <p class="lead">مشروعان: عناية قائمة على الدليل بلا وعود طبية، وعناية فاخرة بتجربة حسية — كلاهما بلا ادعاء علاجي.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>عناية قائمة على الدليل — «ملف» (القاهرة)</b><span class="d">تعليم بلا وعود طبية: نسمّي المكوّن، ونحدد ما يفعله وما لا يفعله</span></div></li>
+        <li><span class="n">02</span><div><b>عناية فاخرة — «نُدرة» (دبي)</b><span class="d">فخامة بالتفاصيل والطقس، لا بالمصطلحات العلمية</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 07</span><h3>البوتيك والأزياء</h3><span class="ct">٣ مشاريع</span></summary>
+    <div class="in">
+      <p class="lead">ثلاث علامات: بوتيك راقٍ، أزياء محتشمة معاصرة، وملابس يومية مينيمال — وثلاث علاقات مختلفة مع الجسم.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>بوتيك نسائي راقٍ — «غرفة» (الرياض)</b><span class="d">الملابس تُباع بسياقها: مكان، ضوء، وقت</span></div></li>
+        <li><span class="n">02</span><div><b>أزياء محتشمة معاصرة — «سِتر» (دبي)</b><span class="d">لغة تصميم محترمة: تشرح القطعة، ولا تحكم على اللابسة</span></div></li>
+        <li><span class="n">03</span><div><b>ملابس يومية مينيمال — «أساس» (القاهرة)</b><span class="d">خزانة صغيرة، استخدام يومي، سعر عادل</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ind">
+    <summary><span class="no">INDUSTRY 08</span><h3>الأمومة والأمهات</h3><span class="ct">مشروع واحد كامل</span></summary>
+    <div class="in">
+      <p class="lead">مشروع واحد كامل: ملابس تعمل في مرحلتين، ومحتوى يطمئن بلا وصاية، وبلا أي استغلال لقلق الأم.</p>
+      <ol>
+        <li><span class="n">01</span><div><b>أمومة وأمهات — «رفقة» (الرياض / القاهرة)</b><span class="d">علامة ملابس ومحتوى للحمل وما بعده: تطمين بلا وصاية، ومعلومة بلا تخويف · شخصيتان مختلفتان: حمل أول، وطفل ثانٍ</span></div></li>
+      </ol>
+    </div>
+  </details>
+
+
+  <div class="svc">
+    <h3>ست خدمات، بمدى ومخرج واضح</h3>
+    <p class="sub">من كتالوج الخدمات في ملف البورتفوليو العاشر — بلا أسعار في النسخة العلنية، لأن السعر بيتحدد بعدد المخرجات ومستوى البحث وجولات المراجعة.</p>
+    <table>
+      <thead><tr><th>الخدمة</th><th>لمن</th><th>المخرج</th><th>المدى</th></tr></thead>
+      <tbody>
+        <tr><td>استراتيجية محتوى</td><td>علامة بتبدأ أو بتعيد ترتيب محتواها</td><td>وثيقة ١٢–١٨ صفحة: جمهور، تموضع، ركائز، مسار</td><td>٢–٣ أسابيع</td></tr>
+        <tr><td>هوية صوت العلامة</td><td>علامة بتكتب بأصوات مختلفة في كل قناة</td><td>دليل صوت: ما نقوله، ما لا نقوله، أمثلة قبل/بعد</td><td>١–٢ أسبوع</td></tr>
+        <tr><td>كتابة حملة</td><td>إطلاق منتج أو موسم</td><td>فكرة، ١٠ منشورات، ٢ كاروسيل، سكربت، بريد</td><td>٢–٣ أسابيع</td></tr>
+        <tr><td>محتوى تحويلي</td><td>متجر عايز يرفع التحويل</td><td>٥ صفحات هبوط، ٣ صفحات منتج، بريدات، مؤشرات، ١٠ ممنوعات لغوية</td><td>١–٢ أسبوع</td></tr>
+        <tr><td>محتوى SEO طويل</td><td>موقع عايز زيارات بحثية</td><td>٣–٦ مقالات بنية نية بحث + عنوان ووصف</td><td>٢–٤ أسابيع</td></tr>
+        <tr><td>تشغيل شهري</td><td>علامة محتاجة إنتاج منتظم</td><td>تقويم شهري، ١٢ منشورًا، ٤ سكربتات، وتقرير شهري متجدد</td><td>خطة داخلية</td></tr>
+      </tbody>
+    </table>
+    <div class="no"><b>ما لا أقدّمه:</b> إدارة إعلانات مدفوعة بلا استراتيجية، شراء متابعين، ووعود نتائج بأرقام مضمونة. دي مش تواضع، دي حماية لسمعة العميل ولسمعتي.</div>
+  </div>
+
+</div></section>
+
+<!-- قسم المقالات (بيتضاف لما توصل مقالات الموجز الصناعي والمعماري): <section id="articles">…</section> -->
+
 <section id="cx" style="background:#F7F3EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <div class="sec-head">
-    <div><span class="sec-num">04 / CUSTOMER EXPERIENCE</span><h2>خدمة العملاء</h2></div>
+    <div><span class="sec-num">05 / CUSTOMER EXPERIENCE</span><h2>خدمة العملاء</h2></div>
     <p>خدمة العملاء مش ردود مهذبة، هي أربع قرارات: إمتى ترد، إمتى تعتذر، إمتى تعوّض، وإمتى تصعّد. دي أربع ماكروز من نموذج تجريبي، ونبرة الصوت اللي بتحكمها.</p>
   </div>
   <div class="cx">
@@ -432,7 +618,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
 
 <section id="how"><div class="wrap">
   <div class="sec-head">
-    <div><span class="sec-num">05 / HOW I WORK</span><h2>طريقة الشغل</h2></div>
+    <div><span class="sec-num">06 / HOW I WORK</span><h2>طريقة الشغل</h2></div>
     <p>أربع خطوات، من غير اجتماعات طويلة ولا مفاجآت في الآخر.</p>
   </div>
   <div class="steps">
@@ -460,4 +646,4 @@ footer{border-top:1px solid var(--line);padding:44px 0 60px}
 </div></footer>
 
 </body>
-          </html>
+</html>
