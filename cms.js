@@ -3,6 +3,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const T = (v, lang) => { if (v == null) return ''; if (typeof v === 'string') return v; return v[lang] || v.ar || v.en || ''; };
 
 export const SCHEMA = [
+  { id: 'theme', label: 'الثيم', fields: [{ k: 'theme', l: 'الثيم الافتراضي للموقع', t: 'theme' }] },
   { id: 'nav', label: 'النافيجيشن', fields: [
     { k: 'brand', l: 'الاسم في الشريط', t: 't' },
     { k: 'links', l: 'الروابط', t: 'items', item: [{ k: 'label', l: 'النص' }, { k: 'href', l: 'اللينك', t: 'url' }] }
@@ -11,7 +12,7 @@ export const SCHEMA = [
     { k: 'image', l: 'الصورة', t: 'img' },
     { k: 'name', l: 'الاسم', t: 't' },
     { k: 'role', l: 'سطر التخصص', t: 't' },
-    { k: 'types', l: 'سطر أنواع الكتابة', t: 't' },
+    { k: 'phrases', l: 'العبارات المتحركة (٥–٦)', t: 'items', item: [{ k: 'text', l: 'العبارة' }] },
     { k: 'btn1', l: 'الزر الأول', t: 'btn' },
     { k: 'btn2', l: 'الزر الثاني', t: 'btn' }
   ]},
@@ -25,7 +26,7 @@ export const SCHEMA = [
   ]},
   { id: 'services', label: 'الخدمات', fields: [
     { k: 'title', l: 'عنوان القسم', t: 't' },
-    { k: 'items', l: 'الكروت', t: 'items', item: [{ k: 'title', l: 'العنوان' }, { k: 'desc', l: 'الوصف', t: 'ta' }] }
+    { k: 'items', l: 'الكروت', t: 'items', item: [{ k: 'icon', l: 'الأيقونة (إيموجي أو اتركها فاضية)' }, { k: 'title', l: 'العنوان' }, { k: 'desc', l: 'الوصف', t: 'ta' }] }
   ]},
   { id: 'packages', label: 'الباقات', fields: [
     { k: 'title', l: 'عنوان القسم', t: 't' },
@@ -49,7 +50,8 @@ export const SCHEMA = [
     { k: 'groups', l: 'المجموعات', t: 'groups', item: [
       { k: 'image', l: 'الصورة', t: 'img' }, { k: 'title', l: 'العنوان' },
       { k: 'subtitle', l: 'سطر التصنيف' }, { k: 'period', l: 'الفترة / التاريخ' },
-      { k: 'href', l: 'لينك الكارت', t: 'url' }, { k: 'style', l: 'شكل الكارت (image أو icon)', t: 't' }
+      { k: 'body', l: 'نص الصفحة الداخلية', t: 'ta' }, { k: 'moreUrl', l: 'لينك «شوف المزيد»', t: 'url' },
+      { k: 'style', l: 'شكل الكارت (image أو icon)', t: 't' }
     ]}
   ]},
   { id: 'certs', label: 'تدريب وشهادات', fields: [
@@ -84,12 +86,12 @@ export function defaultSite() {
   const clients = Array.from({ length: 12 }, (_, i) => ({
     image: IMGS[i % IMGS.length], title: B(`اسم العميل — مثال ${i + 1}`, `Client name — sample ${i + 1}`),
     subtitle: B('استراتيجية وسائل التواصل', 'Social media strategy'),
-    period: B('٢٠٢٤', '2024'), href: '#', style: 'image'
+    period: B('٢٠٢٤', '2024'), body: B('نص مؤقت لصفحة العميل — استبدله بنصك من الداشبورد.', 'Placeholder page text — replace it from the dashboard.'), moreUrl: '', style: 'image'
   }));
   const samples = Array.from({ length: 10 }, (_, i) => ({
     image: '', title: B(`عنوان النموذج — مثال ${i + 1}`, `Sample title — example ${i + 1}`),
     subtitle: B('نموذج كتابة', 'Writing sample'), period: B('٢٠٢٤', '2024'),
-    href: '#', style: 'icon'
+    body: B('نص مؤقت للنموذج — استبدله بنصك من الداشبورد.', 'Placeholder sample text — replace it from the dashboard.'), moreUrl: '', style: 'icon'
   }));
   const certs = Array.from({ length: 10 }, (_, i) => ({
     title: B(`اسم الشهادة — مثال ${i + 1}`, `Certificate name — sample ${i + 1}`),
@@ -112,7 +114,14 @@ export function defaultSite() {
       image: '/img/hero2.jpg',
       name: B('إنصاف عبدالله', 'Insaf Abdullah'),
       role: B('كاتبة محتوى — عربي وإنجليزي', 'Content writer — Arabic & English'),
-      types: B('أكتب مقالات، نصوص منتجات وواجهات، إعلانات، وسكربتات صوت.', 'I write articles, product and UI copy, ads, and audio scripts.'),
+      phrases: [
+        { text: B('مقالات تسويقية', 'Marketing articles') },
+        { text: B('نصوص منتجات وواجهات', 'Product & UI copy') },
+        { text: B('إعلانات مدفوعة', 'Paid ads') },
+        { text: B('استراتيجيات وسائل التواصل', 'Social media strategies') },
+        { text: B('سكربتات صوت وفيديو', 'Audio & video scripts') },
+        { text: B('محتوى مواقع وشركات', 'Website & company content') }
+      ],
       btn1: btn('تواصل على واتساب', 'WhatsApp me', 'https://wa.me/249995166885'),
       btn2: btn('حمّل السيرة الذاتية', 'Download CV', '/cv')
     },
@@ -139,9 +148,9 @@ export function defaultSite() {
     services: {
       title: B('الخدمات', 'Services'),
       items: [
-        { title: B('نصوص إعلانية', 'Ad copy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
-        { title: B('كتابة محتوى', 'Content writing'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
-        { title: B('استراتيجية محتوى', 'Content strategy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') }
+        { icon: '✳', title: B('نصوص إعلانية', 'Ad copy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
+        { icon: '✎', title: B('كتابة محتوى', 'Content writing'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
+        { icon: '◈', title: B('استراتيجية محتوى', 'Content strategy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') }
       ]
     },
     packages: {
@@ -166,7 +175,7 @@ export function defaultSite() {
       ]
     },
     counters: {
-      visible: false,
+      visible: true,
       items: [
         { value: B('٠', '0'), label: B('إجمالي العملاء', 'Total clients') },
         { value: B('٠', '0'), label: B('سنوات الخبرة', 'Years of experience') },
@@ -197,10 +206,43 @@ export function defaultSite() {
   };
 }
 
+
+/* ---------- themes ---------- */
+const PAT = {
+  arches: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23171512' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M0 120V60a60 60 0 0 1 120 0v60'/%3E%3Cpath d='M20 120V62a40 40 0 0 1 80 0v58'/%3E%3Cpath d='M40 120V64a20 20 0 0 1 40 0v56'/%3E%3C/g%3E%3C/svg%3E\")",
+  grid: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23111111' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 40h160M0 96h160M0 128h160'/%3E%3Cpath d='M36 0v160M92 0v160M140 0v160'/%3E%3C/g%3E%3C/svg%3E\")",
+  shadow: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314110E' stop-opacity='0.07'/%3E%3Cstop offset='1' stop-color='%2314110E' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23g)'/%3E%3C/svg%3E\")",
+  spring: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23B98080' stroke-opacity='0.16' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='22'/%3E%3Ccircle cx='110' cy='96' r='30'/%3E%3C/g%3E%3C/svg%3E\")",
+  summer: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23B9924F' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 20h160M0 64h160M0 108h160M0 152h160'/%3E%3C/g%3E%3C/svg%3E\")",
+  autumn: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg stroke='%23996A45' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M0 0l150 150M0 75l150 150M75 0l150 150M-75 0l150 150'/%3E%3C/g%3E%3C/svg%3E\")"
+};
+
+export const THEMES = {
+  arches: { label: { ar: 'أقواس معمارية', en: 'Architectural arches' }, note: { ar: 'أقواس رفيعة في الخلفية، عاجي هادي', en: 'Thin arch lines on ivory' }, icon: '⌒',
+    vars: { '--ink': '#171512', '--paper': '#FFFDFA', '--muted': '#8A8580', '--wash': '#EFEAE1', '--line': '#171512', '--cardbg': '#FFFFFF', '--shadow': '0 1px 2px rgba(0,0,0,.05)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.55))', '--pattern': PAT.arches, '--psize': '120px 120px' } },
+  grid: { label: { ar: 'شبكة معمارية', en: 'Architectural grid' }, note: { ar: 'خطوط أفقية ورأسية بإيقاع غير منتظم', en: 'Irregular horizontal and vertical rules' }, icon: '▤',
+    vars: { '--ink': '#111111', '--paper': '#FCFCFB', '--muted': '#85837E', '--wash': '#EDEDEA', '--line': '#111111', '--cardbg': '#FFFFFF', '--shadow': '0 1px 2px rgba(0,0,0,.06)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.58))', '--pattern': PAT.grid, '--psize': '160px 160px' } },
+  shadow: { label: { ar: 'ظلال معمارية', en: 'Architectural shadows' }, note: { ar: 'تدرّج ظل قطري على ورق دافي', en: 'Diagonal shadow over warm paper' }, icon: '◨',
+    vars: { '--ink': '#14110E', '--paper': '#FAF7F2', '--muted': '#8B837A', '--wash': '#E9E2D7', '--line': '#14110E', '--cardbg': '#FFFDFA', '--shadow': '0 18px 40px -30px rgba(20,17,14,.55)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.60))', '--pattern': PAT.shadow, '--psize': '200px 200px' } },
+  spring: { label: { ar: 'ربيع', en: 'Spring' }, note: { ar: 'وردي فاتح وعاجي وترابي فاتح — بلا أخضر', en: 'Light rose, ivory and light earth — no green' }, icon: '❀',
+    vars: { '--ink': '#241B1B', '--paper': '#FFF9F6', '--muted': '#A08A8A', '--wash': '#F6E7E4', '--line': '#241B1B', '--cardbg': '#FFFDFC', '--shadow': '0 12px 30px -24px rgba(120,80,80,.5)', '--heroov': 'linear-gradient(180deg,rgba(60,30,30,.22),rgba(50,25,25,.52))', '--pattern': PAT.spring, '--psize': '140px 140px' } },
+  summer: { label: { ar: 'صيف', en: 'Summer' }, note: { ar: 'رملي دافي وخطوط شمس أفقية', en: 'Warm sand with horizontal sun lines' }, icon: '☀',
+    vars: { '--ink': '#1E1A14', '--paper': '#FFFBF3', '--muted': '#A18F73', '--wash': '#F7EDDA', '--line': '#1E1A14', '--cardbg': '#FFFEFB', '--shadow': '0 10px 26px -22px rgba(150,120,60,.55)', '--heroov': 'linear-gradient(180deg,rgba(70,50,10,.20),rgba(40,28,6,.50))', '--pattern': PAT.summer, '--psize': '160px 160px' } },
+  autumn: { label: { ar: 'خريف', en: 'Autumn' }, note: { ar: 'طيني وكراميل بخطوط قطرية', en: 'Terracotta and caramel with diagonal lines' }, icon: '❧',
+    vars: { '--ink': '#221A14', '--paper': '#FDF8F3', '--muted': '#9C8570', '--wash': '#F0E2D3', '--line': '#221A14', '--cardbg': '#FFFCF8', '--shadow': '0 14px 32px -26px rgba(120,80,40,.55)', '--heroov': 'linear-gradient(180deg,rgba(60,35,15,.24),rgba(45,25,10,.55))', '--pattern': PAT.autumn, '--psize': '150px 150px' } }
+};
+
+function themeCSS() {
+  return Object.keys(THEMES).map(k => {
+    const v = THEMES[k].vars;
+    return `html[data-theme="${k}"]{` + Object.keys(v).map(x => `${x}:${v[x]}`).join(';') + `}`;
+  }).join('\n');
+}
+
 const CSS = `
 :root{--ink:#111;--muted:#8A8580;--wash:#EDEAE4;--paper:#fff;--gut:clamp(18px,4.4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.8}
+body{background:var(--paper);background-image:var(--pattern);background-size:var(--psize);color:var(--ink);font-family:"Cairo","Noto Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.8}
 h1,h2,h3{font-family:"Noto Naskh Arabic","Cairo",serif;font-weight:700;line-height:1.25}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
@@ -213,7 +255,7 @@ nav.main a{color:#333;border-bottom:1px solid transparent;padding-bottom:2px}
 nav.main a:hover{border-color:var(--ink)}
 .lang{font-family:"Space Mono",monospace;font-size:11px;border:1px solid var(--ink);padding:4px 9px;letter-spacing:.08em}
 .hero{position:relative;height:min(72vh,640px);background:var(--wash);overflow:hidden}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.52))}
+.hero .ov{position:absolute;inset:0;background:var(--heroov)}
 .hero .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px}
 .hero h1{font-size:clamp(38px,5.6vw,74px);letter-spacing:-.01em}
 .hero .role{font-size:clamp(16px,2vw,26px);margin-top:6px;font-weight:600}
@@ -226,7 +268,7 @@ nav.main a:hover{border-color:var(--ink)}
 .btn.onimg.out{background:transparent;border-color:#fff;color:#fff}
 .btn:hover{opacity:.88}
 section.sec{padding:clamp(44px,6vw,86px) 0}
-.sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
 .sechead h2{font-size:clamp(24px,3vw,38px)}
 .sechead .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,56px)}
@@ -244,7 +286,7 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .card h3{font-size:clamp(19px,2vw,25px)}
 .card p{font-size:14px;line-height:1.9;color:#333;margin-top:8px}
 .pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,20px)}
-.pkg{border:1px solid var(--wash);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;background:#fff}
+.pkg{border:1px solid var(--wash);padding:clamp(16px,1.8vw,24px);display:flex;flex-direction:column;background:var(--cardbg)}
 .pkg h3{font-size:clamp(17px,1.7vw,21px)}
 .pkg ul{list-style:none;margin:12px 0 18px;flex:1}
 .pkg li{font-size:13.5px;color:#333;padding:6px 0;border-bottom:1px solid var(--wash);display:flex;gap:8px}
@@ -262,7 +304,7 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .wgroup{margin-bottom:clamp(28px,4vw,48px)}
 .wgroup h3{font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--wash);padding-bottom:8px;margin-bottom:16px}
 .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
-.wcard{border:1px solid var(--wash);background:#fff;display:block;transition:.2s}
+.wcard{border:1px solid var(--wash);background:var(--cardbg);display:block;transition:.2s;box-shadow:var(--shadow)}
 .wcard:hover{border-color:var(--ink)}
 .wcard .ph{aspect-ratio:3/2;background:var(--wash);overflow:hidden}
 .wcard .bd{padding:14px}
@@ -273,7 +315,7 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .wcard.icon .bd{display:flex;gap:12px;align-items:flex-start;padding:18px}
 .wcard.icon .plus{flex:none;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1}
 .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,20px)}
-.cert{border:1px solid var(--wash);padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.cert{border:1px solid var(--wash);padding:18px;background:var(--cardbg);display:flex;flex-direction:column;gap:6px}
 .cert .badge{width:26px;height:26px;border:1px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--muted)}
 .cert h4{font-family:"Noto Naskh Arabic",serif;font-size:16px;line-height:1.4}
 .cert .iss{font-size:12.5px;color:#444}
@@ -285,6 +327,40 @@ section.sec{padding:clamp(44px,6vw,86px) 0}
 .contact .meta{font-size:13px;color:var(--muted);margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
 .contact .ph{aspect-ratio:3/2;background:var(--wash);overflow:hidden}
 footer{border-top:1px solid var(--wash);padding:20px 0;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+html{scroll-behavior:smooth}
+section.sec{scroll-margin-top:82px}
+nav.main a.on{color:#111;border-color:#111;font-weight:700}
+.hero .typed{display:inline-block;border-bottom:2px solid rgba(255,255,255,.65);padding-bottom:2px;min-height:1.35em}
+.caret{display:inline-block;width:2px;height:.95em;background:#fff;margin-inline-start:3px;vertical-align:-1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.caret{animation:none}html{scroll-behavior:auto}}
+.wcard{box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.wcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(0,0,0,.5);border-color:var(--ink)}
+.card{transition:border-color .18s ease}
+.card:hover{border-color:var(--ink)}
+.card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.icon{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:15px;margin-bottom:10px}
+.pkg{transition:box-shadow .18s ease,border-color .18s ease}
+.pkg:hover{box-shadow:0 14px 28px -20px rgba(0,0,0,.45);border-color:var(--ink)}
+.cert{transition:border-color .18s ease}
+.cert:hover{border-color:var(--ink)}
+.cert a.verify{border:1px solid var(--ink);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px}
+.contact .btn{min-width:150px;text-align:center}
+.contact .btn.off{opacity:.45;cursor:not-allowed}
+.counters .cv{font-variant-numeric:tabular-nums}
+.wdetail{max-width:74ch;padding:clamp(24px,4vw,52px) 0 clamp(48px,7vw,90px)}
+.wdetail .kick{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.wdetail h1{font-size:clamp(28px,4.2vw,52px);margin-top:8px}
+.wdetail .hero-ph{aspect-ratio:16/9;background:var(--wash);overflow:hidden;margin:clamp(16px,2.4vw,28px) 0}
+.wdetail p{font-size:16.5px;line-height:2;margin-bottom:16px;color:#1c1c1c}
+.wdetail .back{display:inline-block;margin-top:26px;font-family:"Space Mono",monospace;font-size:11px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+html[data-theme]{--line:#111;--cardbg:#fff;--shadow:none;--heroov:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.52));--pattern:none;--psize:auto}
+${themeCSS()}
+.themebar{position:fixed;bottom:16px;inset-inline-start:16px;z-index:40;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid var(--wash);border-radius:999px;padding:6px 10px;box-shadow:0 8px 24px -18px rgba(0,0,0,.5)}
+.themebar button{width:24px;height:24px;border-radius:50%;border:1px solid var(--wash);background:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.themebar button.on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.themebar .lbl{font-size:10.5px;color:var(--muted);font-family:"Space Mono",monospace;margin-inline-end:4px}
 @media(max-width:900px){
  .about{grid-template-columns:1fr}
  .cards3,.wgrid,.certs{grid-template-columns:1fr 1fr}
@@ -310,12 +386,13 @@ export function renderSite(site, lang = 'ar') {
   const certs = site.certs || {};
   const other = L === 'en' ? '/' : '/en';
 
-  const groups = (work.groups || []).map(g => `<div class="wgroup"><h3>${t(g.title)}</h3>
-<div class="wgrid">${(g.items || []).map(it => it.style === 'icon'
-    ? `<a class="wcard icon" href="${esc(it.href || '#')}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
-    : `<a class="wcard" href="${esc(it.href || '#')}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div></div>`).join('');
+  const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3>${t(g.title)}</h3>
+<div class="wgrid">${(g.items || []).map((it, ii) => it.style === 'icon'
+    ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
+    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div></div>`).join('');
 
-  return `<!doctype html><html lang="${L}" dir="${dir}"><head><meta charset="utf-8">
+  const defTheme = THEMES[site.theme] ? site.theme : 'arches';
+  return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(h.name)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,7 +405,7 @@ export function renderSite(site, lang = 'ar') {
 </div></div></header>
 
 <div class="hero" id="hero">${h.image ? `<img src="${esc(h.image)}" alt="">` : ''}<div class="ov"></div>
-<div class="in"><h1>${t(h.name)}</h1><div class="role">${t(h.role)}</div><div class="types">${t(h.types)}</div>
+<div class="in"><h1>${t(h.name)}</h1><div class="role">${t(h.role)}</div><div class="types"><span class="typed" id="typed"></span><span class="caret"></span></div>
 <div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>
 
 <div class="wrap"><section class="sec" id="about">
@@ -343,7 +420,7 @@ export function renderSite(site, lang = 'ar') {
 
 <div class="wrap"><section class="sec" id="services">
 <div class="sechead"><h2>${t((site.services || {}).title)}</h2><span class="n">02</span></div>
-<div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
+<div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="icon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="packages">
@@ -358,7 +435,7 @@ export function renderSite(site, lang = 'ar') {
 <div class="steps">${((site.process || {}).items || []).map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t(st.title)}</h3><p>${t(st.desc)}</p></div>`).join('')}</div>
 </section></div>
 
-${counters.visible ? `<div class="counters"><div class="wrap"><div class="row">${(counters.items || []).map(c => `<div><div class="v">${t(c.value)}</div><div class="l">${t(c.label)}</div></div>`).join('')}</div></div></div>` : ''}
+${counters.visible ? `<div class="counters"><div class="wrap"><div class="row">${(counters.items || []).map(c => `<div><div class="v cv" data-to="${esc(String(T(c.value, 'en') || T(c.value, 'ar')).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))}">${t(c.value)}</div><div class="l">${t(c.label)}</div></div>`).join('')}</div></div></div>` : ''}
 
 <div class="wrap"><section class="sec" id="work">
 <div class="sechead"><h2>${t(work.title)}</h2><span class="n">${String(((work.groups || [])[0] || {}).items ? (work.groups || []).reduce((a, g) => a + (g.items || []).length, 0) : 0).padStart(2, '0')}</span></div>
@@ -368,7 +445,7 @@ ${groups}
 <div class="wrap"><section class="sec" id="certs">
 <div class="sechead"><h2>${t(certs.title)}</h2><span class="n">${String((certs.items || []).length).padStart(2, '0')}</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
-<div class="certs">${(certs.items || []).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify' : 'تحقق من الشهادة'}</a>` : ''}</div>`).join('')}</div>
+<div class="certs">${(certs.items || []).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="contact">
@@ -377,8 +454,8 @@ ${groups}
 <div><p class="big">${t(contact.text)}</p>
 <div class="btns">
 ${contact.waUrl ? `<a class="btn solid" href="${esc(contact.waUrl)}" target="_blank" rel="noopener">${t(contact.waLabel)}</a>` : ''}
-${contact.cvUrl ? `<a class="btn" href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="btn" style="opacity:.45;cursor:not-allowed">${t(contact.cvLabel)}</span>`}
-${contact.linkUrl ? `<a class="btn" href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="btn" style="opacity:.45;cursor:not-allowed">${t(contact.linkLabel)}</span>`}
+${contact.cvUrl ? `<a class="btn" href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="btn off" title="${L === 'en' ? 'No file yet' : 'لسه مفيش ملف'}">${t(contact.cvLabel)}</span>`}
+${contact.linkUrl ? `<a class="btn" href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="btn off" title="${L === 'en' ? 'No link yet' : 'لسه مفيش لينك'}">${t(contact.linkLabel)}</span>`}
 </div>
 <div class="meta"><span>${t(contact.city)}</span><span dir="ltr">${t(contact.phone)}</span>${T(contact.email, L) ? `<span dir="ltr">${t(contact.email)}</span>` : ''}</div>
 </div>
@@ -386,6 +463,114 @@ ${contact.linkUrl ? `<a class="btn" href="${esc(contact.linkUrl)}" target="_blan
 </div>
 </section></div>
 
+<div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><a href="/admin">${L === 'en' ? 'Dashboard' : 'الداشبورد'}</a></footer></div>
+${themeBar(site, L)}
+${pageScripts(site, L)}
+</body></html>`;
+}
+
+function themeBar(site, L) {
+  const cur = site.theme || 'arches';
+  return `<div class="themebar" title="${L === 'en' ? 'Theme' : 'الثيم'}">
+<span class="lbl">${L === 'en' ? 'THEME' : 'ثيم'}</span>` +
+  Object.keys(THEMES).map(k => { const k2 = THEMES[k].label; return `<button data-t="${k}" class="${k === cur ? 'on' : ''}" title="${esc(T(k2, L))}">${THEMES[k].icon}</button>`; }).join('') +
+  `</div>`;
+}
+
+function pageScripts(site, L) {
+  const phrases = (((site.hero || {}).phrases) || []).map(x => T(x.text, L)).filter(Boolean);
+  return `<script>
+(function(){
+  var PH = ${JSON.stringify(phrases)};
+  var el = document.getElementById('typed');
+  if (el && PH.length) {
+    var i = 0, j = 0, del = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { el.textContent = PH[0]; return; }
+    (function tick(){
+      var w = PH[i % PH.length];
+      el.textContent = w.slice(0, j);
+      if (!del) { j++; if (j > w.length) { del = true; return setTimeout(tick, 1500); } }
+      else { j--; if (j === 0) { del = false; i++; } }
+      setTimeout(tick, del ? 40 : 85);
+    })();
+  }
+  var cs = [].slice.call(document.querySelectorAll('.cv[data-to]'));
+  if (cs.length) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el2 = e.target, to = parseInt(el2.getAttribute('data-to'), 10) || 0, cur = 0;
+        var step = Math.max(1, Math.ceil(to / 45));
+        var t = setInterval(function(){ cur += step; if (cur >= to) { cur = to; clearInterval(t); } el2.textContent = cur.toLocaleString('ar-EG'); }, 28);
+        io.unobserve(el2);
+      });
+    }, { threshold: 0.4 });
+    cs.forEach(function(c){ io.observe(c); });
+  }
+  var THEME_DEF = ${JSON.stringify(site.theme || 'arches')};
+  var params = new URLSearchParams(location.search);
+  var saved = params.get('theme') || localStorage.getItem('theme') || THEME_DEF;
+  document.documentElement.setAttribute('data-theme', saved);
+  [].slice.call(document.querySelectorAll('.themebar button')).forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-t') === saved);
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-t');
+      document.documentElement.setAttribute('data-theme', k);
+      localStorage.setItem('theme', k);
+      [].slice.call(document.querySelectorAll('.themebar button')).forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  var links = [].slice.call(document.querySelectorAll('nav.main a'));
+  var secs = links.map(function(l){ return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+  if (secs.length && 'IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function(x){ io2.observe(x); });
+  }
+  links.forEach(function(l){
+    l.addEventListener('click', function(ev){
+      var id = l.getAttribute('href'); if (!id || id.charAt(0) !== '#') return;
+      var target = document.querySelector(id); if (!target) return;
+      ev.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>`;
+}
+
+export function renderWorkItem(site, lang, gi, ii) {
+  const L = lang === 'en' ? 'en' : 'ar';
+  const dir = L === 'en' ? 'ltr' : 'rtl';
+  const t = v => esc(T(v, L));
+  const work = site.work || {};
+  const group = (work.groups || [])[gi];
+  const it = group && (group.items || [])[ii];
+  if (!it) return null;
+  const nav = site.nav || {};
+  const other = L === 'en' ? '/w/' + gi + '-' + ii : '/en/w/' + gi + '-' + ii;
+  const paras = String(T(it.body, L) || '').split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+  return `<!doctype html><html lang="${L}" dir="${dir}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${t(it.title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>${CSS}</style></head><body>
+<header class="top"><div class="wrap"><div class="topin">
+<span class="brand">${t(nav.brand)}</span>
+<nav class="main">${(nav.links || []).map(l => `<a href="${esc(l.href || '#')}">${t(l.label)}</a>`).join('')}</nav>
+<a class="lang" href="${other}">${L === 'en' ? 'AR' : 'EN'}</a>
+</div></div></header>
+<div class="wrap"><div class="wdetail">
+<div class="kick">${t(group.title)} · ${t(it.subtitle)} · ${t(it.period)}</div>
+<h1>${t(it.title)}</h1>
+${it.image ? `<div class="hero-ph"><img src="${esc(it.image)}" alt=""></div>` : ''}
+${paras}
+${it.moreUrl ? `<a class="btn solid" href="${esc(it.moreUrl)}" target="_blank" rel="noopener">${L === 'en' ? 'See more' : 'شوف المزيد'}</a>` : ''}
+<a class="back" href="${L === 'en' ? '/en' : '/'}#work">${L === 'en' ? '← Back to portfolio' : '← رجوع لمعرض الأعمال'}</a>
+</div></div>
 <div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><a href="/admin">${L === 'en' ? 'Dashboard' : 'الداشبورد'}</a></footer></div>
 </body></html>`;
 }
@@ -432,6 +617,7 @@ textarea{min-height:70px;resize:vertical}
 <button class="save" id="save">حفظ ونشر</button>
 <script>
 const SCHEMA = ${JSON.stringify(SCHEMA)};
+const THEMES = ${JSON.stringify(THEMES)};
 let SITE = ${JSON.stringify(site)};
 let cur = SCHEMA[0].id;
 const T = v => (v && typeof v === 'object') ? (v.ar || '') : (v || '');
@@ -544,6 +730,15 @@ function render(){
       const addg = el('button','add','+ إضافة مجموعة'); addg.type='button';
       addg.onclick=()=>{ groups.push({ title:{ar:'مجموعة جديدة',en:'New group'}, items:[] }); render(); dirty(); };
       panel.appendChild(addg);
+    }
+    else if(f.t === 'theme'){
+      const w = el('div'); w.appendChild(el('label', null, f.l));
+      const sel = document.createElement('select');
+      Object.keys(THEMES).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent = T(THEMES[k].label) + ' — ' + T(THEMES[k].note); o.selected = (SITE.theme||'arches')===k; sel.appendChild(o); });
+      sel.onchange = () => { SITE.theme = sel.value; dirty(); };
+      w.appendChild(sel);
+      w.appendChild(el('div','hint','الزائر يقدر يغيّر الثيم من الزر الصغير أسفل الصفحة، واختياره بيتحفظ في متصفحه.'));
+      panel.appendChild(w);
     }
     else if(f.t === 'bool'){
       if(!SITE[cur]) SITE[cur]={};
