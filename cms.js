@@ -209,21 +209,22 @@ export function defaultSite() {
 
 /* ---------- themes ---------- */
 const PAT = {
-  arches: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23171512' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M0 120V60a60 60 0 0 1 120 0v60'/%3E%3Cpath d='M20 120V62a40 40 0 0 1 80 0v58'/%3E%3Cpath d='M40 120V64a20 20 0 0 1 40 0v56'/%3E%3C/g%3E%3C/svg%3E\")",
-  grid: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23111111' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 40h160M0 96h160M0 128h160'/%3E%3Cpath d='M36 0v160M92 0v160M140 0v160'/%3E%3C/g%3E%3C/svg%3E\")",
-  shadow: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314110E' stop-opacity='0.07'/%3E%3Cstop offset='1' stop-color='%2314110E' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23g)'/%3E%3C/svg%3E\")",
+  zaha: "radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23171512' stroke-opacity='0.11' stroke-width='1.1'%3E%3Cpath d='M-20 260 C60 170 120 300 200 210 S300 90 340 60'/%3E%3Cpath d='M-20 290 C60 200 120 330 200 240 S300 120 340 90'/%3E%3Cpath d='M-20 320 C60 230 120 360 200 270 S300 150 340 120'/%3E%3Cpath d='M-20 230 C60 140 120 270 200 180 S300 60 340 30'/%3E%3Cpath d='M-20 200 C60 110 120 240 200 150 S300 30 340 0'/%3E%3C/g%3E%3C/svg%3E\")",
+  big: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg%3E%3Crect x='0' y='0' width='96' height='150' fill='%23111111' fill-opacity='0.05'/%3E%3Crect x='104' y='40' width='54' height='54' fill='%23111111' fill-opacity='0.11'/%3E%3Crect x='166' y='0' width='74' height='104' fill='%23111111' fill-opacity='0.03'/%3E%3Crect x='120' y='110' width='120' height='34' fill='%23111111' fill-opacity='0.08'/%3E%3Crect x='0' y='162' width='60' height='78' fill='%23111111' fill-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E\")",
+  lattice: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23171512' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 80 Q65 20 130 80 T260 80'/%3E%3Cpath d='M0 140 Q65 200 130 140 T260 140'/%3E%3Cpath d='M0 200 Q65 260 130 200 T260 200'/%3E%3Cpath d='M80 0 Q20 65 80 130 T80 260'/%3E%3Cpath d='M160 0 Q220 65 160 130 T160 260'/%3E%3C/g%3E%3C/svg%3E\")",
   spring: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23B98080' stroke-opacity='0.16' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='22'/%3E%3Ccircle cx='110' cy='96' r='30'/%3E%3C/g%3E%3C/svg%3E\")",
   summer: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg stroke='%23B9924F' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 20h160M0 64h160M0 108h160M0 152h160'/%3E%3C/g%3E%3C/svg%3E\")",
   autumn: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg stroke='%23996A45' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M0 0l150 150M0 75l150 150M75 0l150 150M-75 0l150 150'/%3E%3C/g%3E%3C/svg%3E\")"
 };
 
+
 export const THEMES = {
-  arches: { label: { ar: 'أقواس معمارية', en: 'Architectural arches' }, note: { ar: 'أقواس رفيعة في الخلفية، عاجي هادي', en: 'Thin arch lines on ivory' }, icon: '⌒',
-    vars: { '--ink': '#171512', '--paper': '#FFFDFA', '--muted': '#8A8580', '--wash': '#EFEAE1', '--line': '#171512', '--cardbg': '#FFFFFF', '--shadow': '0 1px 2px rgba(0,0,0,.05)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.55))', '--pattern': PAT.arches, '--psize': '120px 120px' } },
-  grid: { label: { ar: 'شبكة معمارية', en: 'Architectural grid' }, note: { ar: 'خطوط أفقية ورأسية بإيقاع غير منتظم', en: 'Irregular horizontal and vertical rules' }, icon: '▤',
-    vars: { '--ink': '#111111', '--paper': '#FCFCFB', '--muted': '#85837E', '--wash': '#EDEDEA', '--line': '#111111', '--cardbg': '#FFFFFF', '--shadow': '0 1px 2px rgba(0,0,0,.06)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.58))', '--pattern': PAT.grid, '--psize': '160px 160px' } },
-  shadow: { label: { ar: 'ظلال معمارية', en: 'Architectural shadows' }, note: { ar: 'تدرّج ظل قطري على ورق دافي', en: 'Diagonal shadow over warm paper' }, icon: '◨',
-    vars: { '--ink': '#14110E', '--paper': '#FAF7F2', '--muted': '#8B837A', '--wash': '#E9E2D7', '--line': '#14110E', '--cardbg': '#FFFDFA', '--shadow': '0 18px 40px -30px rgba(20,17,14,.55)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.60))', '--pattern': PAT.shadow, '--psize': '200px 200px' } },
+  zaha: { label: { ar: 'زها حديد — بارامتري', en: 'Zaha Hadid — parametric' }, note: { ar: 'منحنيات سايلة وخطوط كنتور وتدرّج ناعم يعطي إحساس مجسّم', en: 'Flowing curves, contour lines, soft modelling gradient' }, icon: '◠',
+    vars: { '--ink': '#171512', '--paper': '#FFFDFA', '--muted': '#8A8580', '--wash': '#EFEAE1', '--line': '#171512', '--cardbg': '#FFFFFF', '--shadow': '0 24px 48px -36px rgba(23,21,18,.6)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.56))', '--pattern': PAT.zaha, '--psize': '320px 320px' } },
+  big: { label: { ar: 'بياركه / BIG — جرافيك جسور', en: 'Bjarke / BIG — bold graphic' }, note: { ar: 'كتل متراكبة ومسطّحات diagrammatic بتباين عالي وظل حاد', en: 'Overlapping blocks, diagrammatic planes, high contrast, hard shadows' }, icon: '▛',
+    vars: { '--ink': '#0E0E0E', '--paper': '#FBFBF9', '--muted': '#7E7C78', '--wash': '#E8E7E3', '--line': '#0E0E0E', '--cardbg': '#FFFFFF', '--shadow': '6px 6px 0 rgba(14,14,14,.10)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,.62))', '--pattern': PAT.big, '--psize': '240px 240px' } },
+  lattice: { label: { ar: 'بروتوبلاستيك — لاتيس مولّد', en: 'Protoplastic — generated lattice' }, note: { ar: 'شبكة منحنية مولّدة، لا خطوط مستقيمة', en: 'A generated curved lattice, no straight grid' }, icon: '⌗',
+    vars: { '--ink': '#15130F', '--paper': '#FCFBF8', '--muted': '#88837B', '--wash': '#ECE9E2', '--line': '#15130F', '--cardbg': '#FFFFFF', '--shadow': '0 18px 40px -32px rgba(21,19,15,.55)', '--heroov': 'linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.58))', '--pattern': PAT.lattice, '--psize': '260px 260px' } },
   spring: { label: { ar: 'ربيع', en: 'Spring' }, note: { ar: 'وردي فاتح وعاجي وترابي فاتح — بلا أخضر', en: 'Light rose, ivory and light earth — no green' }, icon: '❀',
     vars: { '--ink': '#241B1B', '--paper': '#FFF9F6', '--muted': '#A08A8A', '--wash': '#F6E7E4', '--line': '#241B1B', '--cardbg': '#FFFDFC', '--shadow': '0 12px 30px -24px rgba(120,80,80,.5)', '--heroov': 'linear-gradient(180deg,rgba(60,30,30,.22),rgba(50,25,25,.52))', '--pattern': PAT.spring, '--psize': '140px 140px' } },
   summer: { label: { ar: 'صيف', en: 'Summer' }, note: { ar: 'رملي دافي وخطوط شمس أفقية', en: 'Warm sand with horizontal sun lines' }, icon: '☀',
@@ -391,7 +392,7 @@ export function renderSite(site, lang = 'ar') {
     ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
     : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div></div>`).join('');
 
-  const defTheme = THEMES[site.theme] ? site.theme : 'arches';
+  const defTheme = THEMES[site.theme] ? site.theme : 'zaha';
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(h.name)}</title>
@@ -470,7 +471,7 @@ ${pageScripts(site, L)}
 }
 
 function themeBar(site, L) {
-  const cur = site.theme || 'arches';
+  const cur = site.theme || 'zaha';
   return `<div class="themebar" title="${L === 'en' ? 'Theme' : 'الثيم'}">
 <span class="lbl">${L === 'en' ? 'THEME' : 'ثيم'}</span>` +
   Object.keys(THEMES).map(k => { const k2 = THEMES[k].label; return `<button data-t="${k}" class="${k === cur ? 'on' : ''}" title="${esc(T(k2, L))}">${THEMES[k].icon}</button>`; }).join('') +
@@ -508,7 +509,7 @@ function pageScripts(site, L) {
     }, { threshold: 0.4 });
     cs.forEach(function(c){ io.observe(c); });
   }
-  var THEME_DEF = ${JSON.stringify(site.theme || 'arches')};
+  var THEME_DEF = ${JSON.stringify(site.theme || 'zaha')};
   var params = new URLSearchParams(location.search);
   var saved = params.get('theme') || localStorage.getItem('theme') || THEME_DEF;
   document.documentElement.setAttribute('data-theme', saved);
@@ -734,7 +735,7 @@ function render(){
     else if(f.t === 'theme'){
       const w = el('div'); w.appendChild(el('label', null, f.l));
       const sel = document.createElement('select');
-      Object.keys(THEMES).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent = T(THEMES[k].label) + ' — ' + T(THEMES[k].note); o.selected = (SITE.theme||'arches')===k; sel.appendChild(o); });
+      Object.keys(THEMES).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent = T(THEMES[k].label) + ' — ' + T(THEMES[k].note); o.selected = (SITE.theme||'zaha')===k; sel.appendChild(o); });
       sel.onchange = () => { SITE.theme = sel.value; dirty(); };
       w.appendChild(sel);
       w.appendChild(el('div','hint','الزائر يقدر يغيّر الثيم من الزر الصغير أسفل الصفحة، واختياره بيتحفظ في متصفحه.'));
