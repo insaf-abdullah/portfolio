@@ -171,8 +171,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
 .card{border-bottom:1px solid #E5E5E5;padding:24px 0;display:grid;gap:8px}
-.card .tags{display:flex;gap:8px;flex-wrap:wrap}
-.card .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;direction:ltr}
+.card .tags{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.card .tag{display:inline-block;align-self:flex-start;font-family:var(--mono);font-size:10.5px;line-height:1.4;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:2px 8px;white-space:nowrap;direction:ltr}
 .card .ct{font-size:19px;font-weight:700;color:var(--ink);line-height:1.5}
 .card .cd{font-size:15px;color:#333;line-height:1.7;margin:0}
 .card .cl{font-family:var(--mono);font-size:12px;color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none;direction:ltr;justify-self:start}
@@ -194,13 +194,6 @@ function linkify(t) {
     m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`);
 }
 
-function linkify(t) {
-  return t
-    .replace(/([a-z0-9-]+\.(?:workers\.dev|com|net|org|io|me|co)(?:\/[^\s<]*)?)/g,
-      m => `<a href="https://${m}" target="_blank" rel="noopener">${m}</a>`)
-    .replace(/(\+\d{9,15})/g, m => `<span class="ltr">${m}</span>`);
-}
-
 function renderBody(raw, title) {
   const LABEL = /^\d{2}\s*\/\s*[A-Za-z &]+$/;
   const BADGE = /^(نموذج تجريبي|اقرا النموذج|افتح النموذج|Speculative Portfolio Project|INDUSTRY \d+)$/;
@@ -210,18 +203,26 @@ function renderBody(raw, title) {
   let lines = String(raw).split('\n').map(l => l.trim()).filter(Boolean)
     .filter(l => !LABEL.test(l) && (!T || norm(l) !== T));
 
-  const items = []; let cur = null; const paras = [];
+  const items = []; let cur = null; const paras = []; let pending = [];
   const close = () => { if (cur && (cur.title || cur.desc)) items.push(cur); cur = null; };
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i], nx = lines[i + 1] || '';
-    if (BADGE.test(l) || CTA.test(l)) { (cur ? cur.tags : (cur = { tags: [], desc: [] }).tags).push(l); continue; }
-    const isTitle = l.length <= 62 && nx.length > 45 && !/[.؟!]$/.test(l) && !BADGE.test(nx);
-    if (isTitle) { close(); cur = { title: l, desc: [], tags: [] }; }
-    else if (l.length <= 30 && cur && cur.desc.length === 0) { cur.tags.push(l); }
+    if (BADGE.test(l) || CTA.test(l)) { (cur ? cur.tags : pending).push(l); continue; }
+    const isTitle = l.length <= 62 && nx.length > l.length + 15 && !/[.؟!]$/.test(l) && !BADGE.test(nx) && !CTA.test(nx);
+    if (isTitle) { close(); cur = { title: l, desc: [], tags: pending.splice(0) }; }
+    else if (l.length <= 30 && !(nx.length > l.length)) { if (cur && cur.desc.length === 0) cur.tags.push(l); else pending.push(l); }
     else if (cur) { cur.desc.push(l); }
     else { paras.push(l); }
   }
   close();
+  for (let i = items.length - 1; i > 0; i--) {
+    const prev = items[i - 1], it = items[i];
+    if (prev.title && (!prev.desc || !prev.desc.length) && it.title) {
+      prev.desc = [it.title].concat(it.desc || []);
+      prev.tags = (prev.tags || []).concat(it.tags || []);
+      items.splice(i, 1);
+    }
+  }
 
   const head = paras.map(p => `<p class="txt">${linkify(esc(p))}</p>`).join('');
   if (!items.length) return head;
@@ -287,7 +288,7 @@ ${c.identity.standfirst ? `<p class="cstand">${esc(c.identity.standfirst)}</p>` 
 ${blocks}
 <footer class="site"><div class="wrap">
 ${esc(c.identity.name)} · ملف أعمال ${esc(c.identity.year)} — ${esc(c.identity.city)}
-${c.contacts.whatsapp ? ` · <a href="${esc(c.contacts.wa_link)}" style="color:#0B5A38">واتساب <span class="ltr">${esc(c.contacts.whatsapp)}</span></a>` : ''}
+${c.contacts.whatsapp ? ` · <a href="${esc(c.contacts.wa_link)}" style="color:#0B5A38">واتساب <span class="ltr" dir="ltr">${esc(c.contacts.whatsapp)}</span></a>` : ''}
 ${c.contacts.linktree ? ` · <a href="${esc(c.contacts.linktree)}" style="color:#0B5A38">Linktree</a>` : ''}
 </div></footer>
 </body></html>`;
