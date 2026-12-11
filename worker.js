@@ -1,5 +1,6 @@
 import { ARTICLES } from './articles.js';
 import { CASE_STUDIES } from './case-studies.js';
+import { renderSite as renderCmsSite, adminEditor, defaultSite } from './cms.js';
 import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, renderAboutPage, renderWorkPage, renderCvPage } from './site2.js';
 // لوحة تحكم محتوى بورتفوليو إنصاف عبدالله — Cloudflare Worker + KV
 // المسارات: / (الموقع) — /admin (الدخول) — /admin/edit (المحرر) — /admin/preview
@@ -11,6 +12,7 @@ const KV_CONTENT = 'content';
 const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
 const KV_AUTH = 'auth';
+const KV_SITE = 'site';
 const PBKDF2_ITER = 150000;
 const MAX_VERSIONS = 20;
 
@@ -131,6 +133,12 @@ async function getContent(env) {
   const raw = await env.CONTENT.get(KV_CONTENT);
   if (!raw) return DEFAULT_CONTENT;
   try { return JSON.parse(raw); } catch { return DEFAULT_CONTENT; }
+}
+
+async function getSite(env) {
+  const raw = await env.CONTENT.get(KV_SITE);
+  if (!raw) { const s = defaultSite(); await env.CONTENT.put(KV_SITE, JSON.stringify(s)); return s; }
+  try { return JSON.parse(raw); } catch { return defaultSite(); }
 }
 
 async function getDraft(env) {
@@ -583,7 +591,30 @@ export default {
     if (p === '/admin' || p === '/admin/') {
       if (!(await getAuth(env))) return html(adminSetup());
       if (!authed) return html(adminLogin());
-      return html(adminApp(await getDraft(env)));
+      return html(adminEditor(await getSite(env)));
+    }
+
+    if (p === '/admin/api/site') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      if (request.method === 'GET') return json(await getSite(env));
+      if (request.method === 'PUT') {
+        const body = await request.json();
+        if (!body || typeof body !== 'object') return json({ error: 'bad body' }, 400);
+        await env.CONTENT.put(KV_SITE, JSON.stringify(body));
+        return json({ ok: true });
+      }
+      return json({ error: 'method' }, 405);
+    }
+
+    if (p === '/admin/api/upload' && request.method === 'POST') {
+      if (!authed) return json({ error: 'unauthorized' }, 401);
+      const body = await request.json();
+      const name = String(body.name || 'img').toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '');
+      const key = Date.now().toString(36) + '-' + name;
+      const bin = Uint8Array.from(atob(String(body.b64 || '')), c => c.charCodeAt(0));
+      if (!bin.length) return json({ error: 'empty' }, 400);
+      await env.CONTENT.put('img:' + key, bin);
+      return json({ ok: true, url: '/img/' + key });
     }
 
     if (p === '/admin/preview') {
@@ -650,7 +681,10 @@ export default {
     }
 
     if (p === '/' || p === '/index.html') {
-      return html(renderHome(await getContent(env)));
+      return html(renderCmsSite(await getSite(env), 'ar'));
+    }
+    if (p === '/en' || p === '/en/') {
+      return html(renderCmsSite(await getSite(env), 'en'));
     }
     if (p === '/articles') {
       return html(renderArticlesPage(await getContent(env)));
