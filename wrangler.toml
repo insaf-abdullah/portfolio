@@ -1,0 +1,7 @@
+name = "insaf-portfolio"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "d15639c7b76f45b287ce95c098dd0d8f"
