@@ -452,18 +452,18 @@ export function renderSite(site, lang = 'ar') {
 ${counters.visible ? `<div class="counters"><div class="wrap"><div class="row">${(counters.items || []).map(c => `<div><div class="v cv" data-to="${esc(String(T(c.value, 'en') || T(c.value, 'ar')).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))}">${t(c.value)}</div><div class="l">${t(c.label)}</div></div>`).join('')}</div></div></div>` : ''}
 
 <div class="wrap"><section class="sec" id="work">
-<div class="sechead"><h2 class="h-b">${t(work.title)}</h2><span class="n">${String(((work.groups || [])[0] || {}).items ? (work.groups || []).reduce((a, g) => a + (g.items || []).length, 0) : 0).padStart(2, '0')}</span></div>
+<div class="sechead"><h2 class="h-b">${t(work.title)}</h2><span class="n">05</span></div>
 ${groups}
 </section></div>
 
 <div class="wrap"><section class="sec" id="certs">
-<div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">${String((certs.items || []).length).padStart(2, '0')}</span></div>
+<div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">06</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
 <div class="certs">${(certs.items || []).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>
 </section></div>
 
 <div class="wrap"><section class="sec" id="contact">
-<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">—</span></div>
+<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">07</span></div>
 <div class="subbtns">
 ${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
 ${contact.linkUrl ? `<a href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="off">${t(contact.linkLabel)}</span>`}
