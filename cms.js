@@ -307,19 +307,21 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
 .counters{display:none}
 .morelink{display:inline-block;margin-top:26px;font-weight:700;font-size:19px;color:var(--c-sky);border-bottom:2px solid var(--c-sky);padding-bottom:2px}
-.idx{border-top:2px solid var(--ink)}
+.idx{border-top:none}
 .idx a{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
 .idx a:hover{padding-inline-start:16px}
 .idx .n{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);min-width:36px}
 .idx h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(30px,3.8vw,52px);line-height:1.15;flex:1;color:var(--ink)}
 .idx .go{font-size:clamp(20px,2vw,28px);color:var(--c-pink)}
-.svclist{border-top:2px solid var(--ink)}
+.svclist{border-top:none}
 .svcrow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(22px,2.8vw,38px) 0;border-bottom:1px solid var(--line);align-items:start}
 .svcrow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);padding-top:10px}
 .svcrow h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
 .svcrow p{font-size:18px;color:var(--muted);margin-top:6px;max-width:62ch;line-height:1.9}
 .wglabel{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.16em;color:var(--muted);margin:clamp(26px,3vw,44px) 0 10px;text-transform:uppercase}
-.wlist{border-top:2px solid var(--ink)}
+.wlist{border-top:none}
+.wrow:nth-child(even){grid-template-columns:.9fr 1.1fr}
+.wrow:nth-child(even) .ph{order:2}
 .wrow{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,52px);align-items:center;padding:clamp(24px,3vw,46px) 0;border-bottom:1px solid var(--line);text-decoration:none}
 .wrow .ph{aspect-ratio:16/10;overflow:hidden;background:var(--wash);display:flex;align-items:center;justify-content:center}
 .wrow .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
@@ -332,7 +334,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .wrow .per{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin-top:12px}
 .wrow .arw{position:absolute;inset-inline-start:-34px;top:2px;color:var(--c-sky);font-size:20px;opacity:0;transition:.25s}
 .wrow:hover .arw{opacity:1;inset-inline-start:-24px}
-.certlist{border-top:2px solid var(--ink);display:block}
+.certlist{border-top:none;display:block}
 .crow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);align-items:start;background:none;border-inline:none;border-top:none}
 .crow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
 .crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
