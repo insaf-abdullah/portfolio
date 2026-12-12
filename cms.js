@@ -511,7 +511,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
   else body = pageHead + (SECBODY[page] || '');
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
-  const navHtml = `<nav class="main">${(nav.links || []).map(l => { const href = String(l.href || '#').replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; }).join('')}</nav>`;
+  const navHtml = `<nav class="main">${(nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#hero' || raw === '#top' || raw === '#' || raw === '') ? '/' : raw.replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; }).join('')}</nav>`;
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(h.name)}${page === 'home' ? '' : ' · ' + t(pageTitle)}</title>
