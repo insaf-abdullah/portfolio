@@ -350,8 +350,8 @@ export function renderArticlesPage(c) {
 <span class="n">${String(a.n).padStart(2, '0')}</span>
 <h3>${esc(a.title)}</h3>
 <p>${esc(a.summary)}</p></a>`).join('');
-  return head(c, 'المقالات · ' + c.identity.name) + top(c) + `
-<div class="wrap"><div class="pagehead"><h1>المقالات</h1><p>تسعة مقالات بالفصحى، كل واحد بصفحته.</p></div>
+  return head(c, 'مدونة · ' + c.identity.name) + top(c) + `
+<div class="wrap"><div class="pagehead"><h1>مدونة</h1><p>تسعة مقالات بالفصحى، كل واحد بصفحته.</p></div>
 <div class="grid9">${cards}</div></div>` + foot(c);
 }
 
@@ -372,7 +372,7 @@ export function renderArticlePage(c, n) {
 <p>${esc(a.summary)}</p></div></div>
 <div class="wrap"><figure class="art-hero"><img src="${IMG.article(a.n)}" alt=""></figure></div>
 <div class="wrap"><div class="art-body">${para(a.body)}</div>
-<p style="padding-bottom:60px"><a href="/articles" class="meta">← كل المقالات</a></p></div>` + foot(c);
+<p style="padding-bottom:60px"><a href="/articles" class="meta">← كل المدونة</a></p></div>` + foot(c);
 }
 
 export function renderCasesPage(c) {
