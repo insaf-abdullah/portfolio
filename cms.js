@@ -307,17 +307,43 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
 .counters{display:none}
 .morelink{display:inline-block;margin-top:26px;font-weight:700;font-size:19px;color:var(--c-sky);border-bottom:2px solid var(--c-sky);padding-bottom:2px}
-.navcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px)}
-.navcard{display:flex;flex-direction:column;gap:8px;background:var(--cardbg);border:2px solid var(--ink);padding:clamp(22px,3vw,34px);text-decoration:none;transition:.2s}
-.navcard:hover{transform:translateY(-3px)}
-.navcard .n{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted)}
-.navcard h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(22px,2.6vw,32px);line-height:1.3}
-.navcard .go{font-size:16px;font-weight:700;color:var(--c-sky)}
+.idx{border-top:2px solid var(--ink)}
+.idx a{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
+.idx a:hover{padding-inline-start:16px}
+.idx .n{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);min-width:36px}
+.idx h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(30px,3.8vw,52px);line-height:1.15;flex:1;color:var(--ink)}
+.idx .go{font-size:clamp(20px,2vw,28px);color:var(--c-pink)}
+.svclist{border-top:2px solid var(--ink)}
+.svcrow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(22px,2.8vw,38px) 0;border-bottom:1px solid var(--line);align-items:start}
+.svcrow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);padding-top:10px}
+.svcrow h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
+.svcrow p{font-size:18px;color:var(--muted);margin-top:6px;max-width:62ch;line-height:1.9}
+.wglabel{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.16em;color:var(--muted);margin:clamp(26px,3vw,44px) 0 10px;text-transform:uppercase}
+.wlist{border-top:2px solid var(--ink)}
+.wrow{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,52px);align-items:center;padding:clamp(24px,3vw,46px) 0;border-bottom:1px solid var(--line);text-decoration:none}
+.wrow .ph{aspect-ratio:16/10;overflow:hidden;background:var(--wash);display:flex;align-items:center;justify-content:center}
+.wrow .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.wrow:hover .ph img{transform:scale(1.04)}
+.wrow .noimg{font-family:"Noto Naskh Arabic",serif;font-size:44px;color:var(--c-green)}
+.wrow .tx{position:relative}
+.wrow .no{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--muted)}
+.wrow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(24px,2.7vw,36px);line-height:1.25;margin-top:6px}
+.wrow .sub{font-size:17px;color:var(--muted);margin-top:8px}
+.wrow .per{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin-top:12px}
+.wrow .arw{position:absolute;inset-inline-start:-34px;top:2px;color:var(--c-sky);font-size:20px;opacity:0;transition:.25s}
+.wrow:hover .arw{opacity:1;inset-inline-start:-24px}
+.certlist{border-top:2px solid var(--ink);display:block}
+.crow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);align-items:start;background:none;border-inline:none;border-top:none}
+.crow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
+.crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 .pagehead{padding:clamp(56px,7vw,100px) 0 clamp(6px,1.4vw,16px)}
 .pagehead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .pagehead h1{font-size:clamp(38px,5.2vw,70px)}
 .pagehead .back{font-weight:700;color:var(--c-sky);border-bottom:2px solid var(--c-sky);font-size:17px;text-decoration:none}
-@media(max-width:820px){.navcards{grid-template-columns:1fr}}
+@media(max-width:820px){.wrow{grid-template-columns:1fr}.svcrow,.crow{grid-template-columns:44px 1fr}}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -417,10 +443,11 @@ export function renderSite(site, lang = 'ar', opts = {}) {
   const ALLURL = P('all');
   const TX = (ar, en) => (L === 'en' ? en : ar);
 
-  const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3>${t(g.title)}</h3>
-<div class="wgrid">${(g.items || []).slice(0, LIM).map((it, ii) => it.style === 'icon'
-    ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
-    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${TX('شوف الكل', 'See all')} (${(g.items || []).length})</a>` : ''}</div>`).join('');
+  const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3 class="wglabel">${t(g.title)}</h3>
+<div class="wlist">${(g.items || []).slice(0, LIM).map((it, ii) => `<a class="wrow rv" href="/w/${gi}-${ii}">
+<div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : `<span class="noimg">+</span>`}</div>
+<div class="tx"><span class="no">${String(ii + 1).padStart(2, '0')}</span><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div><span class="arw">←</span></div>
+</a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${TX('شوف الكل', 'See all')} (${(g.items || []).length})</a>` : ''}</div>`).join('');
 
   const secAbout = `<div class="wrap"><section class="sec" id="about">
 <div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
@@ -444,7 +471,7 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 
   const secServices = `<div class="wrap"><section class="sec" id="services">
 <div class="sechead"><h2 class="h-b">${t((site.services || {}).title)}</h2><span class="n">02</span></div>
-<div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="svcicon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
+<div class="svclist">${((site.services || {}).items || []).map((x, i) => `<article class="svcrow rv"><span class="no">${String(i + 1).padStart(2, '0')}</span><div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></div></article>`).join('')}</div>
 </section></div>`;
 
   const secPackages = `<div class="wrap"><section class="sec" id="packages">
@@ -467,7 +494,7 @@ ${groups}
   const secCerts = `<div class="wrap"><section class="sec" id="certs">
 <div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">06</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
-<div class="certs">${(certs.items || []).slice(0, LIM).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${TX('تحقق من الشهادة', 'Verify certificate')}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${TX('تحقق من الشهادة', 'Verify certificate')}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${TX('شوف الكل', 'See all')} (${(certs.items || []).length})</a>` : ''}
+<div class="certs certlist">${(certs.items || []).slice(0, LIM).map((c, ci) => `<div class="cert crow rv"><span class="no">${String(ci + 1).padStart(2, '0')}</span><div class="cbody"><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div></div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${TX('تحقق من الشهادة', 'Verify certificate')}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${TX('تحقق من الشهادة', 'Verify certificate')}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${TX('شوف الكل', 'See all')} (${(certs.items || []).length})</a>` : ''}
 </section></div>`;
 
   const secContact = `<div class="wrap"><section class="sec" id="contact">
@@ -497,7 +524,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
   const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, contact: secContact };
   const homeCards = `<div class="wrap"><section class="sec" id="sections">
 <div class="sechead"><h2 class="h-b">${TX('الأقسام', 'Sections')}</h2><span class="n">02</span></div>
-<div class="navcards">${SECS.map(x => `<a class="navcard" href="${P(x.k)}"><span class="n">${x.n}</span><h3>${t(x.label)}</h3><span class="go">${TX('افتح', 'Open')} ←</span></a>`).join('')}</div>
+<div class="idx">${SECS.map(x => `<a href="${P(x.k)}"><span class="n">${x.n}</span><h3>${t(x.label)}</h3><span class="go">←</span></a>`).join('')}</div>
 </section></div>`;
   const pageTitle = (SECS.find(x => x.k === page) || {}).label || { ar: '', en: '' };
   const pageHead = `<div class="pagehead"><div class="wrap"><a class="back" href="/">${TX('→ الرئيسية', '← Home')}</a></div></div>`;
@@ -558,6 +585,11 @@ function pageScripts(site, L) {
       setTimeout(tick, del ? 40 : 85);
     })();
   }
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  if (rvs.length && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target); } }); }, { threshold: 0.12 });
+    rvs.forEach(function(x){ ro.observe(x); });
+  } else { rvs.forEach(function(x){ x.classList.add('on'); }); }
   var cs = [].slice.call(document.querySelectorAll('.cv[data-to]'));
   if (cs.length) {
     var io = new IntersectionObserver(function(es){
