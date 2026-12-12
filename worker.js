@@ -686,6 +686,12 @@ export default {
     if (p === '/en' || p === '/en/') {
       return html(renderCmsSite(await getSite(env), 'en'));
     }
+    if (p === '/all' || p === '/all/') {
+      return html(renderCmsSite(await getSite(env), 'ar', { all: true }));
+    }
+    if (p === '/en/all' || p === '/en/all/') {
+      return html(renderCmsSite(await getSite(env), 'en', { all: true }));
+    }
     if (p === '/articles') {
       return html(renderArticlesPage(await getContent(env)));
     }
