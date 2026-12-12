@@ -16,6 +16,14 @@ export const SCHEMA = [
     { k: 'btn1', l: 'الزر الأول', t: 'btn' },
     { k: 'btn2', l: 'الزر الثاني', t: 'btn' }
   ]},
+  { id: 'intro', label: 'البلوك العلوي', fields: [
+    { k: 'name', l: 'الاسم', t: 't' },
+    { k: 'role', l: 'التخصص', t: 't' },
+    { k: 'hook', l: 'سطر الهوك', t: 't' },
+    { k: 'brandsLabel', l: 'عنوان شريط البراندات', t: 't' },
+    { k: 'brands', l: 'أسماء البراندات', t: 'items', item: [{ k: 'text', l: 'الاسم' }] },
+    { k: 'bio', l: 'النبذة', t: 'ta' }
+  ]},
   { id: 'about', label: 'عني', fields: [
     { k: 'image', l: 'الصورة', t: 'img' },
     { k: 'bio', l: 'النبذة', t: 'ta' },
@@ -134,6 +142,19 @@ export function defaultSite() {
       ],
       btn1: btn('تواصل على واتساب', 'WhatsApp me', 'https://wa.me/249995166885'),
       btn2: btn('حمّل السيرة الذاتية', 'Download CV', '/cv')
+    },
+    intro: {
+      name: B('إنصاف عبدالله', 'Insaf Abdullah'),
+      role: B('كاتبة محتوى عربي وإنجليزي — محتوى تسويقي ومقالات', 'Arabic & English content writer — marketing content and articles'),
+      hook: B('بكتب الكلام اللي بيخلّي الناس تشتري، وتثق، وترجع.', 'I write the words that make people buy, trust, and come back.'),
+      brandsLabel: B('اشتغلت مع', 'Worked with'),
+      brands: [
+        { text: B('سَمَّع', 'Samme3') },
+        { text: B('محمولك', 'Mahmoolak') },
+        { text: B('Archi Desk', 'Archi Desk') },
+        { text: B('موجز الصناعة', 'Industry Brief') }
+      ],
+      bio: B('بكتب نصوص منتجات وواجهات، مقالات، وإعلانات — عربي وإنجليزي. اشتغلت على نصوص منصات شغالة دلوقتي: سَمَّع، محمولك، وArchi Desk، وبكتب وأدير نشرة «موجز الصناعة» اليومية. طريقتي بسيطة: أفهم الجمهور والاعتراضات الأول، بعدها أكتب، وبعدها أراجع كل رقم ومصدر قبل التسليم.', 'I write product and UI copy, articles and ads in Arabic and English. I wrote the copy for live products (Samme3, Mahmoolak, Archi Desk) and write and edit the daily Industry Brief newsletter. My process: understand the audience and objections first, write second, then check every number and source before delivery.')
     },
     about: {
       image: '/img/ct.jpg',
@@ -376,6 +397,14 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .crow{display:block;background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(18px,2.2vw,26px);border:none}
 .crow .no{display:none}
 .crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
+.introbox{background:var(--cardbg);border-radius:18px;box-shadow:0 18px 50px -34px rgba(13,18,24,.55);padding:clamp(24px,3.4vw,44px);max-width:900px;margin:0 auto}
+.introbox .iname{font-family:"Noto Naskh Arabic",serif;font-size:clamp(30px,3.4vw,44px);font-weight:700;color:var(--c-green)}
+.introbox .irole{font-size:clamp(16px,1.7vw,20px);color:var(--ink);margin-top:6px}
+.introbox .ihook{font-family:"Noto Naskh Arabic",serif;font-size:clamp(22px,2.6vw,34px);line-height:1.5;color:var(--c-pink);margin-top:18px}
+.introbox .ibrands{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.introbox .ilabel{font-size:13px;color:var(--muted)}
+.introbox .ibrand{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:17px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 14px}
+.introbox .ibio{font-size:18px;line-height:2;color:var(--ink);margin-top:20px}
 .bklist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
 .bk{background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:10px}
 .bk .ic{width:52px;height:52px;border-radius:50%;background:var(--c-yellow);display:flex;align-items:center;justify-content:center;font-size:24px}
@@ -495,6 +524,17 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 <div class="tx"><span class="no">${String(ii + 1).padStart(2, '0')}</span><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div><span class="arw">←</span></div>
 </a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${TX('شوف الكل', 'See all')} (${(g.items || []).length})</a>` : ''}</div>`).join('');
 
+  const intro = site.intro || {};
+  const secIntro = `<div class="wrap"><section class="sec" id="intro">
+<div class="introbox">
+<span class="iname">${t(intro.name)}</span>
+<div class="irole">${t(intro.role)}</div>
+<p class="ihook">${t(intro.hook)}</p>
+<div class="ibrands"><span class="ilabel">${t(intro.brandsLabel)}</span>${(intro.brands || []).map(b => `<span class="ibrand">${t(b.text)}</span>`).join('')}</div>
+<p class="ibio">${t(intro.bio)}</p>
+</div>
+</section></div>`;
+
   const secAbout = `<div class="wrap"><section class="sec" id="about">
 <div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
 <div class="about">
@@ -588,7 +628,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 <div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>`;
 
   let body;
-  if (page === 'home') body = heroBlock + SECS.filter(x => x.k !== 'articles').map(x => SECBODY[x.k] || '').join('');
+  if (page === 'home') body = heroBlock + secIntro + SECS.filter(x => x.k !== 'articles').map(x => SECBODY[x.k] || '').join('');
   else if (page === 'all') body = heroBlock + SECS.map(x => SECBODY[x.k]).join('');
   else body = pageHead + (SECBODY[page] || '');
 
