@@ -13,7 +13,7 @@ const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
 const KV_AUTH = 'auth';
 const KV_SITE = 'site:v4';
-const PBKDF2_ITER = 150000;
+const HASH_ITER = 1500;
 const MAX_VERSIONS = 20;
 
 const DEFAULT_CONTENT = {
@@ -105,17 +105,25 @@ function randB64(n) {
   return btoa(String.fromCharCode(...b));
 }
 
-async function pbkdf2B64(password, saltB64, iterations) {
+async function hmacB64(keyBytes, msgBytes) {
+  const k = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, msgBytes);
+  return new Uint8Array(sig);
+}
+
+/* Password hashing: HMAC-SHA256 chain (PBKDF2 is not usable on Workers runtime). */
+async function hashPassword(password, saltB64, iterations) {
   const salt = Uint8Array.from(atob(saltB64), c => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
-  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+  let h = await hmacB64(salt, enc.encode(password));
+  for (let i = 1; i < iterations; i++) h = await hmacB64(h, h);
+  return btoa(String.fromCharCode(...h));
 }
 
 async function makeAuth(password) {
   const salt = randB64(16);
-  const hash = await pbkdf2B64(password, salt, PBKDF2_ITER);
-  return { salt, hash, iter: PBKDF2_ITER, at: new Date().toISOString() };
+  const iter = HASH_ITER;
+  const hash = await hashPassword(password, salt, iter);
+  return { salt, hash, iter, v: 2, at: new Date().toISOString() };
 }
 
 async function getAuth(env) {
@@ -125,7 +133,9 @@ async function getAuth(env) {
 }
 
 async function verifyAuth(password, auth) {
-  const h = await pbkdf2B64(password, auth.salt, auth.iter || PBKDF2_ITER);
+  if (!auth || !auth.salt || !auth.hash) return false;
+  if (auth.v !== 2) return false;
+  const h = await hashPassword(password, auth.salt, auth.iter || HASH_ITER);
   return h === auth.hash;
 }
 
@@ -589,10 +599,14 @@ export default {
       const fk = String(form.get('k') || '');
       if (pass.length < 8) return html(adminSetup('كلمة المرور لازم ٨ حروف على الأقل.', fk), 400);
       if (pass !== confirm) return html(adminSetup('الكلمتين مش متطابقتين.', fk), 400);
-      const auth = await makeAuth(pass);
-      await env.CONTENT.put(KV_AUTH, JSON.stringify(auth));
-      const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
-      return new Response(null, { status: 302, headers: { Location: '/admin', 'Set-Cookie': cookie } });
+      try {
+        const auth = await makeAuth(pass);
+        await env.CONTENT.put(KV_AUTH, JSON.stringify(auth));
+        const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
+        return new Response(null, { status: 302, headers: { Location: '/admin', 'Set-Cookie': cookie } });
+      } catch (e) {
+        return new Response('setup error: ' + ((e && e.message) || e), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      }
     }
 
     if (p === '/admin/login' && request.method === 'POST') {
