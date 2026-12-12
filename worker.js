@@ -12,7 +12,7 @@ const KV_CONTENT = 'content';
 const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
 const KV_AUTH = 'auth';
-const KV_SITE = 'site:v3';
+const KV_SITE = 'site:v4';
 const PBKDF2_ITER = 150000;
 const MAX_VERSIONS = 20;
 
