@@ -83,11 +83,12 @@ const btn = (ar, en, url) => ({ label: B(ar, en), url });
 
 export function defaultSite() {
   const IMGS = ['/img/a1.jpg','/img/a2.jpg','/img/a3.jpg','/img/a4.jpg','/img/a5.jpg','/img/a6.jpg','/img/a7.jpg','/img/a8.jpg','/img/a9.jpg','/img/c1.jpg','/img/c2.jpg','/img/c3.jpg'];
-  const clients = Array.from({ length: 12 }, (_, i) => ({
-    image: IMGS[i % IMGS.length], title: B(`اسم العميل — مثال ${i + 1}`, `Client name — sample ${i + 1}`),
-    subtitle: B('استراتيجية وسائل التواصل', 'Social media strategy'),
-    period: B('٢٠٢٤', '2024'), body: B('نص مؤقت لصفحة العميل — استبدله بنصك من الداشبورد.', 'Placeholder page text — replace it from the dashboard.'), moreUrl: '', style: 'image'
-  }));
+  const clients = [
+    { image: '/img/a1.jpg', title: B('سَمَّع', 'Samme3'), subtitle: B('منصة شروح صوتية لطلاب الجامعات · عربي', 'Audio study platform for university students · Arabic'), period: B('نصوص منتج', 'Product copy'), body: B('كتبت نصوص المنتج كاملة: الواجهة، خطوات الطلب الأربعة، صفحة الأسعار، الأسئلة الشائعة، وسياسة تقييمات ترفض نشر أي رأي غير حقيقي. أصعب جزء كان الشرح الاقتصادي: العميل يدفع بعد ما يسمع العينة، فالنص لازم يبني الثقة قبل ما يطلب فلوس.', 'Wrote the full product copy: interface, the four ordering steps, pricing page, FAQ, and a review policy that refuses to publish any fake opinion.'), moreUrl: 'https://samme3.workers.dev', style: 'image' },
+    { image: '/img/a2.jpg', title: B('محمولك', 'Mahmoolak'), subtitle: B('سوق لابتوبات للسودان ومصر · بنسختين لغويتين', 'Laptop marketplace for Sudan and Egypt · AR/EN'), period: B('نصوص منصة', 'Platform copy'), body: B('جناح للزبون وجناح للتاجر. كتبت نصوص البحث والفلاتر، دليل الشراء، مجلة السوق، ورسائل الثقة للمتاجر الموثقة. الجزء الأصعب كان الكلام مع تاجر ما بيدفعش حاجة في البداية: النص لازم يوضحله إنه بيكسب عملاء جادين مش زوار.', 'Customer and merchant sides: search and filters, buying guide, market magazine, and trust messages for verified stores.'), moreUrl: '', style: 'image' },
+    { image: '/img/a3.jpg', title: B('Archi Desk', 'Archi Desk'), subtitle: B('نظام يومي لطلاب العمارة · عربي وإنجليزي', 'Daily system for architecture students · AR/EN'), period: B('نصوص واجهة', 'UI copy'), body: B('كل نصوص الواجهة العربية: التسميات، رسائل الفراغ، حالات الحفظ، والتنبيهات. الواجهة بتشتغل أوفلاين وبتخاطب طالب عمارة في نص ليلة تسليم، فكل جملة لازم تكون قصيرة وواضحة وما تستهلكش انتباهه.', 'All Arabic interface copy: labels, empty states, save states and alerts, for an offline app used at 3am before a deadline.'), moreUrl: '', style: 'image' },
+    { image: '/img/a4.jpg', title: B('موجز الصناعة', 'Industry Brief'), subtitle: B('نشرة يومية عربية · تحرير ومراجعة مصادر', 'Daily Arabic newsletter · editing and source review'), period: B('تحرير يومي', 'Daily editing'), body: B('نشرة يومية بتغطي ٢٤ ساعة: ٢٨٦٧ كلمة، ١٠٧ مداخلة، ونسخة صوتية بأصوات مختلفة. كل بند مصنّف: مؤكد من المصدر الأول، أو تقرير صحفي، أو غير مؤكد. التصنيف ده هو اللي بيفرق بين نشرة بتتبني عليها قرارات ونشرة بتتناقل كلام.', 'A daily brief covering 24 hours: 2,867 words, 107 items, plus an audio edition. Every item is classified by source strength.'), moreUrl: '', style: 'image' }
+  ];
   const samples = Array.from({ length: 10 }, (_, i) => ({
     image: '', title: B(`عنوان النموذج — مثال ${i + 1}`, `Sample title — example ${i + 1}`),
     subtitle: B('نموذج كتابة', 'Writing sample'), period: B('٢٠٢٤', '2024'),
@@ -127,7 +128,7 @@ export function defaultSite() {
     },
     about: {
       image: '/img/ct.jpg',
-      bio: B('اكتب النص هنا: من أنت، وماذا تكتب، ولمن. هذا نص مؤقت يمكن تعديله من الداشبورد.', 'Write your bio here: who you are, what you write, and for whom. This is placeholder text, editable from the dashboard.'),
+      bio: B('كاتبة محتوى عربي وإنجليزي، أُدير صفحات، وأرد على العملاء. كتبت النصوص الكاملة لثلاثة منتجات رقمية تعمل الآن، وأدير قناة يوتيوب من البحث إلى تحليل الأرقام. أكتب ما يجعل الناس تشتري، وتثق، وترجع.', 'Arabic and English content writer, page manager and customer support. I wrote the full copy for three live digital products and run a YouTube channel end to end.'),
       dataTitle: B('البيانات', 'Details'),
       data: [
         { label: B('الاسم', 'Name'), value: B('إنصاف عبدالله', 'Insaf Abdullah') },
@@ -148,9 +149,14 @@ export function defaultSite() {
     services: {
       title: B('الخدمات', 'Services'),
       items: [
-        { icon: '✳', title: B('نصوص إعلانية', 'Ad copy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
-        { icon: '✎', title: B('كتابة محتوى', 'Content writing'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') },
-        { icon: '◈', title: B('استراتيجية محتوى', 'Content strategy'), desc: B('نصوص مؤقتة للعرض — تُعدّل من الداشبورد.', 'Placeholder copy — edit it from the dashboard.') }
+        { icon: '✳', title: B('نصوص المنتجات والواجهات', 'Product & UI copy'), desc: B('أزرار، رسائل، حالات فراغ، أسئلة شائعة، صفحة أسعار.', 'Buttons, messages, empty states, FAQ, pricing page.') },
+        { icon: '✎', title: B('مقالات SEO وأدلة شراء', 'SEO articles & buying guides'), desc: B('هيكل عناوين، نية بحث، ومحتوى يفيد فعلًا قبل ما يبيع.', 'Heading structure, search intent, content that helps before it sells.') },
+        { icon: '◈', title: B('محتوى السوشيال وإدارة الصفحات', 'Social content & page management'), desc: B('تقويم نشر، كابشنز، تفاعل، وردود، وتقرير شهري.', 'Publishing calendar, captions, replies and a monthly report.') },
+        { icon: '✦', title: B('نصوص إعلانات مدفوعة', 'Paid ad copy'), desc: B('هوك، جسم، دعوة، وثلاث نسخ لكل زاوية.', 'Hook, body, CTA and three variants per angle.') },
+        { icon: '✉', title: B('تسلسلات بريد', 'Email sequences'), desc: B('ترحيب، تنشيط، استرجاع سلة، وتذكير قبل الإغلاق.', 'Welcome, activation, cart recovery and closing reminders.') },
+        { icon: '☎', title: B('خدمة العملاء ومركز المساعدة', 'Customer support & help center'), desc: B('مقالات مساعدة، ماكروز ردود، تصعيد، ونبرة صوت.', 'Help articles, reply macros, escalation and tone of voice.') },
+        { icon: '◉', title: B('سكربتات صوت وفيديو', 'Audio & video scripts'), desc: B('حلقات تعليمية، شرح، وإعلان قصير، مكتوب ليُسمع.', 'Lessons, explainers and short ads, written to be heard.') },
+        { icon: '⇄', title: B('ترجمة عربي ↔ إنجليزي', 'Arabic ↔ English translation'), desc: B('ترجمة مكتوبة للمحتوى العام والإعلامي، مع ضبط المصطلح.', 'Written translation for general and media content, with consistent terminology.') }
       ]
     },
     packages: {
@@ -177,16 +183,15 @@ export function defaultSite() {
     counters: {
       visible: true,
       items: [
-        { value: B('٠', '0'), label: B('إجمالي العملاء', 'Total clients') },
-        { value: B('٠', '0'), label: B('سنوات الخبرة', 'Years of experience') },
-        { value: B('٠', '0'), label: B('الأعمال المنجزة', 'Completed projects') }
+        { value: B('٣', '3'), label: B('منتجات حيّة كتبت نصوصها كاملة', 'Live products I wrote end to end') },
+        { value: B('٤', '4'), label: B('أعمال حقيقية معروضة هنا', 'Real projects shown here') },
+        { value: B('٥٢', '52'), label: B('نموذج ومشروع على مواصفات السوق', 'Spec samples and projects') }
       ]
     },
     work: {
       title: B('معرض الأعمال', 'Portfolio'),
       groups: [
-        { title: B('استراتيجية وسائل التواصل', 'Social media strategy'), items: clients },
-        { title: B('نماذج كتابة', 'Writing samples'), items: samples }
+        { title: B('أعمال حقيقية', 'Real work'), items: clients }
       ]
     },
     certs: {
@@ -277,7 +282,10 @@ nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
 .btn:hover{opacity:.88}
 section.sec{padding:clamp(88px,11vw,150px) 0}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
-.sechead h2{font-size:clamp(36px,4.6vw,62px)}
+.sechead h2{font-size:clamp(30px,3.6vw,48px);position:relative;padding-bottom:10px}
+.sechead h2:after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:70px;height:6px;border-radius:3px;background:var(--c-pink)}
+.sechead .h-a:after{background:var(--c-green)}
+.sechead .h-c:after{background:var(--c-ink,var(--ink))}
 .sechead .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,56px)}
 .about .ph{aspect-ratio:4/5;background:var(--wash);overflow:hidden}
@@ -305,7 +313,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .step h3{font-size:clamp(15px,1.5vw,19px);margin-top:4px}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
-.counters{display:none}
+.counters{display:block;background:linear-gradient(rgba(9,20,30,.72),rgba(9,20,30,.72)),url('/img/a9.jpg') center/cover no-repeat;color:#fff;padding:clamp(34px,4.4vw,60px) 0}
 .morelink{display:inline-block;margin-top:26px;font-weight:700;font-size:19px;color:var(--c-sky);border-bottom:2px solid var(--c-sky);padding-bottom:2px}
 .idx{border-top:none}
 .idx a{display:flex;align-items:baseline;gap:clamp(14px,2vw,30px);padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
@@ -313,37 +321,38 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .idx .n{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);min-width:36px}
 .idx h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(30px,3.8vw,52px);line-height:1.15;flex:1;color:var(--ink)}
 .idx .go{font-size:clamp(20px,2vw,28px);color:var(--c-pink)}
-.svclist{border-top:none}
-.svcrow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(22px,2.8vw,38px) 0;border-bottom:1px solid var(--line);align-items:start}
-.svcrow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);padding-top:10px}
-.svcrow h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
-.svcrow p{font-size:18px;color:var(--muted);margin-top:6px;max-width:62ch;line-height:1.9}
+.svclist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
+.svcrow{display:block;background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(20px,2.6vw,30px);border:none}
+.svcrow .no{display:none}
+.svcrow h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.3;display:flex;align-items:center;gap:12px}
+.svcrow h3:before{content:"✳";display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--c-sky);color:#fff;font-size:20px;flex:0 0 auto}
+.svcrow:nth-child(3n+2) h3:before{background:var(--c-green)}
+.svcrow:nth-child(3n) h3:before{background:var(--c-pink)}
+.svcrow p{font-size:17px;color:var(--muted);margin-top:10px;line-height:1.85}
 .wglabel{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.16em;color:var(--muted);margin:clamp(26px,3vw,44px) 0 10px;text-transform:uppercase}
-.wlist{border-top:none}
-.wrow:nth-child(even){grid-template-columns:.9fr 1.1fr}
-.wrow:nth-child(even) .ph{order:2}
-.wrow{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,52px);align-items:center;padding:clamp(24px,3vw,46px) 0;border-bottom:1px solid var(--line);text-decoration:none}
-.wrow .ph{aspect-ratio:16/10;overflow:hidden;background:var(--wash);display:flex;align-items:center;justify-content:center}
+.wlist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
+.wrow{display:block;background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);overflow:hidden;text-decoration:none;transition:transform .25s}
+.wrow:hover{transform:translateY(-4px)}
+.wrow .ph{aspect-ratio:4/3;overflow:hidden;background:var(--wash);display:flex;align-items:center;justify-content:center}
 .wrow .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .wrow:hover .ph img{transform:scale(1.04)}
 .wrow .noimg{font-family:"Noto Naskh Arabic",serif;font-size:44px;color:var(--c-green)}
-.wrow .tx{position:relative}
+.wrow .tx{position:relative;padding:clamp(16px,2vw,22px)}
 .wrow .no{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--muted)}
 .wrow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(24px,2.7vw,36px);line-height:1.25;margin-top:6px}
 .wrow .sub{font-size:17px;color:var(--muted);margin-top:8px}
 .wrow .per{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);margin-top:12px}
-.wrow .arw{position:absolute;inset-inline-start:-34px;top:2px;color:var(--c-sky);font-size:20px;opacity:0;transition:.25s}
-.wrow:hover .arw{opacity:1;inset-inline-start:-24px}
-.certlist{border-top:none;display:block}
-.crow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);align-items:start;background:none;border-inline:none;border-top:none}
-.crow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
+.wrow .arw{display:none}
+.certlist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
+.crow{display:block;background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(18px,2.2vw,26px);border:none}
+.crow .no{display:none}
 .crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
 .rv{opacity:1;transform:none}
 .pagehead{padding:clamp(56px,7vw,100px) 0 clamp(6px,1.4vw,16px)}
 .pagehead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .pagehead h1{font-size:clamp(38px,5.2vw,70px)}
 .pagehead .back{font-weight:700;color:var(--c-sky);border-bottom:2px solid var(--c-sky);font-size:17px;text-decoration:none}
-@media(max-width:820px){.wrow{grid-template-columns:1fr}.svcrow,.crow{grid-template-columns:44px 1fr}}
+@media(max-width:820px){.svclist,.wlist,.certlist{grid-template-columns:1fr}}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -534,12 +543,12 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 <div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>`;
 
   let body;
-  if (page === 'home') body = heroBlock + secAboutShort + homeCards;
+  if (page === 'home') body = heroBlock + SECS.filter(x => x.k !== 'articles').map(x => SECBODY[x.k] || '').join('');
   else if (page === 'all') body = heroBlock + SECS.map(x => SECBODY[x.k]).join('');
   else body = pageHead + (SECBODY[page] || '');
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
-  const navLinks = (nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#hero' || raw === '#top' || raw === '#' || raw === '') ? '/' : raw.replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; });
+  const navLinks = (nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#' || raw === '') ? '#hero' : raw; return `<a href="${esc(href)}">${t(l.label)}</a>`; });
   if (navLinks.join('').indexOf('/articles') < 0) navLinks.push(`<a href="/articles">${TX('مقالات', 'Articles')}</a>`);
   const navHtml = `<nav class="main">${navLinks.join('')}</nav>`;
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
