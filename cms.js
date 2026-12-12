@@ -520,7 +520,7 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 
   const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3 class="wglabel">${t(g.title)}</h3>
 <div class="wlist">${(g.items || []).slice(0, LIM).map((it, ii) => `<a class="wrow rv" href="/w/${gi}-${ii}">
-<div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : `<span class="noimg">+</span>`}</div>
+<div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" decoding="async">` : `<span class="noimg">+</span>`}</div>
 <div class="tx"><span class="no">${String(ii + 1).padStart(2, '0')}</span><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div><span class="arw">←</span></div>
 </a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${TX('شوف الكل', 'See all')} (${(g.items || []).length})</a>` : ''}</div>`).join('');
 
