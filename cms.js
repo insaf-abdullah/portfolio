@@ -307,6 +307,17 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
 .counters{display:none}
 .morelink{display:inline-block;margin-top:26px;font-weight:700;font-size:19px;color:var(--c-sky);border-bottom:2px solid var(--c-sky);padding-bottom:2px}
+.navcards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px)}
+.navcard{display:flex;flex-direction:column;gap:8px;background:var(--cardbg);border:2px solid var(--ink);padding:clamp(22px,3vw,34px);text-decoration:none;transition:.2s}
+.navcard:hover{transform:translateY(-3px)}
+.navcard .n{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted)}
+.navcard h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(22px,2.6vw,32px);line-height:1.3}
+.navcard .go{font-size:16px;font-weight:700;color:var(--c-sky)}
+.pagehead{padding:clamp(56px,7vw,100px) 0 clamp(6px,1.4vw,16px)}
+.pagehead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.pagehead h1{font-size:clamp(38px,5.2vw,70px)}
+.pagehead .back{font-weight:700;color:var(--c-sky);border-bottom:2px solid var(--c-sky);font-size:17px;text-decoration:none}
+@media(max-width:820px){.navcards{grid-template-columns:1fr}}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -390,8 +401,6 @@ ${themeCSS()}
 
 export function renderSite(site, lang = 'ar', opts = {}) {
   const L = lang === 'en' ? 'en' : 'ar';
-  const LIM = opts.all ? 1e6 : 6;
-  const ALLURL = (lang === 'en' ? '/en/all' : '/all');
   const dir = L === 'en' ? 'ltr' : 'rtl';
   const t = v => esc(T(v, L));
   const nav = site.nav || {};
@@ -402,30 +411,18 @@ export function renderSite(site, lang = 'ar', opts = {}) {
   const contact = site.contact || {};
   const certs = site.certs || {};
   const other = L === 'en' ? '/' : '/en';
+  const page = opts.page || 'home';
+  const LIM = opts.all ? 1e6 : (opts.limit || 6);
+  const P = k => (L === 'en' ? '/en/' : '/') + k;
+  const ALLURL = P('all');
+  const TX = (ar, en) => (L === 'en' ? en : ar);
 
   const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3>${t(g.title)}</h3>
 <div class="wgrid">${(g.items || []).slice(0, LIM).map((it, ii) => it.style === 'icon'
     ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
-    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${L === 'en' ? 'See all' : 'شوف الكل'} (${(g.items || []).length})</a>` : ''}</div>`).join('');
+    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${TX('شوف الكل', 'See all')} (${(g.items || []).length})</a>` : ''}</div>`).join('');
 
-  const defTheme = THEMES[site.theme] ? site.theme : 'sky';
-  return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${t(h.name)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>
-<header class="top"><div class="wrap"><div class="topin">
-<span class="brand">${t(nav.brand || h.name)}</span>
-<nav class="main">${(nav.links || []).map(l => `<a href="${esc(l.href || '#')}">${t(l.label)}</a>`).join('')}</nav>
-<a class="lang" href="${other}">${L === 'en' ? 'AR' : 'EN'}</a>
-</div></div></header>
-
-<div class="hero" id="hero">${h.image ? `<img src="${esc(h.image)}" alt="">` : ''}<div class="ov"></div>
-<div class="in"><h1>${t(h.name)}</h1><div class="role">${t(h.role)}</div><div class="types"><span class="typed" id="typed"></span><span class="caret"></span></div>
-<div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>
-
-<div class="wrap"><section class="sec" id="about">
+  const secAbout = `<div class="wrap"><section class="sec" id="about">
 <div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
 <div class="about">
 <div class="ph">${about.image ? `<img src="${esc(about.image)}" alt="">` : ''}</div>
@@ -433,39 +430,47 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 </div>
 <div class="offer"><h3>${t(about.offerTitle)}</h3><ul>${(about.offer || []).map(o => `<li>${t(o.title)}<span>${t(o.desc)}</span></li>`).join('')}</ul></div>
 <p class="bio">${t(about.bio)}</p>
-</section></div>
+</section></div>`;
 
-<div class="wrap"><section class="sec" id="services">
+  const secAboutShort = `<div class="wrap"><section class="sec" id="about">
+<div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
+<div class="about">
+<div class="ph">${about.image ? `<img src="${esc(about.image)}" alt="">` : ''}</div>
+<div><dl class="dl" style="margin-top:0">${(about.data || []).map(d => `<dt>${t(d.label)}</dt><dd>${t(d.value)}</dd>`).join('')}</dl></div>
+</div>
+<p class="bio">${t(about.bio)}</p>
+<a class="morelink" href="${P('about')}">${TX('اقرأ المزيد عني', 'More about me')}</a>
+</section></div>`;
+
+  const secServices = `<div class="wrap"><section class="sec" id="services">
 <div class="sechead"><h2 class="h-b">${t((site.services || {}).title)}</h2><span class="n">02</span></div>
 <div class="cards3">${((site.services || {}).items || []).map(x => `<article class="card"><div class="svcicon">${esc(x.icon || '◆')}</div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></article>`).join('')}</div>
-</section></div>
+</section></div>`;
 
-<div class="wrap"><section class="sec" id="packages">
+  const secPackages = `<div class="wrap"><section class="sec" id="packages">
 <div class="sechead"><h2 class="h-c">${t((site.packages || {}).title)}</h2><span class="n">03</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.packages || {}).note)}</p>
 <div class="pkgs">${((site.packages || {}).items || []).map(p => `<div class="pkg"><h3>${t(p.title)}</h3><ul>${(p.points || []).map(pt => `<li>${t(pt)}</li>`).join('')}</ul><a class="btn" href="${esc(p.btnUrl || '#')}" target="_blank" rel="noopener">${t(p.btnLabel)}</a></div>`).join('')}</div>
-</section></div>
+</section></div>`;
 
-<div class="wrap"><section class="sec" id="process">
+  const secProcess = `<div class="wrap"><section class="sec" id="process">
 <div class="sechead"><h2 class="h-a">${t((site.process || {}).title)}</h2><span class="n">04</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.process || {}).subtitle)}</p>
 <div class="steps">${((site.process || {}).items || []).map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t(st.title)}</h3><p>${t(st.desc)}</p></div>`).join('')}</div>
-</section></div>
+</section></div>`;
 
-${counters.visible ? `<div class="counters"><div class="wrap"><div class="row">${(counters.items || []).map(c => `<div><div class="v cv" data-to="${esc(String(T(c.value, 'en') || T(c.value, 'ar')).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))))}">${t(c.value)}</div><div class="l">${t(c.label)}</div></div>`).join('')}</div></div></div>` : ''}
-
-<div class="wrap"><section class="sec" id="work">
+  const secWork = `<div class="wrap"><section class="sec" id="work">
 <div class="sechead"><h2 class="h-b">${t(work.title)}</h2><span class="n">05</span></div>
 ${groups}
-</section></div>
+</section></div>`;
 
-<div class="wrap"><section class="sec" id="certs">
+  const secCerts = `<div class="wrap"><section class="sec" id="certs">
 <div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">06</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
-<div class="certs">${(certs.items || []).slice(0, LIM).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${L === 'en' ? 'See all' : 'شوف الكل'} (${(certs.items || []).length})</a>` : ''}
-</section></div>
+<div class="certs">${(certs.items || []).slice(0, LIM).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${TX('تحقق من الشهادة', 'Verify certificate')}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${TX('تحقق من الشهادة', 'Verify certificate')}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${TX('شوف الكل', 'See all')} (${(certs.items || []).length})</a>` : ''}
+</section></div>`;
 
-<div class="wrap"><section class="sec" id="contact">
+  const secContact = `<div class="wrap"><section class="sec" id="contact">
 <div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">07</span></div>
 <div class="subbtns">
 ${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
@@ -478,7 +483,48 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 </div>
 <div class="ph"><img src="/img/a9.jpg" alt=""></div>
 </div>
-</section></div>
+</section></div>`;
+
+  const SECS = [
+    { k: 'about', n: '01', label: { ar: 'عني', en: 'About' } },
+    { k: 'services', n: '02', label: (site.services || {}).title },
+    { k: 'packages', n: '03', label: (site.packages || {}).title },
+    { k: 'process', n: '04', label: (site.process || {}).title },
+    { k: 'work', n: '05', label: work.title },
+    { k: 'certs', n: '06', label: certs.title },
+    { k: 'contact', n: '07', label: contact.title }
+  ];
+  const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, contact: secContact };
+  const homeCards = `<div class="wrap"><section class="sec" id="sections">
+<div class="sechead"><h2 class="h-b">${TX('الأقسام', 'Sections')}</h2><span class="n">02</span></div>
+<div class="navcards">${SECS.map(x => `<a class="navcard" href="${P(x.k)}"><span class="n">${x.n}</span><h3>${t(x.label)}</h3><span class="go">${TX('افتح', 'Open')} ←</span></a>`).join('')}</div>
+</section></div>`;
+  const pageTitle = (SECS.find(x => x.k === page) || {}).label || { ar: '', en: '' };
+  const pageHead = `<div class="pagehead"><div class="wrap"><h1 class="h-a">${t(pageTitle)}</h1><a class="back" href="${L === 'en' ? '/' : '/'}">${TX('← الرئيسية', '← Home')}</a></div></div>`;
+  const heroBlock = `<div class="hero" id="hero">${h.image ? `<img src="${esc(h.image)}" alt="">` : ''}<div class="ov"></div>
+<div class="in"><h1>${t(h.name)}</h1><div class="role">${t(h.role)}</div><div class="types"><span class="typed" id="typed"></span><span class="caret"></span></div>
+<div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>`;
+
+  let body;
+  if (page === 'home') body = heroBlock + secAboutShort + homeCards;
+  else if (page === 'all') body = heroBlock + SECS.map(x => SECBODY[x.k]).join('');
+  else body = pageHead + (SECBODY[page] || '');
+
+  const defTheme = THEMES[site.theme] ? site.theme : 'sky';
+  const navHtml = `<nav class="main">${(nav.links || []).map(l => { const href = String(l.href || '#').replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; }).join('')}</nav>`;
+  return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t(h.name)}${page === 'home' ? '' : ' · ' + t(pageTitle)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>${CSS}</style></head><body>
+<header class="top"><div class="wrap"><div class="topin">
+<a class="brand" href="${L === 'en' ? '/' : '/'}">${t(nav.brand || h.name)}</a>
+${navHtml}
+<a class="lang" href="${other}">${L === 'en' ? 'AR' : 'EN'}</a>
+</div></div></header>
+
+${body}
 
 <div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><span class="fwa" dir="ltr">${esc((site.contact || {}).phone ? T((site.contact || {}).phone, 'en') : '')}</span></footer></div>
 <div class="footgap"></div>
