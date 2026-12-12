@@ -500,7 +500,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 <div class="navcards">${SECS.map(x => `<a class="navcard" href="${P(x.k)}"><span class="n">${x.n}</span><h3>${t(x.label)}</h3><span class="go">${TX('افتح', 'Open')} ←</span></a>`).join('')}</div>
 </section></div>`;
   const pageTitle = (SECS.find(x => x.k === page) || {}).label || { ar: '', en: '' };
-  const pageHead = `<div class="pagehead"><div class="wrap"><h1 class="h-a">${t(pageTitle)}</h1><a class="back" href="${L === 'en' ? '/' : '/'}">${TX('← الرئيسية', '← Home')}</a></div></div>`;
+  const pageHead = `<div class="pagehead"><div class="wrap"><a class="back" href="/">${TX('→ الرئيسية', '← Home')}</a></div></div>`;
   const heroBlock = `<div class="hero" id="hero">${h.image ? `<img src="${esc(h.image)}" alt="">` : ''}<div class="ov"></div>
 <div class="in"><h1>${t(h.name)}</h1><div class="role">${t(h.role)}</div><div class="types"><span class="typed" id="typed"></span><span class="caret"></span></div>
 <div class="btns">${h.btn1 && T(h.btn1.label, L) ? `<a class="btn onimg" href="${esc(h.btn1.url || '#')}" target="_blank" rel="noopener">${t(h.btn1.label)}</a>` : ''}${h.btn2 && T(h.btn2.label, L) ? `<a class="btn onimg out" href="${esc(h.btn2.url || '#')}" target="_blank" rel="noopener">${t(h.btn2.label)}</a>` : ''}</div></div></div>`;
