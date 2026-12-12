@@ -54,6 +54,15 @@ export const SCHEMA = [
       { k: 'style', l: 'شكل الكارت (image أو icon)', t: 't' }
     ]}
   ]},
+  { id: 'booklets', label: 'كراسات', fields: [
+    { k: 'title', l: 'عنوان القسم', t: 't' },
+    { k: 'subtitle', l: 'السطر التوضيحي', t: 't' },
+    { k: 'items', l: 'الكراسات', t: 'items', item: [
+      { k: 'icon', l: 'الأيقونة (إيموجي)' }, { k: 'title', l: 'العنوان' },
+      { k: 'desc', l: 'الوصف' }, { k: 'url', l: 'لينك الملف', t: 'url' },
+      { k: 'btnLabel', l: 'نص الزر' }
+    ]}
+  ]},
   { id: 'certs', label: 'تدريب وشهادات', fields: [
     { k: 'title', l: 'عنوان القسم', t: 't' },
     { k: 'subtitle', l: 'السطر التوضيحي', t: 't' },
@@ -192,6 +201,19 @@ export function defaultSite() {
       title: B('معرض الأعمال', 'Portfolio'),
       groups: [
         { title: B('أعمال حقيقية', 'Real work'), items: clients }
+      ]
+    },
+    booklets: {
+      title: B('كراسات', 'Workbooks'),
+      subtitle: B('أدلة عملية من مكتبة كاتب المحتوى — كل كراس ملف PDF مفتوح.', 'Practical guides from the content writer library — each one is an open PDF.'),
+      items: [
+        { icon: '🗂', title: B('أربعون أداة وقوالب', 'Forty tools & templates'), desc: B('أدوات وقوالب جاهزة للكتابة والتخطيط.', 'Ready tools and templates for writing and planning.'), url: 'https://drive.google.com/file/d/1Gaa8hWddIK32pprRKTt-j6xh3XmPg8C2/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '📚', title: B('ثلاثون كتابًا', 'Thirty books'), desc: B('قائمة كتب مختارة لكاتب المحتوى.', 'A curated reading list for content writers.'), url: 'https://drive.google.com/file/d/1u7dPi87FonT8xoV2In6UZBH5i0tx6TWE/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '🎓', title: B('ثلاثون محاضرة', 'Thirty lectures'), desc: B('محاضرات مرتّبة للتعلّم الذاتي.', 'Lectures arranged for self-study.'), url: 'https://drive.google.com/file/d/1A1J1UURoLXqDla4QTloiQaCOrwLu-ZFw/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '🧲', title: B('نظام صيد العملاء', 'Client acquisition system'), desc: B('خطوات جذب العملاء والحصول على أول مشروع.', 'Steps for attracting clients and landing the first project.'), url: 'https://drive.google.com/file/d/1_TZ5zcXnvv3csrQIEbovkD7UeuQv62GX/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '📦', title: B('تسليم العميل', 'Client delivery'), desc: B('طريقة التسليم والمراجعة والتسليم النهائي.', 'Delivery, review and handover.'), url: 'https://drive.google.com/file/d/1SfLd5i1hYsKmDBQvTTLTbi96FJwZfBxl/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '🗓', title: B('نظام إدارة المحتوى', 'Content management system'), desc: B('تنظيم التقويم والمحتوى عبر المنصات.', 'Organising the calendar and content across platforms.'), url: 'https://drive.google.com/file/d/17KtQPws1yRrH_IB8NPBNDSc3irEwKxvI/view', btnLabel: B('افتح الكراس', 'Open the workbook') },
+        { icon: '🎁', title: B('مكتبة الكورسات المجانية', 'Free courses library'), desc: B('مكتبة كورسات مجانية على Notion.', 'A free courses library on Notion.'), url: 'https://app.notion.com/p/Free-Courses-Library-4315d8b501d0818b899fd5afa54639c6', btnLabel: B('افتح المكتبة', 'Open the library') }
       ]
     },
     certs: {
@@ -347,12 +369,20 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .crow{display:block;background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(18px,2.2vw,26px);border:none}
 .crow .no{display:none}
 .crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
+.bklist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px)}
+.bk{background:var(--cardbg);border-radius:16px;box-shadow:0 12px 34px -22px rgba(13,18,24,.45);padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:10px}
+.bk .ic{width:52px;height:52px;border-radius:50%;background:var(--c-yellow);display:flex;align-items:center;justify-content:center;font-size:24px}
+.bk:nth-child(3n+2) .ic{background:var(--c-sky)}
+.bk:nth-child(3n) .ic{background:var(--c-green)}
+.bk h3{font-family:"Noto Naskh Arabic",serif;font-size:clamp(20px,2.2vw,27px);line-height:1.3}
+.bk p{font-size:16px;color:var(--muted);line-height:1.8;flex:1}
+.bk .btn{margin-top:6px;text-align:center}
 .rv{opacity:1;transform:none}
 .pagehead{padding:clamp(56px,7vw,100px) 0 clamp(6px,1.4vw,16px)}
 .pagehead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .pagehead h1{font-size:clamp(38px,5.2vw,70px)}
 .pagehead .back{font-weight:700;color:var(--c-sky);border-bottom:2px solid var(--c-sky);font-size:17px;text-decoration:none}
-@media(max-width:820px){.svclist,.wlist,.certlist{grid-template-columns:1fr}}
+@media(max-width:820px){.svclist,.wlist,.certlist,.bklist{grid-template-columns:1fr}}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -507,7 +537,7 @@ ${groups}
 </section></div>`;
 
   const secContact = `<div class="wrap"><section class="sec" id="contact">
-<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">08</span></div>
+<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">09</span></div>
 <div class="subbtns">
 ${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
 ${contact.linkUrl ? `<a href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="off">${t(contact.linkLabel)}</span>`}
@@ -521,6 +551,13 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 </div>
 </section></div>`;
 
+  const booklets = site.booklets || {};
+  const secBooklets = `<div class="wrap"><section class="sec" id="booklets">
+<div class="sechead"><h2 class="h-b">${t(booklets.title)}</h2><span class="n">07</span></div>
+<p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(booklets.subtitle)}</p>
+<div class="bklist">${(booklets.items || []).map(bk => `<article class="bk"><div class="ic">${esc(bk.icon || '📘')}</div><h3>${t(bk.title)}</h3><p>${t(bk.desc)}</p><a class="btn solid" href="${esc(bk.url || '#')}" target="_blank" rel="noopener">${t(bk.btnLabel)}</a></article>`).join('')}</div>
+</section></div>`;
+
   const SECS = [
     { k: 'about', n: '01', label: { ar: 'عني', en: 'About' } },
     { k: 'services', n: '02', label: (site.services || {}).title },
@@ -528,10 +565,11 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
     { k: 'process', n: '04', label: (site.process || {}).title },
     { k: 'work', n: '05', label: work.title },
     { k: 'certs', n: '06', label: certs.title },
-    { k: 'articles', n: '07', label: { ar: 'مقالات', en: 'Articles' } },
-    { k: 'contact', n: '08', label: contact.title }
+    { k: 'booklets', n: '07', label: booklets.title },
+    { k: 'articles', n: '08', label: { ar: 'مقالات', en: 'Articles' } },
+    { k: 'contact', n: '09', label: contact.title }
   ];
-  const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, contact: secContact };
+  const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, booklets: secBooklets, contact: secContact };
   const homeCards = `<div class="wrap"><section class="sec" id="sections">
 <div class="sechead"><h2 class="h-b">${TX('الأقسام', 'Sections')}</h2><span class="n">02</span></div>
 <div class="idx">${SECS.map(x => `<a href="${P(x.k)}"><span class="n">${x.n}</span><h3>${t(x.label)}</h3><span class="go">←</span></a>`).join('')}</div>
