@@ -306,6 +306,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step h3{font-size:clamp(15px,1.5vw,19px);margin-top:4px}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
 .counters{display:none}
+.morelink{display:inline-block;margin-top:26px;font-weight:700;font-size:19px;color:var(--c-sky);border-bottom:2px solid var(--c-sky);padding-bottom:2px}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -387,8 +388,10 @@ ${themeCSS()}
 @media(max-width:600px){.cards3,.wgrid,.certs,.pkgs,.steps{grid-template-columns:1fr}nav.main{display:none}}
 `;
 
-export function renderSite(site, lang = 'ar') {
+export function renderSite(site, lang = 'ar', opts = {}) {
   const L = lang === 'en' ? 'en' : 'ar';
+  const LIM = opts.all ? 1e6 : 6;
+  const ALLURL = (lang === 'en' ? '/en/all' : '/all');
   const dir = L === 'en' ? 'ltr' : 'rtl';
   const t = v => esc(T(v, L));
   const nav = site.nav || {};
@@ -401,9 +404,9 @@ export function renderSite(site, lang = 'ar') {
   const other = L === 'en' ? '/' : '/en';
 
   const groups = (work.groups || []).map((g, gi) => `<div class="wgroup"><h3>${t(g.title)}</h3>
-<div class="wgrid">${(g.items || []).map((it, ii) => it.style === 'icon'
+<div class="wgrid">${(g.items || []).slice(0, LIM).map((it, ii) => it.style === 'icon'
     ? `<a class="wcard icon" href="/w/${gi}-${ii}"><div class="bd"><div class="plus">+</div><div><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></div></a>`
-    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div></div>`).join('');
+    : `<a class="wcard" href="/w/${gi}-${ii}"><div class="ph">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div><div class="bd"><h4>${t(it.title)}</h4><div class="sub">${t(it.subtitle)}</div><div class="per">${t(it.period)}</div></div></a>`).join('')}</div>${(g.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#work">${L === 'en' ? 'See all' : 'شوف الكل'} (${(g.items || []).length})</a>` : ''}</div>`).join('');
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
@@ -459,7 +462,7 @@ ${groups}
 <div class="wrap"><section class="sec" id="certs">
 <div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">06</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
-<div class="certs">${(certs.items || []).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>
+<div class="certs">${(certs.items || []).slice(0, LIM).map(c => `<div class="cert"><div class="badge">✓</div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${L === 'en' ? 'Verify certificate' : 'تحقق من الشهادة'}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${L === 'en' ? 'See all' : 'شوف الكل'} (${(certs.items || []).length})</a>` : ''}
 </section></div>
 
 <div class="wrap"><section class="sec" id="contact">
