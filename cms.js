@@ -613,7 +613,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
     { k: 'work', n: '05', label: work.title },
     { k: 'certs', n: '06', label: certs.title },
     { k: 'booklets', n: '07', label: booklets.title },
-    { k: 'articles', n: '08', label: { ar: 'مقالات', en: 'Articles' } },
+    { k: 'articles', n: '08', label: { ar: 'مدونة', en: 'Blog' } },
     { k: 'contact', n: '09', label: contact.title }
   ];
   const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, booklets: secBooklets, contact: secContact };
@@ -634,7 +634,7 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
   const navLinks = (nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#' || raw === '') ? '#hero' : raw; return `<a href="${esc(href)}">${t(l.label)}</a>`; });
-  if (navLinks.join('').indexOf('/articles') < 0) navLinks.push(`<a href="/articles">${TX('مقالات', 'Articles')}</a>`);
+  if (navLinks.join('').indexOf('/articles') < 0) navLinks.push(`<a href="/articles">${TX('مدونة', 'Blog')}</a>`);
   const navHtml = `<nav class="main">${navLinks.join('')}</nav>`;
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
