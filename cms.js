@@ -336,9 +336,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .crow{display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,2vw,30px);padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line);align-items:start;background:none;border-inline:none;border-top:none}
 .crow .no{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted)}
 .crow h4{font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,2.2vw,28px)}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
-.rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.rv{opacity:1;transform:none}
 .pagehead{padding:clamp(56px,7vw,100px) 0 clamp(6px,1.4vw,16px)}
 .pagehead .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .pagehead h1{font-size:clamp(38px,5.2vw,70px)}
