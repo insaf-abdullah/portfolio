@@ -441,9 +441,10 @@ ${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
 }
 
 
-function adminSetup(msg = '') {
+function adminSetup(msg = '', key = '') {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إنشاء كلمة المرور</title><style>${ADMIN_CSS}</style></head><body>
 <form class="login" method="POST" action="/admin/setup">
+${key ? `<input type="hidden" name="k" value="${esc(key)}">` : ''}
 <h2>أنشئي كلمة المرور</h2>
 <p class="note" style="margin-bottom:8px">أول مرة بس. بعد الحفظ المسار ده بيتقفل نهائيًا.</p>
 <label>كلمة المرور (٨ حروف على الأقل)</label>
@@ -453,6 +454,23 @@ function adminSetup(msg = '') {
 <div class="row"><button class="green" type="submit">حفظ وفتح اللوحة</button></div>
 ${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
 </form></body></html>`;
+}
+
+function adminOff() {
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الداشبورد غير مفعّل</title><style>${ADMIN_CSS}</style></head><body>
+<div class="login"><h2>الداشبورد غير مفعّل</h2>
+<p class="note" style="margin-top:10px;line-height:1.9">لوحة المحتوى مقفولة. التفعيل بيحتاج مفتاح إعداد خاص بصاحبة الموقع، ومش متاح من الصفحة دي.</p>
+</div></body></html>`;
+}
+
+function setupKeyOk(env, given) {
+  const real = env.SETUP_KEY;
+  if (!real || !given) return false;
+  const a = String(given), b = String(real);
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
 
 function adminApp(c, msg = '') {
@@ -556,13 +574,16 @@ export default {
     const secret = env.SESSION_SECRET || 'dev-secret-change-me';
     const authed = await checkSession(request, secret);
 
-    if (p === '/admin/setup' && request.method === 'POST') {
-      if (await getAuth(env)) return html(adminLogin('كلمة المرور متظبطة بالفعل. الإنشاء مقفول.'), 403);
+    if (p === '/admin/setup') {
+      if (await getAuth(env)) return new Response('410 Gone — setup is closed', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      if (request.method !== 'POST') return new Response('404', { status: 404 });
       const form = await request.formData();
+      if (!setupKeyOk(env, form.get('k'))) return html(adminOff(), 403);
       const pass = String(form.get('password') || '');
       const confirm = String(form.get('confirm') || '');
-      if (pass.length < 8) return html(adminSetup('كلمة المرور لازم ٨ حروف على الأقل.'), 400);
-      if (pass !== confirm) return html(adminSetup('الكلمتين مش متطابقتين.'), 400);
+      const fk = String(form.get('k') || '');
+      if (pass.length < 8) return html(adminSetup('كلمة المرور لازم ٨ حروف على الأقل.', fk), 400);
+      if (pass !== confirm) return html(adminSetup('الكلمتين مش متطابقتين.', fk), 400);
       const auth = await makeAuth(pass);
       await env.CONTENT.put(KV_AUTH, JSON.stringify(auth));
       const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
@@ -589,7 +610,11 @@ export default {
     }
 
     if (p === '/admin' || p === '/admin/') {
-      if (!(await getAuth(env))) return html(adminSetup());
+      if (!(await getAuth(env))) {
+        const givenKey = url.searchParams.get('k') || '';
+        if (setupKeyOk(env, givenKey)) return html(adminSetup('', givenKey));
+        return html(adminOff(), 403);
+      }
       if (!authed) return html(adminLogin());
       return html(adminEditor(await getSite(env)));
     }
