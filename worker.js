@@ -137,8 +137,12 @@ async function getContent(env) {
 
 async function getSite(env) {
   const raw = await env.CONTENT.get(KV_SITE);
-  if (!raw) { const s = defaultSite(); await env.CONTENT.put(KV_SITE, JSON.stringify(s)); return s; }
-  try { return JSON.parse(raw); } catch { return defaultSite(); }
+  const def = defaultSite();
+  if (!raw) { await env.CONTENT.put(KV_SITE, JSON.stringify(def)); return def; }
+  try {
+    const stored = JSON.parse(raw);
+    return Object.assign({}, def, stored);
+  } catch { return def; }
 }
 
 async function getDraft(env) {
