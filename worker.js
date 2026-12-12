@@ -687,10 +687,15 @@ export default {
       return html(renderCmsSite(await getSite(env), 'en'));
     }
     if (p === '/all' || p === '/all/') {
-      return html(renderCmsSite(await getSite(env), 'ar', { all: true }));
+      return html(renderCmsSite(await getSite(env), 'ar', { all: true, page: 'all' }));
     }
     if (p === '/en/all' || p === '/en/all/') {
-      return html(renderCmsSite(await getSite(env), 'en', { all: true }));
+      return html(renderCmsSite(await getSite(env), 'en', { all: true, page: 'all' }));
+    }
+    const pgm = /^\/(?:en\/)?(about|services|packages|process|work|certs|contact)\/?$/.exec(p);
+    if (pgm) {
+      const isEnPg = p.indexOf('/en/') === 0;
+      return html(renderCmsSite(await getSite(env), isEnPg ? 'en' : 'ar', { page: pgm[1] }));
     }
     if (p === '/articles') {
       return html(renderArticlesPage(await getContent(env)));
