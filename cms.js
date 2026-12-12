@@ -246,18 +246,18 @@ function themeCSS() {
 }
 
 const CSS = `
-:root{--ink:#111;--muted:#8A8580;--wash:#EDEAE4;--paper:#fff;--gut:clamp(18px,4.4vw,56px)}
+:root{--ink:#111;--muted:#8A8580;--wash:#EDEAE4;--paper:#fff;--gut:clamp(20px,5vw,64px)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);background-image:var(--pattern);background-size:var(--psize);color:var(--ink);font-family:"Noto Naskh Arabic","Cairo",serif;font-size:19px;line-height:1.95}
+body{background:var(--paper);background-image:var(--pattern);background-size:var(--psize);color:var(--ink);font-family:"Noto Naskh Arabic","Cairo",serif;font-size:22.5px;line-height:2}
 h1,h2,h3,h4{font-family:"Noto Naskh Arabic","Cairo",serif}
 h1,h2,h3{font-weight:700;line-height:1.3}
 .h-a{color:var(--c-green)} .h-b{color:var(--c-pink)} .h-c{color:var(--ink)}
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
-.wrap{max-width:1140px;margin:0 auto;padding:0 var(--gut)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--gut)}
 header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--wash)}
 .topin{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
-.brand{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:19px}
+.brand{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:22px}
 nav.main{display:flex;gap:18px;font-size:13px;flex-wrap:wrap}
 nav.main a{color:#333;border-bottom:1px solid transparent;padding-bottom:2px}
 nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
@@ -265,9 +265,9 @@ nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
 .hero{position:relative;height:min(72vh,640px);background:var(--wash);overflow:hidden}
 .hero .ov{position:absolute;inset:0;background:var(--heroov)}
 .hero .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 20px}
-.hero h1{font-size:clamp(42px,6vw,80px);letter-spacing:-.01em;color:#fff}
-.hero .role{font-size:clamp(18px,2.3vw,30px);margin-top:6px;font-weight:700;color:#fff}
-.hero .types{font-size:clamp(16px,1.9vw,24px);margin-top:12px;max-width:60ch;opacity:.96;color:#fff}
+.hero h1{font-size:clamp(52px,7vw,96px);letter-spacing:-.01em;color:#fff}
+.hero .role{font-size:clamp(22px,2.8vw,36px);margin-top:6px;font-weight:700;color:#fff}
+.hero .types{font-size:clamp(19px,2.2vw,28px);margin-top:12px;max-width:60ch;opacity:.96;color:#fff}
 .hero .btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-block;font-size:16.5px;font-weight:700;padding:12px 26px;border:2px solid var(--ink);transition:.2s;cursor:pointer;background:var(--cardbg);color:var(--ink)}
 .btn.solid{background:var(--c-green);border-color:var(--c-green);color:#fff}
@@ -275,9 +275,9 @@ nav.main a:hover{color:var(--c-pink);border-color:var(--c-pink)}
 .btn.onimg{background:var(--c-green);border-color:var(--c-green);color:#fff}
 .btn.onimg.out{background:#fff;border-color:var(--c-pink);color:var(--c-pink)}
 .btn:hover{opacity:.88}
-section.sec{padding:clamp(44px,6vw,86px) 0}
+section.sec{padding:clamp(88px,11vw,150px) 0}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:clamp(20px,3vw,34px)}
-.sechead h2{font-size:clamp(28px,3.6vw,46px)}
+.sechead h2{font-size:clamp(36px,4.6vw,62px)}
 .sechead .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,56px)}
 .about .ph{aspect-ratio:4/5;background:var(--wash);overflow:hidden}
@@ -305,7 +305,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .step .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);direction:ltr}
 .step h3{font-size:clamp(15px,1.5vw,19px);margin-top:4px}
 .step p{font-size:15px;color:#22303B;margin-top:6px}
-.counters{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px) 0}
+.counters{display:none}
 .counters .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .counters .v{font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,3.4vw,44px)}
 .counters .l{font-size:13px;opacity:.75;margin-top:2px}
@@ -316,7 +316,7 @@ p.bio{font-size:17px;line-height:2;color:#22303B}
 .wcard:hover{border-color:var(--ink)}
 .wcard .ph{aspect-ratio:3/2;background:var(--wash);overflow:hidden}
 .wcard .bd{padding:14px}
-.wcard h4{font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:1.45}
+.wcard h4{font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.5}
 .wcard .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .wcard .per{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);direction:ltr;margin-top:6px}
 .wcard.icon .ph{display:none}
@@ -479,7 +479,6 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 
 <div class="wrap"><footer><span>${t((site.footer || {}).text)}</span><span class="fwa" dir="ltr">${esc((site.contact || {}).phone ? T((site.contact || {}).phone, 'en') : '')}</span></footer></div>
 <div class="footgap"></div>
-${themeBar(site, L)}
 ${pageScripts(site, L)}
 </body></html>`;
 }
