@@ -535,6 +535,12 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 </div>
 </section></div>`;
 
+  const isPH = v => /مثال|sample|placeholder/i.test(JSON.stringify(v || ''));
+  const realItems = arr => (arr || []).filter(x => !isPH(x));
+  const hasPackages = realItems((site.packages || {}).items).length > 0;
+  const hasProcess = realItems((site.process || {}).items).length > 0;
+  const hasCerts = realItems(certs.items).length > 0;
+
   const secAbout = `<div class="wrap"><section class="sec" id="about">
 <div class="sechead"><h2 class="h-a">${t({ ar: 'عني', en: 'About' })}</h2><span class="n">01</span></div>
 <div class="about">
@@ -560,28 +566,28 @@ export function renderSite(site, lang = 'ar', opts = {}) {
 <div class="svclist">${((site.services || {}).items || []).map((x, i) => `<article class="svcrow rv"><span class="no">${String(i + 1).padStart(2, '0')}</span><div><h3>${t(x.title)}</h3><p>${t(x.desc)}</p></div></article>`).join('')}</div>
 </section></div>`;
 
-  const secPackages = `<div class="wrap"><section class="sec" id="packages">
+  const secPackages = hasPackages ? `<div class="wrap"><section class="sec" id="packages">
 <div class="sechead"><h2 class="h-c">${t((site.packages || {}).title)}</h2><span class="n">03</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.packages || {}).note)}</p>
-<div class="pkgs">${((site.packages || {}).items || []).map(p => `<div class="pkg"><h3>${t(p.title)}</h3><ul>${(p.points || []).map(pt => `<li>${t(pt)}</li>`).join('')}</ul><a class="btn" href="${esc(p.btnUrl || '#')}" target="_blank" rel="noopener">${t(p.btnLabel)}</a></div>`).join('')}</div>
-</section></div>`;
+<div class="pkgs">${realItems((site.packages || {}).items).map(p => `<div class="pkg"><h3>${t(p.title)}</h3><ul>${(p.points || []).map(pt => `<li>${t(pt)}</li>`).join('')}</ul><a class="btn" href="${esc(p.btnUrl || '#')}" target="_blank" rel="noopener">${t(p.btnLabel)}</a></div>`).join('')}</div>
+</section></div>` : '';
 
-  const secProcess = `<div class="wrap"><section class="sec" id="process">
+  const secProcess = hasProcess ? `<div class="wrap"><section class="sec" id="process">
 <div class="sechead"><h2 class="h-a">${t((site.process || {}).title)}</h2><span class="n">04</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t((site.process || {}).subtitle)}</p>
-<div class="steps">${((site.process || {}).items || []).map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t(st.title)}</h3><p>${t(st.desc)}</p></div>`).join('')}</div>
-</section></div>`;
+<div class="steps">${realItems((site.process || {}).items).map((st, i) => `<div class="step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t(st.title)}</h3><p>${t(st.desc)}</p></div>`).join('')}</div>
+</section></div>` : '';
 
   const secWork = `<div class="wrap"><section class="sec" id="work">
 <div class="sechead"><h2 class="h-b">${t(work.title)}</h2><span class="n">05</span></div>
 ${groups}
 </section></div>`;
 
-  const secCerts = `<div class="wrap"><section class="sec" id="certs">
+  const secCerts = hasCerts ? `<div class="wrap"><section class="sec" id="certs">
 <div class="sechead"><h2 class="h-c">${t(certs.title)}</h2><span class="n">06</span></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:22px">${t(certs.subtitle)}</p>
-<div class="certs certlist">${(certs.items || []).slice(0, LIM).map((c, ci) => `<div class="cert crow rv"><span class="no">${String(ci + 1).padStart(2, '0')}</span><div class="cbody"><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div></div><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${TX('تحقق من الشهادة', 'Verify certificate')}</a>` : `<span class="verify" style="opacity:.45;border:1px dashed var(--muted);padding:6px 12px;font-size:12px;align-self:flex-start;margin-top:8px">${TX('تحقق من الشهادة', 'Verify certificate')}</span>`}</div>`).join('')}</div>${(certs.items || []).length > LIM ? `<a class="morelink" href="${ALLURL}#certs">${TX('شوف الكل', 'See all')} (${(certs.items || []).length})</a>` : ''}
-</section></div>`;
+<div class="certs certlist">${realItems(certs.items).slice(0, LIM).map((c, ci) => `<div class="cert crow"><span class="no">${String(ci + 1).padStart(2, '0')}</span><div class="cbody"><h4>${t(c.title)}</h4><div class="iss">${t(c.issuer)}</div><div class="dt">${t(c.date)}</div>${c.verify && c.verify !== '#' ? `<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">${TX('تحقق من الشهادة', 'Verify certificate')}</a>` : ''}</div></div>`).join('')}</div>
+</section></div>` : '';
 
   const secContact = `<div class="wrap"><section class="sec" id="contact">
 <div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">09</span></div>
@@ -608,10 +614,10 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
   const SECS = [
     { k: 'about', n: '01', label: { ar: 'عني', en: 'About' } },
     { k: 'services', n: '02', label: (site.services || {}).title },
-    { k: 'packages', n: '03', label: (site.packages || {}).title },
-    { k: 'process', n: '04', label: (site.process || {}).title },
+    ...(hasPackages ? [{ k: 'packages', n: '03', label: (site.packages || {}).title }] : []),
+    ...(hasProcess ? [{ k: 'process', n: '04', label: (site.process || {}).title }] : []),
     { k: 'work', n: '05', label: work.title },
-    { k: 'certs', n: '06', label: certs.title },
+    ...(hasCerts ? [{ k: 'certs', n: '06', label: certs.title }] : []),
     { k: 'booklets', n: '07', label: booklets.title },
     { k: 'articles', n: '08', label: { ar: 'مدونة', en: 'Blog' } },
     { k: 'contact', n: '09', label: contact.title }
@@ -634,6 +640,9 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
   const navLinks = (nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#' || raw === '') ? '#hero' : raw; return `<a href="${esc(href)}">${t(l.label)}</a>`; });
+  const hiddenAnchors = [].concat(hasPackages ? [] : ['#packages'], hasProcess ? [] : ['#process'], hasCerts ? [] : ['#certs']);
+  const navShown = navLinks.filter(l => !hiddenAnchors.some(h => l.indexOf('href="' + h + '"') >= 0));
+  navLinks.length = 0; navLinks.push.apply(navLinks, navShown);
   if (navLinks.join('').indexOf('/articles') < 0) navLinks.push(`<a href="/articles">${TX('مدونة', 'Blog')}</a>`);
   const navHtml = `<nav class="main">${navLinks.join('')}</nav>`;
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
