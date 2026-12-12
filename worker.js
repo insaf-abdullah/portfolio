@@ -448,8 +448,9 @@ ${msg ? `<p class="note" style="color:#b00">${esc(msg)}</p>` : ''}
 function adminSetup(msg = '', key = '') {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>إنشاء كلمة المرور</title><style>${ADMIN_CSS}</style></head><body>
 <form class="login" method="POST" action="/admin/setup">
-${key ? `<input type="hidden" name="k" value="${esc(key)}">` : ''}
 <h2>أنشئي كلمة المرور</h2>
+<label>مفتاح الإعداد</label>
+<input type="text" name="k" value="${esc(key)}" required autocomplete="off">
 <p class="note" style="margin-bottom:8px">أول مرة بس. بعد الحفظ المسار ده بيتقفل نهائيًا.</p>
 <label>كلمة المرور (٨ حروف على الأقل)</label>
 <input type="password" name="password" autocomplete="new-password" required minlength="8">
