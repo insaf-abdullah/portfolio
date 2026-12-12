@@ -498,7 +498,7 @@ ${groups}
 </section></div>`;
 
   const secContact = `<div class="wrap"><section class="sec" id="contact">
-<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">07</span></div>
+<div class="sechead"><h2 class="h-a">${t(contact.title)}</h2><span class="n">08</span></div>
 <div class="subbtns">
 ${contact.cvUrl ? `<a href="${esc(contact.cvUrl)}" target="_blank" rel="noopener">${t(contact.cvLabel)}</a>` : `<span class="off">${t(contact.cvLabel)}</span>`}
 ${contact.linkUrl ? `<a href="${esc(contact.linkUrl)}" target="_blank" rel="noopener">${t(contact.linkLabel)}</a>` : `<span class="off">${t(contact.linkLabel)}</span>`}
@@ -519,7 +519,8 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
     { k: 'process', n: '04', label: (site.process || {}).title },
     { k: 'work', n: '05', label: work.title },
     { k: 'certs', n: '06', label: certs.title },
-    { k: 'contact', n: '07', label: contact.title }
+    { k: 'articles', n: '07', label: { ar: 'مقالات', en: 'Articles' } },
+    { k: 'contact', n: '08', label: contact.title }
   ];
   const SECBODY = { about: secAbout, services: secServices, packages: secPackages, process: secProcess, work: secWork, certs: secCerts, contact: secContact };
   const homeCards = `<div class="wrap"><section class="sec" id="sections">
@@ -538,7 +539,9 @@ ${contact.waUrl ? `<div class="btns"><a class="btn solid" href="${esc(contact.wa
   else body = pageHead + (SECBODY[page] || '');
 
   const defTheme = THEMES[site.theme] ? site.theme : 'sky';
-  const navHtml = `<nav class="main">${(nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#hero' || raw === '#top' || raw === '#' || raw === '') ? '/' : raw.replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; }).join('')}</nav>`;
+  const navLinks = (nav.links || []).map(l => { const raw = String(l.href || '#'); const href = (raw === '#hero' || raw === '#top' || raw === '#' || raw === '') ? '/' : raw.replace(/^#/, '/'); return `<a href="${esc(href)}">${t(l.label)}</a>`; });
+  if (navLinks.join('').indexOf('/articles') < 0) navLinks.push(`<a href="/articles">${TX('مقالات', 'Articles')}</a>`);
+  const navHtml = `<nav class="main">${navLinks.join('')}</nav>`;
   return `<!doctype html><html lang="${L}" dir="${dir}" data-theme="${defTheme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(h.name)}${page === 'home' ? '' : ' · ' + t(pageTitle)}</title>
