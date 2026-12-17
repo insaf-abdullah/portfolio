@@ -7,7 +7,6 @@ import { renderHome, renderArticlesPage, renderArticlePage, renderCasesPage, ren
 // كل النصوص تجي من KV وقت الطلب. مفيش أي نص مخبوز في الكود غير الشكل الافتراضي.
 
 const SESSION_COOKIE = 'insaf_sess';
-const INGEST_TOKEN = 'ing_7Qv4mLb2Xr9Tk1Pz8Ns6Hd3Wf5Yc0Ja';
 const KV_CONTENT = 'content';
 const KV_DRAFT = 'draft';
 const KV_VER = 'versions';
@@ -68,6 +67,7 @@ function parseCookies(req) {
 }
 
 async function makeSession(secret) {
+  if (!secret) throw new Error('SESSION_SECRET is not configured');
   const exp = Date.now() + 1000 * 60 * 60 * 12;
   const payload = `admin.${exp}`;
   const sig = await hmac(secret, payload);
@@ -75,6 +75,7 @@ async function makeSession(secret) {
 }
 
 async function checkSession(req, secret) {
+  if (!secret) return false;
   const raw = parseCookies(req)[SESSION_COOKIE];
   if (!raw) return false;
   const parts = raw.split('.');
@@ -82,7 +83,7 @@ async function checkSession(req, secret) {
   const [who, exp, sig] = parts;
   if (who !== 'admin') return false;
   if (Number(exp) < Date.now()) return false;
-  return (await hmac(secret, `${who}.${exp}`)) === sig;
+  return timingSafeEqualStr(await hmac(secret, `${who}.${exp}`), sig);
 }
 
 function json(data, status = 200, headers = {}) {
@@ -478,14 +479,18 @@ function adminOff() {
 </div></body></html>`;
 }
 
+function timingSafeEqualStr(a, b) {
+  const x = String(a == null ? '' : a), y = String(b == null ? '' : b);
+  if (x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return diff === 0;
+}
+
 function setupKeyOk(env, given) {
   const real = env.SETUP_KEY;
   if (!real || !given) return false;
-  const a = String(given), b = String(real);
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
+  return timingSafeEqualStr(given, real);
 }
 
 function adminApp(c, msg = '') {
@@ -586,7 +591,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
-    const secret = env.SESSION_SECRET || 'dev-secret-change-me';
+    const secret = env.SESSION_SECRET || '';
     const authed = await checkSession(request, secret);
 
     if (p === '/admin/setup') {
@@ -624,6 +629,7 @@ export default {
         return html(adminLogin('كلمة المرور غلط.'), 401);
       }
       await env.CONTENT.delete(key);
+      if (!secret) return new Response('server not configured', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
       const cookie = `${SESSION_COOKIE}=${encodeURIComponent(await makeSession(secret))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`;
       return new Response(null, { status: 302, headers: { Location: '/admin', 'Set-Cookie': cookie } });
     }
@@ -717,7 +723,8 @@ export default {
     }
 
     if (p.startsWith('/_ingest/') && request.method === 'POST') {
-      if (p !== '/_ingest/' + INGEST_TOKEN) return new Response('', { status: 404 });
+      const ingestToken = String(env.INGEST_TOKEN || '');
+      if (!ingestToken || !timingSafeEqualStr(p, '/_ingest/' + ingestToken)) return new Response('', { status: 404 });
       const body = await request.json();
       const bin = Uint8Array.from(atob(body.b64), ch => ch.charCodeAt(0));
       await env.CONTENT.put('img:' + body.key, bin);
